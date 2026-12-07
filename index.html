@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="members.css">
 <title>Kirari Art Club — Make things, make connections</title>
 <style>
 :root{--ink:#111820;--ink2:#0b1118;--cream:#f3f0e8;--blue:#24649a;--kirari-blue:#0484B6;--red:#e53636;--lime:#E6FF93;--muted:#aeb8bf;--line:rgba(243,240,232,.18);--serif:"Playfair Display","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;--sans:"Manrope","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif}
@@ -498,10 +499,10 @@ footer{padding:120px 0 76px;border-top:1px solid var(--line);background:var(--ki
 .foot-logo{display:inline-block}.foot-logo img{display:block;width:172px;height:auto;margin:0 auto}
 footer p{font-size:11px;color:#fff;letter-spacing:.07em;margin:26px 0 0}
 .foot-kicker{margin-top:14px;text-transform:uppercase}
-.footlinks{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;letter-spacing:.1em;margin-top:42px}
+.footlinks{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 28px;font-size:10px;letter-spacing:.1em;margin-top:42px}
 .footlinks a{padding:10px 0;color:#fff;font-weight:700}
 /* BACK TO TOP: wrapped in a white pill outline; the text stays white and the link still returns to the top of the home page */
-.footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:12px}
+.footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:0}
 .footlinks a.foot-top:hover{border-color:var(--lime)}
 .footlinks a:hover{color:var(--lime)}
 .rv.in{animation:rvIn .7s ease both}
@@ -599,7 +600,7 @@ html[lang="ja"] .ev-title{font-size:34px}
 .ws-pick{grid-template-columns:1fr}
 .reg-wrap{width:calc(100% - 40px)}
 .reserve-card{right:16px;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom))}
-footer{padding:84px 0 60px}.foot-logo img{width:140px}
+footer{padding:84px 0 60px}.foot-logo img{width:140px}.footlinks{flex-direction:column;gap:2px}.footlinks a.foot-top{margin-top:12px}
 }
 /* ---------- short viewports : tighten the hero group so it always fits above the ticket-card reserve ---------- */
 @media(max-height:680px){
@@ -662,6 +663,7 @@ body.menu-open .ov-group>.ov-item{animation-delay:.15s}
 html[lang="ja"] h2,html[lang="ja"] .news-title{font-weight:200}
 /* ---------- workshop detail pages (one page per workshop, built only from copy and photos already on the site): page-top star + big title in the inner-page format, the workshop photo, its existing description, date and register meta lines, and a Register button to the pre-filled register page ---------- */
 .ws-detail{padding:170px 0 130px}
+  .km-page-sec{background:var(--kirari-blue);padding:120px 0 20px}
 .wsd-title{font:400 clamp(42px,5.8vw,78px)/1.04 var(--serif);letter-spacing:-.015em;margin:0;color:#E6FF93;text-align:center}
 .wsd-photo{margin:52px auto 0;max-width:900px}
 .wsd-photo img{display:block;width:100%;height:min(56vh,520px);object-fit:cover;object-position:center;border-radius:12px}
@@ -809,7 +811,7 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 <div class="ov-group"><div class="ov-item" data-route="workshops"><a class="ov-mainlink" href="#/workshops"><span class="ov-name" data-en="Workshops" data-ja="ワークショップ">Workshops</span></a><button class="ov-chev" id="wsChev" type="button" aria-expanded="false" aria-controls="wsSub" aria-label="Show workshop list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg></button></div><div class="ov-sub" id="wsSub"><a class="ov-sub-item" href="#/wreath"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></a><a class="ov-sub-item" href="#/calendar"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></a></div></div>
 <a class="ov-item" href="#/faq" data-route="faq"><span class="ov-name" data-en="FAQ" data-ja="よくある質問">FAQ</span></a>
 <a class="ov-item" href="#/contact" data-route="contact"><span class="ov-name" data-en="Contact" data-ja="お問い合わせ">Contact</span></a>
-<a class="ov-item" href="mypage.html"><span class="ov-name" data-en="My Page" data-ja="マイページ">My Page</span></a>
+<a class="ov-item" href="#/mypage" data-route="mypage"><span class="ov-name" data-en="My Page" data-ja="マイページ">My Page</span></a>
 </div></nav>
 <div class="frame-scroll" id="frameScroll" aria-hidden="false"><span>Scroll Down</span><button type="button" aria-label="Scroll down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></button></div>
 <main id="top">
@@ -961,17 +963,218 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 </div></section>
 </div>
 
+<div class="page" data-page="mypage" id="pg-mypage">
+<section class="km-page-sec"><div class="km-wrap">
+  <span class="km-topstar" aria-hidden="true">✦</span>
+  <h1 class="km-title">My Page</h1>
+  <p class="km-subtitle">Your profile, bookings and recommendations.
+    <span class="ja">プロフィール・申込記録・おすすめワークショップ</span></p>
+
+  <!-- 會員 QR Code — 出席活動時出示打卡 -->
+  <section class="km-card km-qr-card">
+    <h2>Member QR Code<span class="star">✦</span></h2>
+    <p class="km-hint">出席活動時出示畀工作人員掃描打卡。Show this QR code at events for check-in.</p>
+    <div class="km-qr" id="member-qr"><p class="km-empty">Loading…</p></div>
+    <p class="km-qr-code" id="member-code"></p>
+    <p class="km-qr-name" id="member-qr-name"></p>
+  </section>
+
+  <!-- 個人資料 -->
+  <form class="km-card" id="profile-form">
+    <h2>Profile<span class="star">✦</span></h2>
+    <p class="km-hint">プロフィール — 申込のときに自動で入力されます。</p>
+    <div class="km-field">
+      <label>Email<span class="ja">メールアドレス（変更不可）</span></label>
+      <input type="email" id="m-email" disabled>
+    </div>
+    <div class="km-field">
+      <label for="m-name">Name<span class="ja">お名前</span></label>
+      <input type="text" id="m-name" autocomplete="name">
+    </div>
+    <div class="km-field">
+      <label for="m-phone">Phone<span class="ja">電話番号（当日の連絡用）</span></label>
+      <input type="tel" id="m-phone" autocomplete="tel">
+    </div>
+    <div class="km-field">
+      <label for="m-instagram">Instagram ID<span class="ja">Instagram ID</span></label>
+      <input type="text" id="m-instagram" placeholder="@">
+    </div>
+    <div class="km-field">
+      <label for="m-from">Where are you from?<span class="ja">ご出身</span></label>
+      <input type="text" id="m-from">
+    </div>
+    <div class="km-field">
+      <label>Interests<span class="ja">興味のあること（複数OK・おすすめに使います）</span></label>
+      <div class="km-checks" id="m-interests"></div>
+    </div>
+    <div class="km-field">
+      <label>Preferred language<span class="ja">当日期待する言語</span></label>
+      <div class="km-radios" id="m-language">
+        <label class="km-check"><input type="radio" name="m-lang" value="english"> English</label>
+        <label class="km-check"><input type="radio" name="m-lang" value="japanese"> 日本語</label>
+        <label class="km-check"><input type="radio" name="m-lang" value="both" checked> Both</label>
+      </div>
+    </div>
+    <div class="km-field">
+      <label>Photo permission<span class="ja">写真をInstagramに載せてもいいですか？</span></label>
+      <div class="km-radios" id="m-photo">
+        <label class="km-check"><input type="radio" name="m-photo" value="yes" checked> Yes</label>
+        <label class="km-check"><input type="radio" name="m-photo" value="yes_no_face"> Yes, but not my face</label>
+        <label class="km-check"><input type="radio" name="m-photo" value="no"> No</label>
+      </div>
+    </div>
+    <button class="km-btn" type="submit">Save profile</button>
+    <p class="km-msg" id="profile-msg" role="status"></p>
+  </form>
+
+  <!-- 推選 -->
+  <section class="km-card">
+    <h2>Recommended for you<span class="star">✦</span></h2>
+    <p class="km-hint">あなたへのおすすめ — プロフィールの「興味」に合わせて選んでいます。</p>
+    <div id="recommended"><p class="km-empty">Loading…</p></div>
+  </section>
+
+  <!-- 報名記錄 -->
+  <section class="km-card">
+    <h2>My bookings<span class="star">✦</span></h2>
+    <p class="km-hint">申込記録</p>
+    <h3 style="font-family:var(--km-serif);font-weight:400;margin:18px 0 4px">Upcoming</h3>
+    <div id="upcoming"><p class="km-empty">Loading…</p></div>
+    <h3 style="font-family:var(--km-serif);font-weight:400;margin:26px 0 4px">History</h3>
+    <div id="past"><p class="km-empty">Loading…</p></div>
+  </section>
+
+  <p style="text-align:center">
+    <button class="km-btn ghost small" id="btn-logout" type="button">Log out</button>
+  </p>
+</div></section>
+</div>
+
+<div class="page" data-page="login" id="pg-login">
+<section class="km-page-sec"><div class="km-wrap">
+  <span class="km-topstar" aria-hidden="true">✦</span>
+  <h1 class="km-title">Welcome</h1>
+  <p class="km-subtitle">Log in to book workshops faster and see your records.
+    <span class="ja">ログインすると、申込が簡単になり、参加記録が見られます。</span></p>
+
+  <div class="km-tabs" role="tablist">
+    <button class="km-tab" id="tab-login" role="tab" aria-selected="true" type="button">Log in</button>
+    <button class="km-tab" id="tab-signup" role="tab" aria-selected="false" type="button">Sign up</button>
+  </div>
+
+  <!-- 登入 -->
+  <form class="km-card" id="form-login">
+    <h2>Log in<span class="star">✦</span></h2>
+    <p class="km-hint">ログイン</p>
+    <div class="km-field">
+      <label for="login-email">Email<span class="ja">メールアドレス</span></label>
+      <input type="email" id="login-email" autocomplete="email" required>
+    </div>
+    <div class="km-field">
+      <label for="login-password">Password<span class="ja">パスワード</span></label>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+    </div>
+    <button class="km-btn block" type="submit">Log in</button>
+    <p class="km-msg" id="login-msg" role="status"></p>
+  </form>
+
+  <!-- 註冊 -->
+  <form class="km-card" id="form-signup" hidden>
+    <h2>Sign up<span class="star">✦</span></h2>
+    <p class="km-hint">新規登録 — 無料です。登録後は My Page でプロフィールを完成させてください。</p>
+    <div class="km-field">
+      <label for="signup-name">Name<span class="ja">お名前（任意）</span></label>
+      <input type="text" id="signup-name" autocomplete="name">
+    </div>
+    <div class="km-field">
+      <label for="signup-email">Email<span class="ja">メールアドレス</span></label>
+      <input type="email" id="signup-email" autocomplete="email" required>
+    </div>
+    <div class="km-field">
+      <label for="signup-password">Password<span class="ja">パスワード（6文字以上）</span></label>
+      <input type="password" id="signup-password" autocomplete="new-password" minlength="6" required>
+    </div>
+    <button class="km-btn block" type="submit">Create account</button>
+    <p class="km-msg" id="signup-msg" role="status"></p>
+  </form>
+
+  <p style="text-align:center"><a href="#/home" style="color:var(--km-muted);font-size:14px">Back to home</a></p>
+</div></section>
+</div>
+
+<div class="page" data-page="book" id="pg-book">
+<section class="km-page-sec"><div class="km-wrap">
+  <span class="km-topstar" aria-hidden="true">✦</span>
+  <h1 class="km-title">Register</h1>
+  <p class="km-subtitle">Confirm your booking — your profile details are already filled in.
+    <span class="ja">申込確認 — プロフィールの情報が自動で入っています。</span></p>
+
+  <!-- 未登入 -->
+  <section class="km-card" id="card-login" hidden>
+    <h2>Members book faster<span class="star">✦</span></h2>
+    <p class="km-hint">申込にはログイン（無料登録）が必要です。登録すると次回から自動入力されます。</p>
+    <p>
+      <a class="km-btn" id="btn-to-login" href="#/login">Log in</a>
+      <a class="km-btn ghost" id="btn-to-signup" href="#/login?tab=signup">Sign up</a>
+    </p>
+  </section>
+
+  <!-- 活動 + 確認 -->
+  <section class="km-card" id="card-book" hidden>
+    <h2 id="ws-title">Workshop<span class="star">✦</span></h2>
+    <p class="km-hint" id="ws-meta"></p>
+    <p id="ws-desc" style="font-size:14.5px"></p>
+
+    <div class="km-field">
+      <label>Booking as<span class="ja">申込者（プロフィールより）</span></label>
+      <p id="profile-summary" style="margin:4px 0 0;font-size:14.5px"></p>
+      <p style="margin:4px 0 0;font-size:12.5px"><a href="#/mypage" style="color:var(--km-lime)">Edit profile ／ プロフィールを編集</a></p>
+    </div>
+
+    <div class="km-field">
+      <label for="party">How many people, including you?<span class="ja">合計人数（本人含む）</span></label>
+      <select id="party">
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option>
+      </select>
+    </div>
+
+    <p style="font-size:13px;color:var(--km-muted)">
+      Please pay in cash on the day. Cancellations: up to 2 days before the event,
+      from My Page or by Instagram DM.<br>
+      参加費は当日現金でお支払いください。キャンセルはイベント2日前までに、My Page または Instagram DM でお願いします。
+    </p>
+
+    <button class="km-btn block" id="btn-confirm" type="button">Confirm booking</button>
+    <p class="km-msg" id="book-msg" role="status"></p>
+  </section>
+
+  <!-- 完成 -->
+  <section class="km-card" id="card-done" hidden>
+    <h2>You are booked!<span class="star">✦</span></h2>
+    <p class="km-hint">申込が完了しました。当日お会いできるのを楽しみにしています。</p>
+    <p><a class="km-btn" href="#/mypage">See it on My Page</a></p>
+  </section>
+
+  <section class="km-card" id="card-error" hidden>
+    <h2>Workshop not found<span class="star">✦</span></h2>
+    <p class="km-hint">指定されたワークショップが見つかりませんでした。</p>
+    <p><a class="km-btn ghost" href="#/home">Back to home</a></p>
+  </section>
+</div></section>
+</div>
+
 </main>
 <a class="reg-follow rf-wreath" href="#/register?ws=wreath" data-en="Register" data-ja="申し込む">Register</a>
 <a class="reg-follow rf-calendar" href="#/register?ws=calendar" data-en="Register" data-ja="申し込む">Register</a>
-<footer><div class="wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h3 class="news-title" data-en="Newsletter" data-ja="ニュースレター">Newsletter</h3><div class="news-block"><p class="news-copy" data-en="Be the first to hear about events." data-ja="イベントのお知らせをお届けします。">Be the first to hear about events.</p><form class="news-form" id="newsform" novalidate><div class="fld" id="fld-news-email"><label for="news-email"><span data-en="Enter your email address" data-ja="メールアドレス">Enter your email address</span> <span class="req">*</span></label><input type="email" id="news-email" autocomplete="email" data-en-ph="Email address" data-ja-ph="メールアドレス" placeholder="Email address"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div><div class="fld news-consent-fld" id="fld-news-consent"><div class="news-consent-row"><label class="news-consent" for="news-consent"><input type="checkbox" id="news-consent"><span data-en="Yes, subscribe me to your newsletter." data-ja="ニュースレターの配信を希望します。">Yes, subscribe me to your newsletter.</span></label></div><p class="fld-err" data-en="Please tick the box to agree before subscribing." data-ja="登録するには、チェックを入れて同意してください。">Please tick the box to agree before subscribing.</p></div><button class="btn news-btn" type="submit" data-en="Subscribe" data-ja="登録する">Subscribe</button><div class="news-notice" id="newsNotice" role="status"><span data-en="Thank you! Newsletter sign-up isn't open yet, so your email hasn't been saved. For the latest news, follow us on " data-ja="ありがとうございます！ニュースレターの登録はまだ受付を開始していないため、メールアドレスは保存されていません。最新情報はこちら：">Thank you! Newsletter sign-up isn't open yet, so your email hasn't been saved. For the latest news, follow us on </span><a href="https://www.instagram.com/kirariartclub/" target="_blank" rel="noopener">Instagram (@kirariartclub)</a></div></form></div><a class="foot-logo" href="#/home" aria-label="Kirari Art Club — home"><img src="kirari-logo-v2-white.png" alt="Kirari Art Club logo"></a><p class="foot-kicker" data-en="AN INTERNATIONAL CREATIVE COMMUNITY IN KANSAI" data-ja="関西の国際的なクリエイティブコミュニティ">AN INTERNATIONAL CREATIVE COMMUNITY IN KANSAI</p><div class="footlinks"><a href="#/about" data-en="ABOUT" data-ja="私たちについて">ABOUT</a><a href="#/workshops" data-en="WORKSHOPS" data-ja="ワークショップ">WORKSHOPS</a><a href="#/contact" data-en="CONTACT" data-ja="お問い合わせ">CONTACT</a><a href="#/faq" data-en="FAQ" data-ja="よくある質問">FAQ</a><a href="#/register" data-en="REGISTER" data-ja="申し込み">REGISTER</a><a href="mypage.html" data-en="MY PAGE" data-ja="マイページ">MY PAGE</a><a class="foot-top" href="#/home">BACK TO TOP <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-1px" aria-hidden="true"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg></a></div></div><div class="wrap"><p>© 2026 KIRARI ART CLUB · KANSAI, JAPAN</p></div></footer>
+<footer><div class="wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h3 class="news-title" data-en="Newsletter" data-ja="ニュースレター">Newsletter</h3><div class="news-block"><p class="news-copy" data-en="Be the first to hear about events." data-ja="イベントのお知らせをお届けします。">Be the first to hear about events.</p><form class="news-form" id="newsform" novalidate><div class="fld" id="fld-news-email"><label for="news-email"><span data-en="Enter your email address" data-ja="メールアドレス">Enter your email address</span> <span class="req">*</span></label><input type="email" id="news-email" autocomplete="email" data-en-ph="Email address" data-ja-ph="メールアドレス" placeholder="Email address"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div><div class="fld news-consent-fld" id="fld-news-consent"><div class="news-consent-row"><label class="news-consent" for="news-consent"><input type="checkbox" id="news-consent"><span data-en="Yes, subscribe me to your newsletter." data-ja="ニュースレターの配信を希望します。">Yes, subscribe me to your newsletter.</span></label></div><p class="fld-err" data-en="Please tick the box to agree before subscribing." data-ja="登録するには、チェックを入れて同意してください。">Please tick the box to agree before subscribing.</p></div><button class="btn news-btn" type="submit" data-en="Subscribe" data-ja="登録する">Subscribe</button><div class="news-notice" id="newsNotice" role="status"><span data-en="Thank you! Newsletter sign-up isn't open yet, so your email hasn't been saved. For the latest news, follow us on " data-ja="ありがとうございます！ニュースレターの登録はまだ受付を開始していないため、メールアドレスは保存されていません。最新情報はこちら：">Thank you! Newsletter sign-up isn't open yet, so your email hasn't been saved. For the latest news, follow us on </span><a href="https://www.instagram.com/kirariartclub/" target="_blank" rel="noopener">Instagram (@kirariartclub)</a></div></form></div><a class="foot-logo" href="#/home" aria-label="Kirari Art Club — home"><img src="kirari-logo-v2-white.png" alt="Kirari Art Club logo"></a><p class="foot-kicker" data-en="AN INTERNATIONAL CREATIVE COMMUNITY IN KANSAI" data-ja="関西の国際的なクリエイティブコミュニティ">AN INTERNATIONAL CREATIVE COMMUNITY IN KANSAI</p><div class="footlinks"><a href="#/about" data-en="ABOUT" data-ja="私たちについて">ABOUT</a><a href="#/workshops" data-en="WORKSHOPS" data-ja="ワークショップ">WORKSHOPS</a><a href="#/contact" data-en="CONTACT" data-ja="お問い合わせ">CONTACT</a><a href="#/faq" data-en="FAQ" data-ja="よくある質問">FAQ</a><a href="#/register" data-en="REGISTER" data-ja="申し込み">REGISTER</a><a href="#/mypage" data-en="MY PAGE" data-ja="マイページ">MY PAGE</a><a class="foot-top" href="#/home">BACK TO TOP <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-1px" aria-hidden="true"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg></a></div></div><div class="wrap"><p>© 2026 KIRARI ART CLUB · KANSAI, JAPAN</p></div></footer>
 
 <div class="reserve-card" id="reserveCard"><button class="rc-close" id="reserveClose" type="button" aria-label="Collapse registration ticket" aria-expanded="true" aria-controls="reserveCard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a class="ticket" href="#/register"><span class="tk-main"><span class="tk-title" data-en="Registration Open" data-ja="申し込み受付中">Registration Open</span><span class="tk-dates" data-en="12/12・Christmas Wreath・KOBE&#10;12/13・Calendar Collage・KOBE" data-ja="12/12・リース・KOBE&#10;12/13・カレンダーコラージュ・KOBE">12/12・Christmas Wreath・KOBE
 12/13・Calendar Collage・KOBE</span></span><span class="tk-stub"><span data-en="Book Now!" data-ja="予約する！">Book Now!</span></span></a></div>
 <button class="tk-tab" id="reserveTab" type="button" aria-label="Expand registration ticket" aria-expanded="false" aria-controls="reserveCard"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span data-en="Book Now!" data-ja="予約する！">Book Now!</span></button>
 
 <script>
-var pages={home:1,about:1,workshops:1,wreath:1,calendar:1,contact:1,faq:1,register:1};
+var pages={home:1,about:1,workshops:1,wreath:1,calendar:1,contact:1,faq:1,register:1,mypage:1,login:1,book:1};
 var ja=false;
 /* ---------- routing (hash, with ?ws= preselect) ---------- */
 function closeMenu(){document.body.classList.remove('menu-open');var mb=document.getElementById('menubtn');if(mb)mb.setAttribute('aria-expanded','false');}
@@ -988,6 +1191,7 @@ function route(){
   if(h==='register'){var m=/ws=(wreath|calendar)/.exec(qs);if(m)selectWorkshop(m[1]);}
   revealScan();
   if(pendingWs){var pw=pendingWs;pendingWs=null;var pel=document.getElementById('ws-'+pw);if(pel)setTimeout(function(){pel.scrollIntoView();},80);}
+  if(window.__kmRoute)window.__kmRoute(h,qs);
 }
 window.addEventListener('hashchange',route);
 /* ---------- overlay menu ---------- */
@@ -1391,6 +1595,273 @@ var newsConsentBox=document.getElementById('news-consent');
 if(newsConsentBox){newsConsentBox.addEventListener('change',function(){if(this.checked)setInvalid('fld-news-consent',false);});}}
 /* ---------- init ---------- */
 renderCalendar();route();revealScan();fsToggle();twInit();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="members.js"></script>
+<script>
+/* ---------- member pages inside the SPA : My Page (#/mypage), Log in / Sign up (#/login), Register-booking (#/book) ----------
+   The three kirari-members pages now live in index.html, so they share the
+   site header, menu and blue background like Contact. The standalone
+   mypage.html / auth.html / register.html files stay in the repo as a fallback.
+   Flows preserved: sign-up saves the name to the profile (so it shows on
+   My Page), and a workshop booking shows under My bookings on My Page.
+   Supabase is still not configured (config.js placeholder), so these pages
+   show "not set up yet" until then; weekend registration stays on Google Forms. */
+(function(){
+  var wired=false, client=null, members=null, state={profile:null}, currentQs="";
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function fmtDate(iso){var d=new Date(iso);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
+  function go(route){location.hash="#/"+route;}
+  function getMembers(){
+    if(members)return members;
+    if(!window.KirariMembers)return null;
+    client=KirariMembers.initSupabase();
+    if(!client)return null;
+    members=KirariMembers.createMembers(client);
+    return members;
+  }
+  function nextRoute(qs){
+    var m=/next=([^&]*)/.exec(qs||"");
+    var n=m?decodeURIComponent(m[1]):"mypage";
+    if(!/^(mypage|book\?ws=(wreath|calendar)|home|workshops)$/.test(n))n="mypage";
+    return n;
+  }
+  function msg(id,text,ok){var el=$(id);if(!el)return;el.textContent=text;el.className="km-msg "+(ok?"ok":"error");}
+
+  /* ---------- Log in / Sign up ---------- */
+  var authTab="login";
+  function showAuthTab(which){
+    authTab=which;
+    $("tab-login").setAttribute("aria-selected",which==="login");
+    $("tab-signup").setAttribute("aria-selected",which==="signup");
+    $("form-login").hidden=which!=="login";
+    $("form-signup").hidden=which!=="signup";
+  }
+  async function visitLogin(qs){
+    showAuthTab(/tab=signup/.test(qs||"")?"signup":"login");
+    var mem=getMembers();
+    if(!mem){msg("login-msg","Member system is not set up yet. (config.js)",false);msg("signup-msg","Member system is not set up yet. (config.js)",false);return;}
+    var s=await mem.getSession();
+    if(s.data)go(nextRoute(qs));
+  }
+
+  /* ---------- My Page ---------- */
+  function renderMemberQR(user){
+    var code="KIRARI-"+String(user.id).slice(0,8).toUpperCase();
+    var payload="KIRARI-MEMBER:"+user.id;
+    var qrEl=$("member-qr");
+    qrEl.innerHTML="";
+    if(window.QRCode){
+      new QRCode(qrEl,{text:payload,width:220,height:220,colorDark:"#111820",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+    }else{
+      qrEl.innerHTML='<p class="km-empty">QR code could not load — please use the member code below.</p>';
+    }
+    $("member-code").textContent=code;
+    $("member-qr-name").textContent=user.email||"";
+  }
+  function wsTitle(w){return esc(w.title_en)+(w.title_ja?' <span style="font-size:14px;color:var(--km-muted)">'+esc(w.title_ja)+"</span>":"");}
+  function wsMeta(w){return fmtDate(w.starts_at)+" · "+esc(w.venue)+(w.price_yen?" · ¥"+Number(w.price_yen).toLocaleString()+" (cash on the day)":"");}
+  function fillProfile(p){
+    $("m-name").value=p.full_name||"";
+    $("m-phone").value=p.phone||"";
+    $("m-instagram").value=p.instagram||"";
+    $("m-from").value=p.from_place||"";
+    var box=$("m-interests");
+    box.querySelectorAll("input[type=checkbox]").forEach(function(cb){cb.checked=(p.interests||[]).indexOf(cb.value)!==-1;});
+    document.querySelectorAll('#pg-mypage input[name="m-lang"]').forEach(function(r){r.checked=r.value===(p.preferred_language||"both");});
+    document.querySelectorAll('#pg-mypage input[name="m-photo"]').forEach(function(r){r.checked=r.value===(p.photo_permission||"yes");});
+  }
+  function renderRecommended(list){
+    var el=$("recommended");
+    if(!list.length){el.innerHTML='<p class="km-empty">No upcoming workshops right now — check back soon! ／ 現在募集中のワークショップはありません。</p>';return;}
+    el.innerHTML="";
+    list.forEach(function(w){
+      var div=document.createElement("div");
+      div.className="km-item";
+      div.innerHTML=
+        "<div><h3>"+wsTitle(w)+'</h3><div class="meta">'+wsMeta(w)+"</div>"+
+        (w.description_en?'<p class="desc">'+esc(w.description_en)+"</p>":"")+"</div>"+
+        "<div style='display:flex;flex-direction:column;gap:8px;align-items:flex-end'>"+
+        (w.match_score>0?'<span class="km-badge match">Matches your interests</span>':'<span class="km-badge dim">Coming soon</span>')+
+        '<a class="km-btn small" href="#/book?ws='+encodeURIComponent(w.slug)+'">Register</a></div>';
+      el.appendChild(div);
+    });
+  }
+  function renderBookings(upcoming,past){
+    var up=$("upcoming"),pa=$("past");
+    up.innerHTML="";pa.innerHTML="";
+    if(!upcoming.length)up.innerHTML='<p class="km-empty">No upcoming bookings. ／ 予定している申込はありません。</p>';
+    if(!past.length)pa.innerHTML='<p class="km-empty">No history yet. ／ まだ記録がありません。</p>';
+    upcoming.forEach(function(item){
+      var w=item.workshop;if(!w)return;
+      var div=document.createElement("div");
+      div.className="km-item";
+      div.innerHTML=
+        "<div><h3>"+wsTitle(w)+'</h3><div class="meta">'+wsMeta(w)+" · "+
+        item.registration.party_size+" person(s)</div></div>"+
+        '<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">'+
+        '<span class="km-badge">Booked</span>'+
+        '<button class="km-btn ghost small" type="button">Cancel</button></div>';
+      div.querySelector("button").addEventListener("click",async function(){
+        if(!confirm("Cancel this booking? ／ この申込をキャンセルしますか？"))return;
+        var r=await members.cancelRegistration(item.registration.id);
+        if(r.error){alert("Could not cancel: "+r.error.message);return;}
+        visitMyPage();
+      });
+      up.appendChild(div);
+    });
+    past.forEach(function(item){
+      var w=item.workshop;if(!w)return;
+      var label={attended:"Attended",cancelled:"Cancelled",no_show:"No-show",booked:"Booked"}[item.registration.status]||item.registration.status;
+      var div=document.createElement("div");
+      div.className="km-item";
+      div.innerHTML=
+        "<div><h3>"+wsTitle(w)+'</h3><div class="meta">'+wsMeta(w)+"</div></div>"+
+        '<span class="km-badge dim">'+label+"</span>";
+      pa.appendChild(div);
+    });
+  }
+  async function visitMyPage(){
+    var mem=getMembers();
+    if(!mem){$("recommended").innerHTML='<p class="km-empty">Member system is not set up yet. (config.js)</p>';$("member-qr").innerHTML='<p class="km-empty">Member system is not set up yet. (config.js)</p>';return;}
+    var session=await mem.getSession();
+    if(!session.data){go("login?next=mypage");return;}
+    renderMemberQR(session.data.user);
+    $("m-email").value=session.data.user.email||"";
+    var res=await mem.loadMyPage();
+    if(res.error){$("upcoming").innerHTML='<p class="km-empty">Could not load: '+esc(res.error.message)+"</p>";return;}
+    state.profile=res.data.profile||{};
+    fillProfile(state.profile);
+    if(state.profile.full_name)$("member-qr-name").textContent=state.profile.full_name;
+    renderRecommended(res.data.recommended);
+    renderBookings(res.data.upcoming,res.data.past);
+  }
+
+  /* ---------- Register-booking ---------- */
+  function showCard(el){["card-login","card-book","card-done","card-error"].forEach(function(k){$(k).hidden=$(k)!==el;});}
+  async function visitBook(qs){
+    var m=/ws=(wreath|calendar)/.exec(qs||"");
+    var slug=m?m[1]:null;
+    var mem=getMembers();
+    if(!mem||!slug){showCard($("card-error"));return;}
+    var session=await mem.getSession();
+    if(!session.data){
+      $("btn-to-login").href="#/login?next="+encodeURIComponent("book?ws="+slug);
+      $("btn-to-signup").href="#/login?tab=signup&next="+encodeURIComponent("book?ws="+slug);
+      showCard($("card-login"));return;
+    }
+    var ws=await mem.getWorkshopBySlug(slug);
+    if(ws.error||!ws.data){showCard($("card-error"));return;}
+    var w=ws.data;
+    $("ws-title").innerHTML=esc(w.title_en)+(w.title_ja?' <span style="font-size:16px;color:var(--km-muted)">'+esc(w.title_ja)+"</span>":"")+'<span class="star">✦</span>';
+    $("ws-meta").textContent=fmtDate(w.starts_at)+" · "+w.venue+(w.price_yen?" · ¥"+Number(w.price_yen).toLocaleString():"");
+    $("ws-desc").textContent=w.description_en||"";
+    var prof=await mem.getProfile();var p=prof.data||{};
+    $("profile-summary").textContent=(p.full_name||"(no name yet)")+" · "+(session.data.user.email||"")+(p.phone?" · "+p.phone:"")+(p.instagram?" · IG "+p.instagram:"");
+    showCard($("card-book"));
+  }
+
+  /* ---------- one-time wiring ---------- */
+  function wireOnce(){
+    if(wired)return;wired=true;
+    var box=$("m-interests");
+    if(box&&window.KirariMembers&&!box.children.length){
+      KirariMembers.INTERESTS.forEach(function(it){
+        var label=document.createElement("label");
+        label.className="km-check";
+        label.innerHTML='<input type="checkbox" value="'+it.value+'"> '+esc(it.en)+" / "+esc(it.ja);
+        box.appendChild(label);
+      });
+    }
+    $("tab-login").addEventListener("click",function(){showAuthTab("login");});
+    $("tab-signup").addEventListener("click",function(){showAuthTab("signup");});
+    $("form-login").addEventListener("submit",async function(e){
+      e.preventDefault();
+      var mem=getMembers();if(!mem)return;
+      var res=await mem.signIn($("login-email").value.trim(),$("login-password").value);
+      if(res.error){msg("login-msg","Could not log in: "+res.error.message,false);return;}
+      go(nextRoute(currentQs));
+    });
+    $("form-signup").addEventListener("submit",async function(e){
+      e.preventDefault();
+      var mem=getMembers();if(!mem)return;
+      var name=$("signup-name").value.trim();
+      var res=await mem.signUp($("signup-email").value.trim(),$("signup-password").value);
+      if(res.error){msg("signup-msg","Could not sign up: "+res.error.message,false);return;}
+      if(!res.data.session){
+        msg("signup-msg","Account created! Please check your email and click the confirmation link, then log in. ／ 確認メールを送りました。リンクを押してからログインしてください。",true);
+        showAuthTab("login");
+        return;
+      }
+      if(name)await mem.updateProfile({full_name:name});
+      go(nextRoute(currentQs));
+    });
+    $("profile-form").addEventListener("submit",async function(e){
+      e.preventDefault();
+      var mem=getMembers();if(!mem)return;
+      var interests=[];
+      box.querySelectorAll("input[type=checkbox]:checked").forEach(function(cb){interests.push(cb.value);});
+      var res=await mem.updateProfile({
+        full_name:$("m-name").value.trim(),
+        phone:$("m-phone").value.trim(),
+        instagram:$("m-instagram").value.trim(),
+        from_place:$("m-from").value.trim(),
+        interests:interests,
+        preferred_language:(document.querySelector('#pg-mypage input[name="m-lang"]:checked')||{}).value||"both",
+        photo_permission:(document.querySelector('#pg-mypage input[name="m-photo"]:checked')||{}).value||"yes"
+      });
+      var msgEl=$("profile-msg");
+      if(res.error){msgEl.textContent="Could not save: "+res.error.message;msgEl.className="km-msg error";return;}
+      msgEl.textContent="Saved! ／ 保存しました。";
+      msgEl.className="km-msg ok";
+      visitMyPage();
+    });
+    $("btn-logout").addEventListener("click",async function(){
+      var mem=getMembers();if(mem)await mem.signOut();
+      go("home");
+    });
+    $("btn-confirm").addEventListener("click",async function(){
+      var mem=getMembers();if(!mem)return;
+      var btn=this;btn.disabled=true;
+      var slug=(/ws=(wreath|calendar)/.exec(currentQs||"")||[])[1];
+      var ws=await mem.getWorkshopBySlug(slug);
+      if(ws.error||!ws.data){btn.disabled=false;return;}
+      var res=await mem.createRegistration(ws.data.id,Number($("party").value));
+      var msgEl=$("book-msg");
+      if(res.error){
+        btn.disabled=false;
+        if(res.error.message==="already_booked"){
+          msgEl.textContent="You have already booked this workshop. See My Page. ／ すでに申込済みです。";
+          msgEl.className="km-msg ok";
+        }else{
+          msgEl.textContent="Could not book: "+res.error.message;
+          msgEl.className="km-msg error";
+        }
+        return;
+      }
+      showCard($("card-done"));
+    });
+  }
+
+  /* ---------- route hook (called from the main route()) ---------- */
+  window.__kmRoute=function(h,qs){
+    currentQs=qs||"";
+    if(h==="mypage"||h==="login"||h==="book")wireOnce();
+    if(h==="mypage")visitMyPage();
+    else if(h==="login")visitLogin(qs);
+    else if(h==="book")visitBook(qs);
+  };
+  /* The main script may already have routed before this file loaded. */
+  (function(){
+    var raw=(location.hash||"").replace(/^#\/?/,"");
+    var parts=raw.split("?");
+    if(parts[0]==="mypage"||parts[0]==="login"||parts[0]==="book")window.__kmRoute(parts[0],parts[1]||"");
+  })();
+})();
+
 </script>
 </body>
 </html>

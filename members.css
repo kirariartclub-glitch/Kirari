@@ -20,7 +20,7 @@
 }
 
 .km-body{
-  margin:0;background:var(--km-ink);color:var(--km-cream);
+  margin:0;background:var(--km-blue);color:var(--km-cream);
   font-family:var(--km-sans);line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
