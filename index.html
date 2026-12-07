@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0484b6">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Kirari Art Club — an international creative community in Kobe, Kansai. Make things, make connections.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<title>Kirari Art Club — Make things, make connections</title>
+<style>
+:root{--ink:#111820;--ink2:#0b1118;--cream:#f3f0e8;--blue:#24649a;--kirari-blue:#0484B6;--red:#e53636;--lime:#E6FF93;--muted:#aeb8bf;--line:rgba(243,240,232,.18);--serif:"Playfair Display","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;--sans:"Manrope","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}
+body.routed .page{display:none}body.routed .page.on{display:block;animation:pageIn .55s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- film grain over the whole site ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+/* ---------- frame : fixed corner elements, no header bar ---------- */
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:fixed;top:0;left:0;right:0;z-index:70;padding:calc(18px + env(safe-area-inset-top)) calc(26px + env(safe-area-inset-right)) 0 calc(26px + env(safe-area-inset-left))}
+.brandmark{display:flex;align-items:center;flex:none}
+.brand-logo{display:block;width:auto;height:40px;flex:none}
+.h-tools{display:flex;align-items:center;gap:8px;flex:none}
+.langwrap{position:relative}
+.langpill{display:flex;align-items:center;gap:7px;background:#fff;color:#111820;border:0;border-radius:999px;padding:8px 13px;font-size:10px;font-weight:700;letter-spacing:.07em;min-height:34px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.langpill svg{flex:none}.langpill .chev{transition:transform .25s}
+.langwrap.open .langpill .chev{transform:rotate(180deg)}
+.langmenu{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:#111820;border-radius:14px;padding:6px;min-width:176px;box-shadow:0 18px 44px rgba(0,0,0,.45);display:none;z-index:80}
+.langwrap.open .langmenu{display:block}
+.langmenu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;background:transparent;border:0;border-radius:9px;padding:11px 12px;font-size:14px;color:#111820;text-align:left}
+.langmenu button:hover{background:#f0eee4}
+.langmenu button .ck{color:#7a8c00;font-weight:700;visibility:hidden}
+.langmenu button.sel .ck{visibility:visible}
+.langmenu button.sel{font-weight:700}
+.igbtn{width:34px;height:34px;border:1px solid rgba(243,240,232,.55);border-radius:50%;display:grid;place-items:center;flex:none;transition:.2s;background:rgba(17,24,32,.25);backdrop-filter:blur(6px)}
+.igbtn:hover{border-color:var(--lime)}.igbtn:hover svg *{stroke:var(--lime)}
+.menu-btn{display:flex;align-items:center;background:rgba(17,24,32,.25);backdrop-filter:blur(6px);border:1px solid rgba(243,240,232,.55);color:var(--cream);border-radius:999px;padding:8px 13px;min-height:34px;flex:none}
+.menu-btn .lines{display:flex;flex-direction:column;gap:5px}
+.menu-btn .lines span{display:block;width:15px;height:2px;background:var(--cream);transition:.25s}
+body.menu-open .menu-btn .lines span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+body.menu-open .menu-btn .lines span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+body.menu-open{overflow:hidden}
+.frame-loc{position:absolute;left:calc(26px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:#fff;pointer-events:none}
+.frame-scroll{position:fixed;right:calc(22px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .4s}
+.frame-scroll span{writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45),0 0 2px rgba(0,0,0,.35)}
+.frame-scroll button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,240,232,.5);background:rgba(17,24,32,.25);backdrop-filter:blur(6px);color:var(--cream);display:grid;place-items:center;transition:.2s}
+.frame-scroll button:hover{border-color:var(--lime);color:var(--lime)}
+.frame-scroll button svg{animation:scrollDrop 2.2s ease-in-out infinite}
+@keyframes scrollDrop{0%{transform:translateY(-5px);opacity:0}28%{transform:translateY(-1px);opacity:1}72%{transform:translateY(3px);opacity:1}100%{transform:translateY(7px);opacity:0}}
+.frame-scroll.off{opacity:0;pointer-events:none}
+body:not([data-route="home"]) .frame-scroll{display:none}
+/* ---------- full-screen overlay menu ---------- */
+.overlay{position:fixed;inset:0;background:var(--ink2);z-index:60;padding:128px max(24px,calc((100vw - 1240px)/2)) 40px;display:none;overflow-y:auto}
+body.menu-open .overlay{display:block;animation:ovFade .3s ease both}
+@keyframes ovFade{from{opacity:0}to{opacity:1}}
+.ov-list{border-top:1px solid var(--line)}
+.ov-item{display:flex;align-items:baseline;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding-left .25s}
+body.menu-open .ov-item{animation:ovIn .45s ease both}
+body.menu-open .ov-item:nth-child(1){animation-delay:.05s}body.menu-open .ov-item:nth-child(2){animation-delay:.1s}body.menu-open .ov-item:nth-child(3){animation-delay:.15s}body.menu-open .ov-item:nth-child(4){animation-delay:.2s}body.menu-open .ov-item:nth-child(5){animation-delay:.25s}body.menu-open .ov-item:nth-child(6){animation-delay:.3s}
+@keyframes ovIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ov-item:hover{padding-left:14px}
+.ov-name{font:500 clamp(38px,6.8vw,68px)/1.02 var(--serif);letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
+.ov-item:hover .ov-name{color:var(--lime)}
+.ov-meta{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:none}
+/* ---------- hero : daisy photo base + sparkling lime logo + corner micro-type ---------- */
+.hero{position:relative;min-height:100svh;min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:var(--ink2);padding:calc(20.5svh + env(safe-area-inset-top)) 20px 64px}
+.hero-bg{position:absolute;inset:0;background:url(assets/hero-bg.jpg) center/cover no-repeat}
+.hero-stage{position:relative;display:flex;flex-direction:column;align-items:center;transform:translateY(5svh);transform:translateY(5dvh)}
+.hero-logo{position:relative;width:min(55vw,420px,calc((100svh - 290px)*1.8894));filter:drop-shadow(0 18px 44px rgba(3,16,34,.38));animation:heroFadeIn 2.4s ease both}
+@keyframes heroFadeIn{from{opacity:0}to{opacity:1}}
+.hero-logo-img{display:block;width:100%;height:auto}
+.hero-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.18) 50%,transparent 68%);background-size:280% 100%;background-position:130% 0;opacity:0;-webkit-mask-image:url(assets/kirari-logo-hero.png);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-image:url(assets/kirari-logo-hero.png);mask-size:100% 100%;mask-repeat:no-repeat;animation:heroShine 5.6s ease-in-out 2.5s infinite}
+@keyframes heroShine{0%{background-position:130% 0;opacity:0}10%{opacity:1}38%{background-position:-30% 0;opacity:1}48%,100%{background-position:-30% 0;opacity:0}}
+/* Star flip (final spec, site-wide): every ✦ star in this spec turns around its vertical axis — rotateY 0deg -> 180deg over 2.4s, ease-in-out (sine-like), looping forever, transform-origin dead centre. The four-point star reads the same front and back, so 180deg joins back to 0deg seamlessly. Never a flat in-plane spin, never a scaleX squeeze. Under prefers-reduced-motion every star animation is stopped (see the reduced-motion blocks). */
+@keyframes starFlip{from{transform:perspective(160px) rotateY(0deg)}to{transform:perspective(160px) rotateY(180deg)}}
+/* The hero logo's two stars are separate flipping elements, not part of the logo image: the hero uses a hero-only copy of the logo (assets/kirari-logo-hero.png) with its two baked-in stars erased — pixel-exact, they were isolated components — and each .spark carries the logo's own extracted star (assets/kirari-star-hero.png, 94x84) centred on the erased spot, so at rest the logo looks exactly as before and the flip is genuinely visible. The master logo file itself is untouched (About page and footer still use it). The shine mask follows the same hero copy. */
+.spark{position:absolute;width:8.21%;aspect-ratio:94/84;transform:translate(-50%,-50%);pointer-events:none}
+.spark img{display:block;width:100%;height:100%;transform-origin:50% 50%;filter:drop-shadow(0 0 6px rgba(230,255,147,.55));animation:starFlip 2.4s ease-in-out infinite}
+.spark-1{left:27.84%;top:7.48%}
+.spark-2{left:94.40%;top:7.49%}
+/* the two hero logo stars flip together, in phase (no offset) */
+.h-kicker{margin:-7svh 0 calc(59px + 3.5svh);color:#82FAFF;font-size:clamp(10px,2.6vw,11px);font-weight:700;letter-spacing:.065em;text-transform:uppercase;white-space:nowrap;max-width:calc(100vw - 32px);text-align:center;min-height:1.55em;animation:heroFadeIn 2.4s ease .5s both}
+.tw-caret{display:inline-block;width:2px;height:.92em;margin-left:3px;background:#82FAFF;vertical-align:-.1em;animation:twBlink 1.06s linear infinite}
+@keyframes twBlink{0%,49%{opacity:.85}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tw-caret{display:none}}
+.hero-actions{margin-top:calc(59px + 3.5svh);display:flex;flex-direction:column;gap:10px;width:min(55vw,420px,calc((100svh - 290px)*1.8894))}
+.hero-actions .btn{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:15px 23px;font-weight:700;font-size:13px;letter-spacing:.02em;border:1px solid var(--cream);transition:.2s;min-height:48px;background:transparent;color:var(--cream);font-family:var(--serif)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn:hover{transform:translateY(-3px)}
+.btn.sm{padding:11px 18px;min-height:42px;font-size:11.5px}
+.btn.ghost{background:rgba(11,17,24,.38);backdrop-filter:blur(8px);border-color:rgba(243,240,232,.85);color:var(--cream)}
+/* Button restyle (Imperia Vex-style, site-wide): every .btn is a pill with upright serif text (set on .btn above) and a ✦ star after the text. The star is a CSS ::after — an SVG mask filled with currentColor, so each button keeps its own colours — and it is STATIC: button stars do not run the starFlip animation (only the hero logo stars, the page-top stars and the home big-title stars flip). CSS-only on purpose: the EN/JA language swap rewrites button text nodes, which would wipe an in-markup star; the pseudo-element is untouched by it. Font sizes, destinations and behaviour are unchanged. This upright-serif treatment is for buttons only; no other text follows it. */
+.btn::after,.pk-book::after{content:"";flex:none;width:.95em;height:.95em;background:currentColor;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z'/%3E%3C/svg%3E");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;transform-origin:50% 50%}
+.marquee{background:var(--lime);color:var(--ink);padding:9px 0;overflow:hidden;font:500 18px var(--serif)}
+.marquee-track{display:flex;width:max-content;animation:mqRight 40s linear infinite}
+@keyframes mqRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mq-chunk{display:inline-flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap}
+.mq-sep{flex:none;display:block;width:11px;height:11px}
+/* ---------- sections & index lists ---------- */
+section{padding:130px 0}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:48px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
+h2{font:400 clamp(48px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em;margin:14px 0 0}
+.intro{max-width:360px;color:var(--muted);font-size:14px}
+.home-intro{padding:0 0 130px}
+.why-screen{display:flex;flex-direction:column;justify-content:center;padding:68px 0}
+.home-brand{font:400 clamp(40px,5vw,68px)/1.05 var(--serif);letter-spacing:-.01em;margin:0;max-width:760px}
+.home-intro .intro{max-width:520px;margin-top:22px;font-size:15px}
+/* Why Kirari: body copy set one step smaller than the generic .intro (15px -> 13.5px, both languages; the title keeps its own size and the forced line breaks are unchanged). Gap between the two paragraphs = 11px + 1% of viewport height */
+.why-screen .intro{margin-bottom:0;font-size:13.5px}
+.why-screen .intro + .intro{margin-top:calc(11px + 1svh);margin-top:calc(11px + 1dvh)}
+/* Why Kirari heading treatment: the small lime ✦ star (inline SVG, same four-point sparkle path as the hero logo sparks) sits directly above the large centred upright serif title inside the centred group. Colours unchanged — blue #0484B6 ground, fluorescent #E6FF93 star and title. */
+.why-star{display:flex;justify-content:center;margin-bottom:20px}
+.why-star svg{display:block;width:26px;height:26px;transform-origin:50% 50%;animation:starFlip 2.4s ease-in-out infinite}
+/* Home big-title stars (Our Purpose / Workshops): the same fluorescent ✦, centred directly above the title, running the same site-wide starFlip animation as the Why Kirari star above. */
+.home-star{display:flex;justify-content:center;margin-bottom:18px}
+.home-star svg{display:block;width:26px;height:26px;transform-origin:50% 50%;animation:starFlip 2.4s ease-in-out infinite}
+@media(max-width:720px){.home-star{margin-bottom:14px}.home-star svg{width:22px;height:22px}}
+@media(max-width:720px){.why-star{margin-bottom:16px}.why-star svg{width:22px;height:22px}}
+/* Stop-2 screen unit: landed on stop 2, the screen is composed of a thin 64px tail of the hero photo above the marquee, then the lime marquee, the blue Why Kirari block and the photo strip band flowing along the bottom — exactly one viewport height in total. The unit itself is therefore one viewport height minus the 64px hero tail (the scroll stop sits 64px above the marquee's top edge — see STOP2_TAIL in the script). The marquee and the photo strip keep their existing heights (the strip keeps auto-flowing as before); the only block that changes size is the blue Why Kirari block, which flexes to fill what remains and is therefore 64px shorter than in the original full-screen unit — its excess empty blue above and below the (unchanged, still centred) text is trimmed by that amount. */
+.why-unit{display:flex;flex-direction:column;min-height:calc(100svh - 64px);min-height:calc(100dvh - 64px)}
+.why-wrap{display:flex;flex:1 1 auto;min-height:0}
+.why-unit .why-screen{flex:1 1 auto}
+/* ---------- home : Our Purpose + Join Us fill one screen together (.purpose-screen is a full-viewport flex stage centring the two blocks). It is exactly one full viewport height, so landed on this stop the screen's bottom edge ends flush with the section's own bottom edge and the Workshops title below (which also has a 26px margin-top) stays completely out of frame. ---------- */
+.purpose-screen{min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:24px 32px 0}
+.home-purpose{display:flex;flex-direction:column;justify-content:center;padding:0;text-align:center}
+/* Our Purpose title: same upright serif display style as the Why Kirari title, in fluorescent lime */
+.hp-title{font:400 clamp(40px,5vw,68px)/1.05 var(--serif);letter-spacing:-.01em;margin:0;color:#E6FF93}
+.home-purpose + .list-label{margin-top:26px}
+/* Our Purpose timeline: no cards — the stations sit directly on the orange ground. A vertical solid line in fluorescent lime runs down the left, with a lime station dot level with each title; every station is dot, then its lime title, then the white body text under it. Small-title letter-spacing: unset (normal / 0) — there is no numeric value to halve, so it stays normal. */
+.hp-values{display:flex;flex-direction:column;gap:30px;margin-top:40px;padding-left:34px;position:relative;text-align:left}
+.hp-value{position:relative}
+.hp-value::before{content:"";position:absolute;z-index:2;left:-29px;top:calc(clamp(27px,3vw,37px)*.575);transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#E6FF93}
+.hp-value:not(:last-child)::after{content:"";position:absolute;left:-25px;top:calc(clamp(27px,3vw,37px)*.575);height:calc(100% + 30px);border-left:2px solid #E6FF93}
+.hp-name{font:500 clamp(27px,3vw,37px)/1.15 var(--serif);font-weight:500;margin:0;color:#E6FF93;text-align:left;position:relative;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+@media(max-width:720px){
+.hp-value::before{left:-22px;width:8px;height:8px;top:calc(19px*.575)}
+.hp-value:not(:last-child)::after{left:-19px;top:calc(19px*.575);height:calc(100% + 26px)}
+}
+/* Our Purpose timeline entrance: the .tl-anim / .tl-play classes are added by JS only when the visitor has not requested reduced motion (a CSS guard below also forces the static state under reduced motion). Strictly sequential per station — each step starts only after the previous one has finished, no overlaps: dot pops in (0.23s), then the title fades in (0.33s), then the body text fades in (0.33s), then that station's line segment grows downward — a clip-path reveal (0.39s) — to the next dot, which pops in only after the line completes. The line is drawn per segment (one ::after per station), never as a single whole line. The whole schedule is the original one scaled by x0.65 (5.75s -> 3.74s total), order and gaps preserved. */
+.tl-anim .hp-value::before{opacity:0;transform:translateY(-50%) scale(.25);transition:opacity .23s ease,transform .23s ease}
+.tl-anim .hp-value:not(:last-child)::after{clip-path:inset(0 0 100% 0);transition:clip-path .39s ease}
+.tl-anim .hp-name,.tl-anim .hp-text{opacity:0;transform:translateY(7px);transition:opacity .33s ease,transform .33s ease}
+.tl-anim.tl-play .hp-value::before{opacity:1;transform:translateY(-50%) scale(1)}
+.tl-anim.tl-play .hp-value:not(:last-child)::after{clip-path:inset(0 0 0% 0)}
+.tl-anim.tl-play .hp-name,.tl-anim.tl-play .hp-text{opacity:1;transform:none}
+/* Delay schedule (t=0 when .tl-play is added, once the screen has landed on stop 3; every value is the original x0.65): station 1 dot 0.00s +0.23s pop (ends 0.23s); station 1 title 0.26s +0.33s fade (ends 0.59s); station 1 text 0.62s +0.33s fade (ends 0.95s); line 1→2 0.98s +0.39s grow (ends 1.37s); station 2 dot 1.40s +0.23s pop (ends 1.63s); station 2 title 1.66s +0.33s fade (ends 1.99s); station 2 text 2.02s +0.33s fade (ends 2.35s); line 2→3 2.37s +0.39s grow (ends 2.76s); station 3 dot 2.80s +0.23s pop (ends 3.03s); station 3 title 3.06s +0.33s fade (ends 3.39s); station 3 text 3.41s +0.33s fade (all done 3.74s). */
+.tl-anim .hp-value:nth-child(1)::before{transition-delay:0s}
+.tl-anim .hp-value:nth-child(1) .hp-name{transition-delay:.26s}
+.tl-anim .hp-value:nth-child(1) .hp-text{transition-delay:.62s}
+.tl-anim .hp-value:nth-child(1)::after{transition-delay:.98s}
+.tl-anim .hp-value:nth-child(2)::before{transition-delay:1.4s}
+.tl-anim .hp-value:nth-child(2) .hp-name{transition-delay:1.66s}
+.tl-anim .hp-value:nth-child(2) .hp-text{transition-delay:2.02s}
+.tl-anim .hp-value:nth-child(2)::after{transition-delay:2.37s}
+.tl-anim .hp-value:nth-child(3)::before{transition-delay:2.8s}
+.tl-anim .hp-value:nth-child(3) .hp-name{transition-delay:3.06s}
+.tl-anim .hp-value:nth-child(3) .hp-text{transition-delay:3.41s}
+/* Join Us reveal: the whole block (the closing lines + the Join Us! button) stays fully hidden while the timeline above runs, then fades in with the same style as the timeline fades (opacity + 7px rise, 0.5s ease). Station 3's text finishes at 3.74s, so the fade is delayed to 3.84s and completes at 4.34s. When .tl-anim is absent (reduced motion — JS never adds it) the block is simply visible, as before. */
+.tl-anim + .home-join{opacity:0;transform:translateY(7px);transition:opacity .5s ease,transform .5s ease;transition-delay:3.84s}
+.tl-anim.tl-play + .home-join{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+.tl-anim .hp-value::before{opacity:1;transform:translateY(-50%);transition:none}
+.tl-anim .hp-name,.tl-anim .hp-text{opacity:1;transform:none;transition:none}
+.tl-anim .hp-value:not(:last-child)::after{clip-path:none;transition:none}
+.tl-anim + .home-join{opacity:1;transform:none;transition:none}
+}
+/* PICK UP heading: same display grade as the Our Purpose title */
+.pickup-title{font:400 clamp(40px,5vw,68px)/1.05 var(--serif);letter-spacing:-.01em;color:#E6FF93;margin:26px 0 0;text-align:center}
+.hp-text{font-size:14.5px;line-height:1.7;margin:10px 0 0;color:#fff;text-align:left;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+/* ---------- home : photo strip (workshop photos flowing right, between Why Kirari and Our Purpose; height ≈ one third of the screen) ---------- */
+.photo-strip{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);height:clamp(240px,33svh,320px)}
+.ps-track{display:flex;width:max-content;height:100%;animation:mqRight 45s linear infinite}
+.ps-group{display:flex;gap:0;padding-right:0;height:100%}
+.ps-group img{height:100%;aspect-ratio:4/5;object-fit:cover;display:block;flex:none}
+@media(prefers-reduced-motion:reduce){.ps-track{animation:none}}
+/* ---------- home : Join Us (follows Our Purpose on the same orange ground) ---------- */
+.home-join{padding:0;margin-top:38px;text-align:center}
+/* Join Us closing copy: one paragraph, the two sentences split by a forced line break (no paragraph gap), set in bold fluorescent lime a step larger than the body text; the Join Us! call to action is a lime .btn.primary under it (see .hj-btn), styled like the cards' Register buttons */
+.hj-close{margin:0 auto;font-size:17px;line-height:1.7;font-weight:700;color:var(--lime);text-shadow:0 1px 10px rgba(0,0,0,.35);max-width:640px}
+/* First sentence only (EN): never wraps, so "…across Kansai." stays on one line instead of orphaning "Kansai." onto the next; the second sentence keeps its own forced two-line wrap. At phone widths the whole paragraph takes one unified size per language (see the ≤720px block) — the largest size at which this first sentence still fits the measure. */
+html[lang="en"] .hj-s1{white-space:nowrap}
+/* JA sentences: each on its own single line too — the first sentence never wraps (so it cannot orphan its tail), and the second is likewise kept whole instead of leaving a stub last line; at phone widths the whole paragraph takes one unified size (see the ≤720px block) so neither sentence overflows */
+html[lang="ja"] .hj-s1,html[lang="ja"] .hj-s2{white-space:nowrap}
+.hj-btn{margin-top:24px}
+/* ---------- home : below-hero section on the orange-flower photo (original colours, cover) ---------- */
+.home-intro{background:linear-gradient(rgba(255,248,238,.14),rgba(255,248,238,.14)),url(assets/home-below-bg.jpg) center 38%/cover no-repeat;color:var(--ink);overflow:clip}
+.why-screen{position:relative;z-index:0}
+.why-screen::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:var(--kirari-blue)}
+/* Why Kirari dark treatment: white, centre-aligned text over the darkened photo */
+.why-screen{text-align:center}
+.why-screen .home-brand{color:#E6FF93;text-shadow:0 2px 18px rgba(0,0,0,.35);margin-left:auto;margin-right:auto;text-align:center}
+.home-intro .why-screen .intro{color:#E6FF93;margin-left:auto;margin-right:auto;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.home-intro .kicker{color:var(--ink)}
+.home-intro .intro{color:rgba(17,24,32,.8)}
+.home-intro .list-label{color:var(--ink)}
+.home-intro .idx{border-top-color:rgba(17,24,32,.38)}
+.home-intro .idx-row{border-bottom-color:rgba(17,24,32,.38)}
+.home-intro .idx-row:hover{background:rgba(17,24,32,.07)}
+.home-intro .idx-num{color:var(--ink);font-weight:700}
+.home-intro .idx-main p{color:rgba(17,24,32,.74)}
+.home-intro .idx-year{color:var(--ink)}
+.home-intro .idx-tag{color:var(--ink)}
+.home-intro .idx-arrow{color:var(--ink)}
+.list-label{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--lime);margin:74px 0 0}
+.idx{border-top:1px solid var(--line);margin-top:22px}
+.idx-row{display:grid;grid-template-columns:58px 1fr auto;gap:22px;align-items:baseline;padding:30px 8px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s}
+.idx-row:hover{background:rgba(230,255,147,.05);padding-left:18px}
+.idx-num{font-size:12px;color:var(--lime);letter-spacing:.07em}
+.idx-main h3{font:500 clamp(30px,3.6vw,46px)/1.05 var(--serif);font-weight:500;margin:0 0 8px}
+.idx-main p{font-size:13px;color:var(--muted);margin:0;max-width:460px}
+.idx-meta{text-align:right;flex:none}
+.idx-year{display:block;font-size:14px;color:var(--cream);white-space:nowrap}
+.idx-tag{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);margin-top:6px;white-space:nowrap}
+.idx-arrow{display:inline-block;margin-top:8px;color:var(--lime);font-size:15px;transition:transform .25s}
+.idx-arrow svg{display:block}
+.idx-row:hover .idx-arrow{transform:translateX(5px)}
+/* ---------- home : PICK UP workshop cards (horizontal swipe) ---------- */
+.pickup{margin-top:22px}
+/* The track breaks out of .wrap on the right only: the negative right margin (exactly the wrap's right inset, since .wrap is centred) stretches the track to the viewport's right edge, so the next card is clipped by the screen edge itself and no strip of the orange section ground shows on the right. The left inset is untouched. The matching right padding keeps the same inset at the end of the swipe. */
+.pk-track{display:flex;gap:42px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:calc(50% - 50vw);padding-right:calc(50vw - 50%)}
+.pk-track::-webkit-scrollbar{display:none}
+.pk-card{flex:0 0 min(78%,400px);scroll-snap-align:start;color:var(--ink)}
+.pk-img{display:block;border-radius:10px;overflow:hidden}
+.pk-img img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.pk-img:hover img,.pk-card:focus-visible .pk-img img{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.pk-img img{transition:none}.pk-img:hover img,.pk-card:focus-visible .pk-img img{transform:none}}
+/* Under each poster there is only the Register button — no date pill, event name or venue line (the poster itself carries all three) */
+.pk-book{display:inline-flex;align-items:center;gap:7px;margin-top:13px;background:var(--lime);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.05em;padding:9px 16px;border-radius:999px;font-family:var(--serif)}
+/* ---------- about : page composition (2026-12-06 spec) — a centred single-column flow on the page blue ground: page-top flipping star, "About Us" kicker, the A1 community title (fluorescent #E6FF93, centred, upright thin serif; kept in English in JA mode), a full-width workshop photo, the Kirari Art Club heading + intro, the Our Purpose kicker with the interactive Connect / Create / Culture word rows below it (the .about-words block, unchanged), a second full-width workshop photo, the Our Events copy, the two workshop cards (the Workshops page .ev-card pattern, linking to each workshop detail page), the three asterisk lines, and a Join Us! pill button to the Workshops page. The earlier Tradica-style composition rules (.ab-hero-*, .ab-mission, .ab-cta …) are retired and unused. ---------- */
+.about-new{background:var(--kirari-blue);position:relative;overflow:hidden;padding:180px 0 120px}
+.about-hero{position:relative;z-index:3;text-align:left}
+.about-hero .page-star{margin-bottom:22px}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.85fr);gap:56px;align-items:end}
+.ab-hero-title{font:400 clamp(46px,6.2vw,88px)/.99 var(--serif);letter-spacing:-.015em;margin:0;color:var(--cream);text-transform:uppercase}
+html[lang="ja"] .ab-hero-title{font-size:clamp(38px,5vw,68px);line-height:1.12;text-transform:none}
+.ab-hero-intro{font-size:15.5px;line-height:1.75;color:var(--cream);margin:0;padding-bottom:58px;max-width:400px;justify-self:end}
+.ab-hero-intro .ab-lead{display:block;font-weight:700;font-size:18.5px;line-height:1.5;margin-bottom:12px}
+/* Hero overlap: the big picture is pulled up underneath the hero text block, so the title's lower edge sits over the photo's top edge */
+.about-bigpic{margin:-44px 0 0;position:relative;z-index:1}
+.about-bigpic img{display:block;width:100%;height:min(62vh,560px);object-fit:cover;object-position:center 38%;border-radius:10px}
+/* White serrated circular badge on the hero photo (Tradica's JOIN THE COMMUNITY badge, Kirari version): a many-point starburst disc in white with dark "Join Us!" text, tilted slightly, linking to the Workshops page */
+.ab-badge{position:absolute;left:30px;bottom:30px;width:126px;height:126px;display:grid;place-items:center;transform:rotate(-10deg);transition:transform .25s;z-index:2}
+.ab-badge:hover{transform:rotate(0deg) scale(1.05)}
+.ab-badge svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 22px rgba(3,16,34,.35))}
+.ab-badge span{position:relative;font-size:14.5px;font-weight:800;letter-spacing:.03em;color:var(--ink);text-align:center;line-height:1.25;padding:0 18px}
+/* Mission split: photo left (fluorescent slanted quote block on its lower-left corner), purpose label + interactive word rows right */
+.ab-mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px;margin-top:110px;align-items:start;text-align:left}
+.ab-mission-photo{position:relative;margin:0}
+.ab-mission-photo>img{display:block;width:100%;height:540px;object-fit:cover;object-position:center;border-radius:10px}
+.ab-quote{position:absolute;left:0;bottom:34px;max-width:82%;background:var(--lime);color:var(--ink);font-size:15px;font-weight:700;line-height:1.65;padding:22px 26px 20px;clip-path:polygon(0 9%,100% 0,100% 100%,0 100%);margin:0}
+.ab-mission .kicker{color:var(--lime);margin:0}
+.ab-mission .about-words{margin-top:22px}
+/* Interactive word rows (Modda-style): three big words stacked one per row, each with a small square marker at the right. All rows start collapsed — word only. The open row becomes a full fluorescent #E6FF93 band with dark text and its paragraph revealed; only one row is open at a time. Desktop opens on hover, touch / click toggles. */
+.about-words{margin-top:64px;text-align:left;border-bottom:1px solid rgba(243,240,232,.4)}
+.aw-row{border-top:1px solid rgba(243,240,232,.4);padding:20px 26px 22px;transition:background .3s ease,border-color .3s ease}
+.aw-row.open{background:#E6FF93;border-color:#E6FF93;color:var(--ink)}
+.aw-h{margin:0}
+.aw-head{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.aw-word{font:600 clamp(46px,7.2vw,86px)/1.04 var(--serif);letter-spacing:-.01em;color:var(--cream);transition:color .3s ease}
+html[lang="ja"] .aw-word{font-size:clamp(38px,6.4vw,74px)}
+.aw-row.open .aw-word{color:var(--ink)}
+.aw-mark{flex:none;width:12px;height:12px;background:var(--lime);transition:background .3s ease,transform .3s ease}
+.aw-row.open .aw-mark{background:var(--ink);transform:rotate(45deg)}
+.aw-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1)}
+.aw-body>p{overflow:hidden;min-height:0;margin:0;padding-top:0;font-size:15px;line-height:1.75;max-width:600px;color:var(--cream);transition:color .3s ease}
+.aw-row.open .aw-body{grid-template-rows:1fr}
+.aw-row.open .aw-body>p{color:var(--ink);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.aw-row,.aw-word,.aw-mark,.aw-body,.aw-body>p{transition:none}}
+/* Full-width photo banner between the word rows and Join Us: breaks out of .wrap to the section's full width (the section's overflow:hidden clips the 100vw box, so it never causes horizontal scrolling) */
+.about-banner{margin:96px 0 0}
+.about-banner img{display:block;width:100%;height:min(56vh,520px);object-fit:cover;object-position:center 30%}
+/* Split CTA (Tradica's closing split, Kirari version): left a fluorescent panel with the Join Us title centred and the workshops button under it (dark button on the lime ground); right a photo with a giant translucent italic "Kirari" overlaid at its lower right */
+.ab-cta{display:grid;grid-template-columns:1fr 1fr;margin-top:96px;border-radius:12px;overflow:hidden;text-align:left}
+.ab-cta-left{background:var(--lime);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 44px;gap:30px}
+.ab-cta-title{font:400 clamp(42px,5vw,68px)/1.05 var(--serif);letter-spacing:-.01em;margin:0;color:var(--ink)}
+.ab-cta-left .btn{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.ab-cta-photo{position:relative;margin:0;min-height:400px;overflow:hidden}
+.ab-cta-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.ab-cta-giant{position:absolute;right:14px;bottom:0;font:italic 600 clamp(72px,8.5vw,128px)/.95 var(--serif);color:rgba(243,240,232,.5);letter-spacing:-.015em;pointer-events:none;white-space:nowrap}
+/* ---------- about : new-spec blocks (see the composition comment above) ---------- */
+.ab-kicker{text-align:center}
+.ab-title{font:400 clamp(44px,6vw,84px)/1.05 var(--serif);letter-spacing:-.015em;margin:20px 0 0;color:#E6FF93;text-align:center}
+.ab-fullpic{margin:72px 0 0}
+.ab-fullpic img{display:block;width:100%;height:min(62vh,560px);object-fit:cover;object-position:center}
+.ab-block{margin-top:76px;text-align:center}
+.ab-sec-title{font:400 clamp(30px,4.2vw,46px)/1.12 var(--serif);letter-spacing:-.01em;margin:0;color:#E6FF93;text-align:center}
+.ab-body{font-size:15.5px;line-height:1.75;color:#eef1f3;max-width:640px;margin:22px auto 0}
+.ab-purpose{margin-top:92px}
+.ab-purpose .about-words{max-width:920px;margin:28px auto 0}
+.ab-ev{margin-top:58px;text-align:left}
+.ab-ev .ev-card{min-height:460px}
+.ab-stars{margin-top:66px;text-align:center}
+.ab-stars p{margin:0;font-size:15.5px;line-height:2.05;color:#eef1f3}
+.ab-join{margin-top:46px;text-align:center}
+@media(max-width:720px){
+.ab-title{font-size:clamp(32px,9.6vw,44px)}
+.ab-fullpic{margin-top:52px}
+.ab-fullpic img{height:40vh}
+.ab-block{margin-top:56px}
+.ab-body{font-size:14.5px}
+.ab-purpose{margin-top:68px}
+.ab-ev .ev-card{min-height:470px}
+.ab-stars p{font-size:14.5px;line-height:1.95}
+}
+/* ---------- workshops : calendar ---------- */
+/* Workshops page ground (site-wide design rule, 2026-12-07): solid Kirari blue #0484B6 — the page previously ran the orange photo; the sections that carried the cream ground stay transparent so the blue runs continuously behind the title, copy and calendar card. The calendar card itself stays white (a component, not a page ground). */
+[data-page="workshops"]{background:var(--kirari-blue)}
+[data-page="workshops"] .events,[data-page="workshops"] .posters-sec,[data-page="workshops"] .ws-projects{background:transparent}
+.events{background:var(--cream);color:var(--ink);padding:180px 0 0}.events .kicker{color:var(--red)}.events .intro{color:#62676a}
+/* Workshops hero (Tradica Events hero composition): giant title on the left in the A1 format (fluorescent #E6FF93, upright display serif), the page's existing intro copy on the right aligned to the title's baseline, and a full-width workshop photo below whose top edge slides under the title block, so the title overlaps the photo. Scoped to the workshops page only. */
+[data-page="workshops"] .events .ws-hero-head{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:56px;align-items:end}
+[data-page="workshops"] .events h2{font:400 clamp(50px,6.6vw,92px)/1.0 var(--serif);letter-spacing:-.015em;margin:0;color:#E6FF93;text-align:left}
+[data-page="workshops"] .events .intro{margin:0 0 0 auto;padding-bottom:48px;text-align:left;color:#fff;font-size:15px;line-height:1.7;max-width:360px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.ws-hero-photo{margin:-36px 0 0;position:relative;z-index:1}
+.ws-hero-photo img{display:block;width:100%;height:min(56vh,500px);object-fit:cover;object-position:center 42%;border-radius:10px}
+/* Calendar section below the event cards: only the section spacing lives here — the calendar card itself (.cal and everything inside it) is untouched */
+.ws-cal-sec{padding:4px 0 110px}
+/* Workshops calendar as a white card: only the calendar block's ground changes to white, so the calendar stays crisp over the blue page background. Day numbers, weekday labels, the lime event-day highlights, legend and every text colour inside are unchanged. */
+.cal{background:#fff;border:1px solid #d8d3c4;padding:34px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.cal-title{font:500 34px var(--serif);color:var(--ink)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:42px;height:42px;border-radius:50%;border:1px solid #cfccc2;background:transparent;font-size:18px;color:var(--ink);line-height:1}
+.cal-nav button:hover{border-color:var(--ink)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-wd{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#85898a;text-align:center;padding:6px 0}
+.cal-day{min-height:64px;border:1px solid #e7e2d2;background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;gap:3px;font-size:14px;color:var(--ink)}
+.cal-day.blank{border:0;background:transparent}
+.cal-day.ev{background:var(--lime);border-color:#E6FF93;font-weight:700;cursor:pointer;transition:transform .15s}
+.cal-day.ev:hover{transform:scale(1.05)}
+.cal-evname{font-size:8.5px;font-weight:400;line-height:1.15;text-align:center;padding:0 3px;color:#2c3405}
+.cal-legend{margin-top:20px;border-top:1px solid #e0dbcb}
+.cal-leg{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid #e0dbcb;transition:padding-left .25s}
+.cal-leg:hover{padding-left:12px}
+.cal-dot{width:10px;height:10px;border-radius:50%;background:var(--lime);border:1px solid #E6FF93;flex:none;align-self:center}
+.cal-leg b{font:500 21px var(--serif);font-weight:500}
+.cal-leg span{margin-left:auto;font-size:11px;letter-spacing:.06em;color:#85898a;text-transform:uppercase;white-space:nowrap}
+.cal-note{font-size:12px;color:#72777a;margin:16px 0 0}
+/* ---------- workshops : full-screen project entries ---------- */
+.ws-projects{background:var(--ink);padding:0 0 30px}
+.proj{display:flex;align-items:center;justify-content:center;text-align:center;position:relative;min-height:94vh;overflow:hidden;border-top:1px solid var(--line)}
+.proj-bg{position:absolute;inset:0}
+.proj-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.4) contrast(.92) saturate(.85);transform:scale(1.03);transition:transform 1.2s ease}
+.proj:hover .proj-bg img{transform:scale(1.07)}
+.proj-year{position:absolute;right:28px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:12px;letter-spacing:.17em;color:rgba(243,240,232,.8)}
+.pm{position:absolute;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#dfe4e6;text-align:left;line-height:1.5}
+.pm b{display:block;font-size:9px;letter-spacing:.12em;color:var(--lime);margin-bottom:5px;font-weight:700}
+.pm.tl{top:30px;left:30px}.pm.tr{top:30px;right:30px;text-align:right}.pm.bl{bottom:30px;left:30px}.pm.br{bottom:30px;right:30px;text-align:right}
+.proj-center{position:relative;padding:130px 24px;max-width:920px}
+.proj-cat{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--lime)}
+.proj-title{font:500 clamp(58px,9.5vw,132px)/.94 var(--serif);letter-spacing:-.015em;font-weight:500;margin:22px 0 0;color:var(--cream)}
+html[lang="ja"] .proj-title{font-size:clamp(42px,7.5vw,96px)}
+.proj-sub{display:block;margin-top:16px;font:500 clamp(17px,2.2vw,23px) var(--serif);color:rgba(243,240,232,.72)}
+.proj-desc{max-width:540px;margin:24px auto 0;font-size:14.5px;line-height:1.7;color:#dde2e5}
+.proj-cta{display:inline-flex;align-items:center;gap:7px;margin-top:36px;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:12px 24px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:.2s}
+.proj:hover .proj-cta{background:var(--lime);color:var(--ink)}
+/* ---------- workshops : Tradica-style large image event cards (Workshops page only; replaces the full-screen project entries) ---------- */
+.ws-projects{padding:64px 0 84px}
+.ev-wrap{display:flex;flex-direction:column;gap:28px}
+.ev-card{position:relative;display:block;border-radius:20px;overflow:hidden;min-height:540px;background:#0b1118;isolation:isolate}
+.ev-bg{position:absolute;inset:0;z-index:0}
+.ev-bg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s ease}
+.ev-card:hover .ev-bg img,.ev-card:focus-visible .ev-bg img{transform:scale(1.05)}
+.ev-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(5,10,14,.86) 0%,rgba(5,10,14,.48) 42%,rgba(5,10,14,0) 68%)}
+.ev-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:36px;padding:38px 40px}
+.ev-main{min-width:0;max-width:640px}
+.ev-title{font:500 clamp(44px,5.6vw,74px)/1 var(--serif);font-weight:500;letter-spacing:-.015em;margin:0;color:#fff}
+html[lang="ja"] .ev-title{font-size:clamp(36px,5vw,62px)}
+.ev-desc{margin:14px 0 0;color:#fff;font-size:15.5px;line-height:1.65;max-width:560px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.ev-date{flex:none;color:#E6FF93;font:600 clamp(30px,3.6vw,46px)/1 var(--serif);white-space:nowrap;text-align:right;padding-bottom:5px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.ev-date small{font-size:.52em;font-style:normal;letter-spacing:.04em}
+/* White serrated notch at each card's bottom-right corner (Tradica card detail): a white many-point starburst disc centred on the corner, half clipped away by the card's own overflow, so it reads as a serrated bite out of the corner. It sits above the photo gradient but below the date text, and never intercepts clicks. */
+.ev-notch{position:absolute;right:-32px;bottom:-32px;width:106px;height:106px;z-index:2;pointer-events:none}
+.ev-notch svg{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.ev-bg img{transition:none}.ev-card:hover .ev-bg img,.ev-card:focus-visible .ev-bg img{transform:none}}
+/* ---------- workshops : posters ---------- */
+.posters-sec{background:var(--cream);color:var(--ink);padding:110px 0 120px}
+.posters-sec .list-label{color:var(--red);margin-top:0}
+.posters{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.posters img{width:100%;height:auto;display:block;border:1px solid #dedbd2}
+.mat-note{font-size:12px;color:#72777a;margin-top:24px}
+/* ---------- contact ---------- */
+.join{background:var(--kirari-blue);padding:190px 0 140px}.join-inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:64px;align-items:start}.join h2{max-width:650px}.join-sub{max-width:520px;font-size:15px;margin:20px 0 0;line-height:1.7}.join-btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:30px}.join .btn{background:var(--lime);border-color:var(--lime);color:var(--ink);white-space:nowrap}.join .btn.alt{background:transparent;border-color:var(--cream);color:var(--cream)}
+/* ---------- contact : two-column layout (Imperia Vex-style) — narrow left column (page star, title, intro, contact info), wide right column with the form set directly on the page's Kirari blue ground (#0484B6, site-wide design rule 2026-12-07; previously red): no card, fields are underline-style only. Labels / validation reuse the Register form's .fld system, recoloured for the blue ground (error text uses the light error tone, never dark ink on blue). ---------- */
+.contact-card{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.contact-card .fld{margin-top:26px}
+.contact-card .fld:first-child{margin-top:0}
+.c-row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.c-row .fld{margin-top:0}
+.contact-card .fld input[type=text],.contact-card .fld input[type=email],.contact-card .fld textarea{background:transparent;border:0;border-bottom:1px solid rgba(243,240,232,.65);border-radius:0;color:var(--cream);padding:12px 2px}
+.contact-card .fld textarea{min-height:150px}
+.contact-card .fld input:focus,.contact-card .fld textarea:focus{border-bottom-color:var(--lime);box-shadow:inset 0 -1px 0 var(--lime);outline:none}
+.contact-card .req{color:var(--lime)}
+.contact-card .fld.invalid>label{color:#ffb3ad}
+.contact-card .fld-err{color:#ffb3ad;font-weight:700}
+.contact-card .err-summary{margin-top:28px;border-color:#ffb3ad;color:#ffb3ad;background:rgba(11,17,24,.22);font-weight:600}
+.contact-card .submit-btn{margin-top:32px}
+.join-info{display:flex;flex-direction:column;gap:18px;margin-top:38px}
+.ji-row{display:flex;flex-direction:column;gap:2px;margin:0;font-size:15.5px}
+.ji-k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.ji-row a{color:var(--cream);font-weight:700;text-decoration:underline;text-underline-offset:3px;width:max-content;max-width:100%}
+.ji-row a:hover{color:var(--lime)}
+.contact-notice{display:none;border:1px solid var(--lime);color:var(--cream);padding:16px 18px;border-radius:10px;font-size:14.5px;line-height:1.65;margin-top:30px;background:rgba(11,17,24,.38)}
+.contact-notice.show{display:block}
+.contact-notice a{color:var(--lime);font-weight:700;text-decoration:underline}
+.eyebrow2{letter-spacing:.08em;text-transform:uppercase;color:var(--lime);font-weight:bold;font-size:11px}
+/* ---------- register ---------- */
+.regsec{padding:170px 0 140px}
+.reg-wrap{width:min(780px,calc(100% - 48px));margin:auto}
+.reg-lead{color:var(--muted);font-size:15px;max-width:520px;margin-top:20px}
+.regform{margin-top:54px}
+.ws-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wsopt{position:relative;border:1px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;display:block;transition:.2s;background:rgba(243,240,232,.02)}
+.wsopt:hover{border-color:rgba(230,255,147,.6)}
+.wsopt.sel{border-color:var(--lime);background:rgba(230,255,147,.07)}
+.wsopt input{position:absolute;opacity:0;pointer-events:none}
+.wsopt .ws-date{font:500 28px var(--serif);color:var(--lime)}
+.wsopt h3{font:500 23px/1.2 var(--serif);font-weight:500;margin:10px 0 8px}
+.wsopt .ws-meta{font-size:12px;color:var(--muted);letter-spacing:.03em}
+.fld{margin-top:34px}
+.fld>label,.fld>.fld-label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:12px;font-weight:700}
+.req{color:#ff9d97}
+.opt-tag{color:var(--muted);letter-spacing:.05em;text-transform:none;font-weight:400}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel]{width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--cream);padding:16px;border-radius:10px;font-size:16px;font-family:inherit}
+.fld input:focus{border-color:var(--lime);outline:none}
+.fld textarea{width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--cream);padding:16px;border-radius:10px;font-size:16px;font-family:inherit;resize:vertical;min-height:150px;line-height:1.6}
+.fld textarea:focus{border-color:var(--lime);outline:none}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:13px;align-items:center;border:1px solid var(--line);padding:15px 16px;border-radius:10px;cursor:pointer;font-size:15px;transition:.15s}
+.opt:hover{border-color:rgba(230,255,147,.55)}
+.opt input{width:20px;height:20px;accent-color:var(--lime);flex:none;margin:0}
+.other-input{margin-top:10px;display:none}.other-input.show{display:block}
+.fld .bad{border-color:#ff7b72!important}
+.fld-err{display:none;color:#ff9d97;font-size:12.5px;margin-top:9px}
+.fld.invalid .fld-err{display:block}
+.fld.invalid>label,.fld.invalid>.fld-label{color:#ff9d97}
+.err-summary{display:none;border:1px solid #ff7b72;color:#ffb3ad;padding:14px 16px;border-radius:10px;font-size:14px;margin-top:36px}
+.err-summary.show{display:block}
+.submit-btn{margin-top:40px;width:100%;padding:19px;font-size:15px}
+.form-note{font-size:12px;color:var(--muted);margin-top:18px;text-align:center}
+.thanks{display:none;padding:70px 0 30px;text-align:left}
+.thanks.show{display:block}
+.thanks h2{color:var(--lime)}
+.thanks p{color:var(--muted);max-width:480px;font-size:16px;margin-top:22px}
+.thanks .btn{margin-top:34px}
+/* ---------- faq ---------- */
+.faqsec{padding:170px 0 140px}
+.faq-head{text-align:center}
+.faq-title{font:400 clamp(40px,5vw,68px)/1.05 var(--serif);letter-spacing:-.01em;margin:14px 0 0;color:#E6FF93}
+.faq-intro{color:var(--muted);font-size:15px;line-height:1.7;max-width:560px;margin:22px auto 0}
+.faq-list{margin:56px auto 0;max-width:860px;border-top:1px solid var(--line);text-align:left}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;background:transparent;border:0;color:var(--cream);text-align:left;padding:26px 4px;font:500 24px/1.25 var(--serif);font-weight:500;cursor:pointer}
+.faq-q:hover{color:var(--lime)}
+.faq-icon{color:var(--lime);font-size:26px;font-weight:400;line-height:1;flex:none;transition:transform .25s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 4px 28px;color:var(--muted);font-size:15px;line-height:1.75;max-width:720px}
+.faq-a p{margin:0}
+.faq-item.open .faq-a{display:block}
+/* ---------- floating ticket card ---------- */
+.reserve-card{position:fixed;right:22px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;width:max-content;max-width:calc(100vw - 32px);animation:rcIn .5s ease .4s both;transition:transform .45s cubic-bezier(.32,.72,.24,1),visibility 0s linear 0s}
+@keyframes rcIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Collapsed state: the whole ticket slides off to the right edge of the screen (the entrance animation is switched off so its fill no longer pins the transform, and visibility flips only after the slide finishes), and the black edge tab (.tk-tab, below) takes its place flush against the right edge. Clicking the tab slides the ticket back in; the toggle logic is in the script. */
+.reserve-card.collapsed{animation:none;transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,.24,1),visibility 0s linear .45s}
+body[data-route="register"] .reserve-card,body[data-route="register"] .tk-tab{display:none}
+.ticket{display:block;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 19px 48px rgba(0,0,0,.45);-webkit-mask:radial-gradient(circle 12px at 0 calc(100% - 37px),transparent 11px,#000 12px),radial-gradient(circle 12px at 100% calc(100% - 37px),transparent 11px,#000 12px);-webkit-mask-composite:source-in;mask:radial-gradient(circle 12px at 0 calc(100% - 37px),transparent 11px,#000 12px),radial-gradient(circle 12px at 100% calc(100% - 37px),transparent 11px,#000 12px);mask-composite:intersect}
+.tk-main{display:block;padding:13px 23px 11px}
+.tk-title{display:block;font:700 17.4px/1.1 var(--serif);font-weight:700}
+.tk-dates{display:block;font-size:10.2px;letter-spacing:.04em;margin-top:3.6px;color:#39420a;white-space:pre-line;line-height:1.5}
+.tk-stub{display:flex;align-items:center;justify-content:center;text-align:center;gap:12px;border-top:1px dashed #fff;padding:10px 23px;font-size:10.2px;font-weight:800;letter-spacing:.08em;background:var(--ink);color:#fff}
+/* Visible collapse button: a 44×44px dark disc with a fluorescent ✕, overlapping the ticket's top-right corner so the ticket's own face keeps its exact size and layout. Dark ground + #E6FF93 glyph and ring follow the site's dark / fluorescent palette. Keyboard-focusable with a visible focus ring. */
+.rc-close{position:absolute;top:-12px;right:-12px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--lime);border:1.5px solid var(--lime);box-shadow:0 8px 22px rgba(0,0,0,.42);z-index:3;padding:0;display:grid;place-items:center;transition:background .2s}
+.rc-close:hover{background:#26331a}
+.rc-close:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+/* Edge tab: the black "Book Now!" strip, flush against the right edge of the screen, shown only while the ticket is collapsed. It slides in as the ticket slides out; clicking it expands the ticket again. Vertical text keeps it a slim strip (44px wide tap area, tall enough to read and tap easily). */
+.tk-tab{position:fixed;right:0;bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;writing-mode:vertical-rl;background:var(--ink);color:#fff;border:1px solid rgba(230,255,147,.5);border-right:0;border-radius:12px 0 0 12px;box-shadow:0 14px 34px rgba(0,0,0,.42);padding:16px 0;width:44px;min-height:118px;font-size:11px;font-weight:800;letter-spacing:.14em;transform:translateX(110%);visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,.24,1),visibility 0s linear .45s}
+.tk-tab.show{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.32,.72,.24,1),visibility 0s linear 0s}
+.tk-tab svg{flex:none;color:var(--lime)}
+.tk-tab:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.reserve-card,.reserve-card.collapsed,.tk-tab,.tk-tab.show{transition:none}}
+/* ---------- footer : solid blue #0484B6 ground for the whole footer section (its own background layer — the home-intro / Our Purpose orange photo above it is a separate element and keeps its photo) ---------- */
+footer{padding:120px 0 76px;border-top:1px solid var(--line);background:var(--kirari-blue);text-align:center}
+.foot-logo{display:inline-block}.foot-logo img{display:block;width:172px;height:auto;margin:0 auto}
+footer p{font-size:11px;color:#fff;letter-spacing:.07em;margin:26px 0 0}
+.foot-kicker{margin-top:14px;text-transform:uppercase}
+.footlinks{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;letter-spacing:.1em;margin-top:42px}
+.footlinks a{padding:10px 0;color:#fff;font-weight:700}
+/* BACK TO TOP: wrapped in a white pill outline; the text stays white and the link still returns to the top of the home page */
+.footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:12px}
+.footlinks a.foot-top:hover{border-color:var(--lime)}
+.footlinks a:hover{color:var(--lime)}
+.rv.in{animation:rvIn .7s ease both}
+@keyframes rvIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* ---------- English letter-spacing: every value halved (x0.5) from the
+   original site values. EN-mode overrides live here so Japanese
+   letter-spacing keeps its base values untouched; elements whose text is
+   always English were halved in their base rules instead. ---------- */
+html[lang="en"] .btn{letter-spacing:.01em}
+html[lang="en"] .idx-year{letter-spacing:.04em}
+html[lang="en"] .wsopt .ws-meta{letter-spacing:.05em}
+html[lang="en"] .tk-title{letter-spacing:.015em}
+html[lang="en"] .tk-dates{letter-spacing:.05em}
+html[lang="en"] .tk-stub{letter-spacing:.05em}
+html[lang="en"] .opt{letter-spacing:.02em}
+html[lang="en"] .opt-tag{letter-spacing:.025em}
+html[lang="en"] .marquee{letter-spacing:.025em}
+html[lang="en"] .cal-note,html[lang="en"] .mat-note,html[lang="en"] .form-note{letter-spacing:.02em}
+html[lang="en"] .kicker{letter-spacing:.11em}
+html[lang="en"] .h-kicker{letter-spacing:.0325em}
+html[lang="en"] .fld>label,html[lang="en"] .fld>.fld-label{letter-spacing:.09em}
+html[lang="en"] .cal-wd{letter-spacing:.07em}
+html[lang="en"] .proj-cta{letter-spacing:.09em}
+html[lang="en"] h2{letter-spacing:-.01em}
+html[lang="en"] .ov-name{letter-spacing:-.005em}
+html[lang="en"] .proj-title{letter-spacing:-.0075em}
+/* JA ticket title is full-width glyphs; 15px keeps it on one line clear of the close button */
+html[lang="ja"] .tk-title{font-size:15px}
+@media(max-width:720px){
+.wrap{width:calc(100% - 40px)}
+header{padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
+.brand-logo{width:auto;height:30px}
+.h-tools{gap:6px}
+.langpill{padding:7px 10px;font-size:9.5px;min-height:32px;gap:5px}
+.igbtn{width:32px;height:32px}
+.menu-btn{padding:7px 11px;min-height:32px}
+/* Left vertical caption inset matched to the right "Scroll Down" text: .frame-scroll sits 10px off the right edge but its label is centred in the 32px-wide column, putting the label's box ~19.5px off the right edge (glyphs ~22px). The left caption uses the same 19.5px so both vertical texts sit exactly the same distance from their edge. */
+.frame-loc{left:19.5px;bottom:auto;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:8.5px;letter-spacing:.13em}
+.frame-scroll{right:10px}
+.frame-scroll span{font-size:8.5px}
+.frame-scroll button{width:32px;height:32px}
+.overlay{padding:104px 20px 34px}
+.ov-item{gap:12px;padding:19px 2px}.ov-name{font-size:clamp(30px,9.2vw,42px)}
+.ov-meta{display:none}
+.hero{padding:calc(20.5svh + env(safe-area-inset-top)) 16px 64px}
+.hero-logo{width:min(55vw,420px,calc((100svh - 300px)*1.8894))}
+.h-kicker{margin:-7svh 0 calc(47px + 3.5svh);font-size:clamp(8px,2.6vw,10.5px);letter-spacing:.04em}
+html[lang="en"] .h-kicker{letter-spacing:.02em}
+.hero-actions{margin-top:calc(47px + 3.5svh);width:min(55vw,420px,calc((100svh - 300px)*1.8894))}
+section{padding:84px 0}.home-intro{padding:0 0 92px}
+.why-screen{padding:50px 0}
+.home-purpose{padding:0}
+.purpose-screen{padding-left:20px;padding-right:20px}
+.hp-values{gap:26px;margin-top:30px;padding-left:26px}
+.hp-name{font-size:19px}
+.hp-text{font-size:12.5px;line-height:1.6;margin-top:8px}
+/* JA station 2 only: its first line is 23 full-width glyphs (~298px of advance) in a 284px measure, so a whisper of negative tracking (−0.06em ≈ −0.75px per gap) is what keeps the specified break after 「ものづくりを」 exact at 390px — the text and the 12.5px size are untouched */
+html[lang="ja"] .hp-value:nth-child(2) .hp-text{letter-spacing:-.06em}
+.home-join{margin-top:28px}
+.hj-close{line-height:1.6}
+/* Join Us closing copy at phone widths: ONE unified font size per language for the whole paragraph (previously the first sentence was stepped down on its own). Each size is the largest that keeps every line inside the 310px measure at 390px wide, measured in a real browser: EN 14.3px — sentence 1 (nowrap) renders 307px wide, all three lines one size; JP 13px — sentence 1 (24 full-width glyphs) renders ~302px, sentence 2 ~279px, both lines one size. The sentences keep their slight negative tracking, which is part of how the long first lines fit. */
+html[lang="en"] .hj-close{font-size:14.3px}
+html[lang="ja"] .hj-close{font-size:13px}
+html[lang="en"] .hj-s1{letter-spacing:-.03em}
+html[lang="ja"] .hj-s1{letter-spacing:-.03em}
+html[lang="ja"] .hj-s2{letter-spacing:-.02em}
+.hj-btn{margin-top:20px}
+.about-new{padding:120px 0 84px}.ab-hero-grid{display:block}.ab-hero-title{font-size:clamp(36px,10.6vw,44px)}html[lang="ja"] .ab-hero-title{font-size:clamp(30px,9vw,38px)}.ab-hero-intro{margin-top:22px;padding-bottom:26px;max-width:100%}.about-bigpic{margin-top:-18px}.about-bigpic img{height:44vh}.ab-badge{width:96px;height:96px;left:16px;bottom:16px}.ab-badge span{font-size:12px;padding:0 13px}.ab-mission{display:block;margin-top:64px}.ab-mission-photo>img{height:380px}.ab-quote{bottom:20px;font-size:13.5px;padding:18px 20px 16px;max-width:88%}.ab-mission .about-words{margin-top:18px}.ab-mission-photo{margin-bottom:52px}.about-words{margin-top:44px}.aw-row{padding:16px 16px 18px}.aw-mark{width:10px;height:10px}.aw-body>p{font-size:14px}.about-banner{margin-top:64px}.about-banner img{height:38vh}.ab-cta{grid-template-columns:1fr;margin-top:64px}.ab-cta-left{padding:52px 26px}.ab-cta-photo{min-height:300px}.events{padding:120px 0 0}[data-page="workshops"] .events .ws-hero-head{display:block}[data-page="workshops"] .events h2{font-size:clamp(40px,11.4vw,52px)}[data-page="workshops"] .events .intro{margin:20px 0 0;max-width:100%}.ws-hero-photo{margin-top:-14px}.ws-hero-photo img{height:38vh}.ws-cal-sec{padding:0 0 76px}.ev-notch{width:78px;height:78px;right:-24px;bottom:-24px}.join{padding:130px 0 100px}.regsec{padding:120px 0 100px}
+.section-top{display:block;margin-bottom:34px}.intro{margin-top:20px}
+.idx-row{grid-template-columns:38px 1fr;padding:24px 4px;gap:14px}
+.idx-meta{grid-column:2;text-align:left;margin-top:2px}
+.idx-year{display:inline}.idx-tag{display:inline;margin-left:12px}.idx-arrow{display:none}
+.cal{padding:20px 14px}.cal-day{min-height:50px;font-size:13px}.cal-evname{display:none}
+.cal-leg b{font-size:18px}.cal-leg span{display:none}
+.ws-projects{padding:44px 0 60px}
+.ev-wrap{gap:20px}
+.ev-card{min-height:470px;border-radius:16px}
+.ev-foot{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 22px 22px}
+.ev-main{max-width:100%}
+.ev-title{font-size:42px}
+html[lang="ja"] .ev-title{font-size:34px}
+.ev-desc{font-size:14px;line-height:1.6;max-width:100%}
+.ev-date{align-self:flex-end;font-size:30px;padding-bottom:0}
+.proj{min-height:88vh}
+.proj-center{padding:110px 18px}
+.proj-year{right:12px;font-size:10px}
+.pm{font-size:9.5px}.pm.tl{top:18px;left:18px}.pm.tr{top:18px;right:18px}.pm.bl{bottom:18px;left:18px}.pm.br{bottom:18px;right:18px}
+.posters{grid-template-columns:1fr}.posters-sec{padding:76px 0 84px}
+.join-inner{display:block}.join-btns{margin-top:26px}
+.contact-card{margin-top:44px;padding:0}.c-row{display:block}.c-row .fld{margin-top:26px}.c-row .fld:first-child{margin-top:0}
+.faqsec{padding:120px 0 100px}
+.faq-q{font-size:20px;padding:22px 2px}
+.faq-a{padding-bottom:24px}
+.faq-list{margin-top:40px}
+.ws-pick{grid-template-columns:1fr}
+.reg-wrap{width:calc(100% - 40px)}
+.reserve-card{right:16px;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom))}
+footer{padding:84px 0 60px}.foot-logo img{width:140px}
+}
+/* ---------- short viewports : tighten the hero group so it always fits above the ticket-card reserve ---------- */
+@media(max-height:680px){
+.hero{padding-top:calc(20.5svh + env(safe-area-inset-top))}
+.hero-logo{width:min(55vw,330px,calc((100svh - 320px)*1.8894))}
+.hero-actions{width:min(55vw,330px,calc((100svh - 320px)*1.8894))}
+}
+@media(max-height:560px){
+.hero{padding-top:calc(20.5svh + env(safe-area-inset-top))}
+.hero-logo{width:min(48vw,220px,calc((100svh - 300px)*1.8894))}
+.hero-actions{width:min(48vw,220px,calc((100svh - 300px)*1.8894))}
+}
+@media(prefers-reduced-motion:reduce){.frame-scroll button svg{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.idx-row:hover,.cal-leg:hover{transform:none;padding-left:inherit}.rv{opacity:1;transform:none;transition:none}.reserve-card{animation:none}.ov-item{transition:none;opacity:1;transform:none}body.routed .page.on{animation:none}.proj-bg img{transition:none}.spark,.hero-shine{animation:none}.hero-shine{opacity:0}.spark img,.page-star svg,.why-star svg,.home-star svg,.btn::after,.pk-book::after{animation:none}.hero-logo,.h-kicker{animation:none;opacity:1}.marquee-track{animation:none}}
+/* ---------- overlay menu : Workshops dropdown (chevron + dark sub-panel) ---------- */
+body.menu-open .ov-group>.ov-item{animation-delay:.15s}
+.ov-mainlink{display:flex;align-items:baseline;flex:1;min-width:0}
+.ov-chev{flex:none;align-self:center;margin-left:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);display:grid;place-items:center;padding:0;transition:transform .3s,border-color .2s,color .2s}
+.ov-chev:hover{border-color:var(--lime);color:var(--lime)}
+.ov-chev.open{transform:rotate(180deg)}
+.ov-sub{display:none;background:transparent;border:0;margin:18px 0 22px;padding:10px 22px}
+.ov-sub.open{display:block;animation:ovFade .3s ease both}
+.ov-sub-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 2px;font:500 25px/1.2 var(--serif);color:#fff;border-bottom:1px solid rgba(243,240,232,.1);transition:color .2s,padding-left .25s}
+.ov-sub-item:last-child{border-bottom:0}
+.ov-sub-item:hover{color:var(--lime);padding-left:10px}
+.ov-sub-item svg{flex:none;color:var(--lime)}
+/* ---------- footer : newsletter card — a fluorescent #E6FF93 card with dark text, sitting at the very top of the footer (above the white logo). The Newsletter title is set in the A1 format and sits OUTSIDE and above the card, on the footer's blue ground; inside the card, top to bottom: centred intro copy, a left-aligned label over an underline-style email field, a consent checkbox row, then a full-width dark Subscribe button in the site-wide .btn spec (pill, upright serif, static ✦ via ::after). ---------- */
+.news-block{max-width:560px;margin:0 auto 58px;background:var(--lime);color:var(--ink);border-radius:14px;padding:42px 40px 38px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.18)}
+.news-title{font:400 clamp(40px,5vw,68px)/1.05 var(--serif);color:var(--lime);margin:0 0 34px;text-align:center}
+.news-copy{font-size:14.5px;line-height:1.7;color:rgba(17,24,32,.85);letter-spacing:.02em;margin:16px 0 0}
+.news-form{margin-top:28px;text-align:center}
+.news-form .fld{margin-top:0}
+.news-block .fld>label{color:var(--ink)}
+.news-block .req{color:#b3261e}
+.news-block .fld input[type=email]{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(17,24,32,.55);border-radius:0;color:var(--ink);padding:12px 2px;font-size:16px;font-family:inherit;text-align:center}
+.news-block .fld input[type=email]::placeholder{color:rgba(17,24,32,.45)}
+.news-block .fld input[type=email]:focus{border-bottom-color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink);outline:none}
+.news-block .fld .bad{border-bottom-color:#b3261e!important}
+.news-block .fld-err{color:#b3261e}
+.news-block .fld.invalid>label{color:#b3261e}
+.news-consent-fld{margin-top:22px}
+.news-consent{display:flex;gap:11px;align-items:flex-start;justify-content:center;cursor:pointer;font-size:14.5px;line-height:1.55;color:var(--ink);text-align:center}
+.news-consent input{width:19px;height:19px;accent-color:var(--ink);flex:none;margin:2px 0 0;cursor:pointer}
+.news-btn{width:100%;margin-top:26px;background:var(--ink);border-color:var(--ink);color:var(--cream);white-space:nowrap}
+.news-notice{display:none;border:1px solid rgba(17,24,32,.5);color:var(--ink);padding:16px 18px;border-radius:10px;font-size:14.5px;line-height:1.65;margin-top:22px;background:rgba(17,24,32,.06);text-align:center}
+.news-notice.show{display:block}
+.news-notice a{color:var(--ink);font-weight:700;text-decoration:underline}
+@media(max-width:720px){
+.ov-chev{width:40px;height:40px;margin-left:10px}
+.ov-sub{padding:6px 16px;margin:14px 0 18px}
+.ov-sub-item{font-size:21px;padding:15px 2px}
+.news-block{margin:0 auto 48px;padding:32px 22px 28px}
+}
+@media(prefers-reduced-motion:reduce){.ov-chev{transition:none}.ov-sub.open{animation:none}.ov-sub-item{transition:none}}
+/* ---------- inner pages : small ✦ star above each page's big title (Imperia Vex-style page-top layout: small star first, big title below it). Fluorescent #E6FF93 like the rest of the site's accents; the same four-point sparkle path as the hero logo sparks. The star runs the site-wide starFlip animation (rotateY, 2.4s — see the hero spark rules). Alignment follows each page: centred where the title is centred (About / Workshops / FAQ), left where the title is left-aligned (Contact / Register). ---------- */
+.page-star{margin:0 0 16px}
+.page-star svg{display:block;width:22px;height:22px;transform-origin:50% 50%;animation:starFlip 2.4s ease-in-out infinite}
+.page-star.ctr svg{margin:0 auto}
+/* ---------- A1 titles, Thin weight: English Playfair Display at its lightest (400, set in each A1 rule above); Japanese A1 titles use Noto Serif JP 200, loaded in the fonts URL for this purpose ---------- */
+html[lang="ja"] h2,html[lang="ja"] .news-title{font-weight:200}
+/* ---------- workshop detail pages (one page per workshop, built only from copy and photos already on the site): page-top star + big title in the inner-page format, the workshop photo, its existing description, date and register meta lines, and a Register button to the pre-filled register page ---------- */
+.ws-detail{padding:170px 0 130px}
+.wsd-title{font:400 clamp(42px,5.8vw,78px)/1.04 var(--serif);letter-spacing:-.015em;margin:0;color:#E6FF93;text-align:center}
+.wsd-photo{margin:52px auto 0;max-width:900px}
+.wsd-photo img{display:block;width:100%;height:min(56vh,520px);object-fit:cover;object-position:center;border-radius:12px}
+.wsd-desc{max-width:620px;margin:42px auto 0;text-align:center;font-size:15.5px;line-height:1.75;color:#dde2e5}
+.wsd-date{display:block;text-align:center;margin-top:30px;color:#E6FF93;font:400 clamp(30px,3.6vw,44px)/1 var(--serif)}
+.wsd-meta{display:block;text-align:center;margin-top:14px;font-size:12.5px;letter-spacing:.05em;color:var(--muted)}
+.wsd-cta{text-align:center;margin-top:42px}
+/* ---------- workshop detail pages : full programme sections (poster, overview + schedule table, registration & policy, organizer, venue) ---------- */
+.wsd-dateline{text-align:center;margin:20px 0 0;font-size:14px;letter-spacing:.05em;color:#dde2e5}
+.wsd-poster{margin:46px auto 0;max-width:520px}
+.wsd-poster img{display:block;width:100%;height:auto;border-radius:12px}
+.wsd-sec{margin-top:88px}
+.wsd-sec-title{font:400 clamp(30px,4.2vw,46px)/1.12 var(--serif);letter-spacing:-.01em;margin:0;color:#E6FF93;text-align:center}
+.wsd-fields{max-width:880px;margin:42px auto 0}
+.wsd-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 38px;padding:20px 0;border-top:1px solid var(--line)}
+.wsd-row:first-child{border-top:0;padding-top:2px}
+.wsd-k{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#E6FF93;padding-top:4px}
+.wsd-v{font-size:15.5px;line-height:1.75;color:#e8ecee}
+.wsd-v .sub{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+/* Schedule as a static timeline in the Our Purpose design language: a solid fluorescent line down the left with a fluorescent dot at each station, the time as the station's small lime serif heading and the activity name under it. No entrance animation and no collapsing — every station is fully visible on arrival. */
+.sched{position:relative;display:flex;flex-direction:column;gap:26px;padding-left:34px}
+.sched-row{position:relative}
+.sched-row::before{content:"";position:absolute;z-index:2;left:-29px;top:12px;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#E6FF93}
+.sched-row:not(:last-child)::after{content:"";position:absolute;left:-25px;top:12px;height:calc(100% + 26px);border-left:2px solid #E6FF93}
+.sched-t{display:block;font:700 16px/1.4 var(--sans);letter-spacing:.03em;color:#E6FF93;white-space:nowrap}
+.sched-a{display:block;margin-top:3px;font-size:15px;line-height:1.55;color:#e8ecee}
+.wsd-gallery{display:grid;gap:14px;max-width:900px;margin:38px auto 0}
+.wsd-gallery.g2{grid-template-columns:1fr 1fr}
+.wsd-gallery.g3{grid-template-columns:repeat(3,1fr)}
+.wsd-gallery img{display:block;width:100%;height:300px;object-fit:cover;border-radius:10px}
+.wsd-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:46px;align-items:center;max-width:980px;margin:42px auto 0}
+.wsd-split figure{margin:0}
+.wsd-split figure img{display:block;width:100%;height:350px;object-fit:cover;object-position:center 35%;border-radius:12px}
+.wsd-split .wsd-gallery{margin:0;max-width:none;grid-template-columns:1fr 1fr}
+.wsd-split .wsd-gallery img{height:172px}
+/* Venue photo switcher (workshop detail pages): one photo at a time, prev / next arrows and touch swipe move between the five photos. The photos are CAFE NAMS KOBE's own Instagram photos (@nams_cafe_kobe posts DUVaRcBgd5T, Dc-ddu9Bwhk, DZM8E5Jh6TW, Dfrj7lNBqDk, DgkDD-HyL_j), downloaded and stored as local assets (wsd-venue-ig1–5.jpg) — never hotlinked, since IG CDN URLs expire. */
+.venue-slider{position:relative;border-radius:12px;overflow:hidden}
+.vs-track{display:flex;transition:transform .45s cubic-bezier(.32,.72,.24,1)}
+.vs-track img{flex:0 0 100%;width:100%;height:350px;object-fit:cover;display:block}
+.vs-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,240,232,.55);background:rgba(11,17,24,.45);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;z-index:2;transition:border-color .2s,color .2s;padding:0}
+.vs-arrow:hover{border-color:var(--lime);color:var(--lime)}
+.vs-arrow:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.vs-prev{left:12px}
+.vs-next{right:12px}
+.vs-count{position:absolute;right:12px;bottom:10px;z-index:2;background:rgba(11,17,24,.55);color:#fff;font-size:11px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.vs-track{transition:none}}
+/* Venue text column: name, description, address and the Google Map button are all centre-aligned */
+.venue-info{text-align:center}
+.venue-map-btn{margin-top:22px}
+.venue-ig{margin:18px 0 0;font-size:14.5px}
+.venue-ig a{display:inline-flex;align-items:center;gap:8px;color:var(--cream);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.venue-ig a:hover{color:var(--lime)}
+.wsd-name{font:400 clamp(24px,3vw,32px)/1.15 var(--serif);letter-spacing:-.01em;color:#E6FF93;margin:0 0 14px}
+.org-logo{display:block;width:118px;height:auto;margin:0 0 18px}
+.wsd-body{margin:0;font-size:15px;line-height:1.85;color:#dde2e5}
+.wsd-lang{margin-top:22px}
+.wsd-lang .wsd-k{display:block;padding-top:0;margin-bottom:7px}
+.wsd-addr{margin:18px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+.ws-detail .wsd-cta{margin-top:64px}
+/* ---------- workshop detail pages : blue-ground restructure — the whole detail page sits on the Kirari blue #0484B6 (the Why Kirari / footer blue, via the shared --kirari-blue variable), with the fluorescent / white contrast set used there. Sections, top to bottom: Theme line, the static Schedule timeline (times now in the body sans — see .sched-t above), a one-line Capacity | Fee bar, the three asterisk notes, Payment, IMPORTANT NOTICE, Organizer (centred white KA-NE logo — a white variant derived from the teal master, which would vanish on blue — no name text, intro left with the photo right, languages as fluorescent chips), Venue (slider left / info right on desktop, unchanged stacked layout on phones, now ten photos, Google Map + Instagram as icon-only buttons), and a Register tab fixed to the right edge that follows the scroll. ---------- */
+[data-page="wreath"],[data-page="calendar"]{background:var(--kirari-blue)}
+.ws-detail .wsd-addr{color:#d9e9f2}
+.wsd-line{text-align:center;font:400 clamp(21px,2.8vw,29px)/1.45 var(--serif);color:#fff;margin:28px auto 0;max-width:640px}
+.wsd-sched{max-width:520px;margin:44px auto 0}
+.wsd-capfee{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cf-item{display:inline-flex;align-items:baseline;gap:12px}
+.cf-item .wsd-k{padding-top:0}
+.cf-v{font-size:19px;font-weight:700;color:#fff}
+.cf-sep{color:#E6FF93;font-weight:700}
+.wsd-notes{max-width:640px;margin:30px auto 0;text-align:center}
+.wsd-notes p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#eef4f7}
+.wsd-notes p:last-child{margin-bottom:0}
+.wsd-notes.notice p{font-size:15px}
+.org-logo.ctr{margin:36px auto 0}
+.org-split{margin-top:36px;text-align:left}
+.lang-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.lang-chip{background:#E6FF93;color:#111820;font-size:13px;font-weight:700;letter-spacing:.02em;padding:5px 12px;border-radius:999px;line-height:1.4}
+.venue-icons{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.v-icon{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,240,232,.55);color:var(--cream);display:grid;place-items:center;transition:border-color .2s,color .2s}
+.v-icon:hover{border-color:var(--lime);color:var(--lime)}
+.v-icon:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+/* Register tab fixed to the right edge of the viewport, shown only on the two workshop detail routes (body[data-route] is set by route()); vertically centred so it never meets the bottom-right ticket card. */
+.reg-follow{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:44;display:none;writing-mode:vertical-rl;align-items:center;justify-content:center;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.14em;padding:20px 11px;border-radius:12px 0 0 12px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{display:flex}
+.reg-follow:hover{background:#f4ffb5}
+.reg-follow:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:720px){
+.wsd-sched{margin-top:34px}
+.wsd-notes p{font-size:14px}
+.org-split{margin-top:28px}
+.reg-follow{padding:16px 6px;font-size:11px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){.v-icon,.reg-follow{transition:none}}
+@media(max-width:720px){
+.wsd-poster{margin-top:36px}
+.wsd-sec{margin-top:64px}
+.wsd-fields{margin-top:32px}
+.wsd-row{grid-template-columns:1fr;gap:5px;padding:17px 0}
+.wsd-k{padding-top:0}
+.sched{padding-left:26px;gap:22px}
+.sched-row::before{left:-22px;width:8px;height:8px}
+.sched-row:not(:last-child)::after{left:-19px;height:calc(100% + 22px)}
+.wsd-gallery.g2,.wsd-gallery.g3{grid-template-columns:1fr}
+.wsd-gallery img{height:250px}
+.wsd-split{grid-template-columns:1fr;gap:26px;margin-top:32px}
+.wsd-split figure img{height:260px}
+.wsd-split .wsd-gallery{grid-template-columns:1fr 1fr}
+.wsd-split .wsd-gallery img{height:140px}
+.vs-track img{height:260px}
+.vs-arrow{width:38px;height:38px}
+}
+@media(max-width:720px){
+.ws-detail{padding:120px 0 100px}
+.wsd-photo{margin-top:38px}
+.wsd-photo img{height:38vh}
+.wsd-desc{margin-top:32px;font-size:14.5px}
+.news-title{margin-bottom:26px}
+}
+/* ---------- site-wide design rules normalisation (2026-12-07) ----------
+   Rule 1 — backgrounds: any page / large section whose ground was never specified is solid Kirari blue #0484B6 (var(--kirari-blue)). Specified grounds are untouched: home hero photo, home Our Purpose / Workshops orange photo flow, photo strip, lime marquee, workshop detail pages (already blue), footer (already blue), and components (white ticket face, white Workshops calendar card, lime Newsletter card, form fields, buttons). Applied here: FAQ and Register page grounds (previously the dark body ink), plus the Workshops page ground and the About / Contact grounds set at their own rules above.
+   Rule 2 — big titles: fluorescent #E6FF93, A1 serif (Playfair Display 400 EN / Noto Serif JP 200 JA via the html[lang="ja"] h2 rule), one flipping ✦ directly above the title (the .page-star / .home-star / .why-star markup, starFlip 2.4s ease-in-out infinite, static under prefers-reduced-motion; button ✦ stay static). Contact "Let's Connect" and Register "Join a workshop." previously inherited cream — set to the fluorescent A1 colour here.
+   Blue-ground readability: body copy that sat in the muted grey on the old dark/red grounds moves to the detail pages' light body tone (#dde2e5) on the newly blue pages; the Workshops posters label/note likewise switch from red/grey to fluorescent/white. */
+[data-page="faq"],[data-page="register"]{background:var(--kirari-blue)}
+.faq-a{color:#dde2e5}
+.faq-intro{color:#dde2e5}
+[data-page="register"] .reg-lead,[data-page="register"] .form-note,[data-page="register"] .wsopt .ws-meta,[data-page="register"] .opt-tag,[data-page="register"] .thanks p{color:#dde2e5}
+[data-page="register"] .regsec h2{color:#E6FF93}
+.join h2{color:#E6FF93}
+[data-page="workshops"] .posters-sec .list-label{color:var(--lime)}
+[data-page="workshops"] .mat-note{color:#e8f2f7}
+.about-new .page-star{margin-bottom:0}
+/* Workshops page big title brought under the same Rule 2 format: centred A1 title with the single flipping ✦ centred directly above it, intro centred beneath (the hero photo still slides under the title block). */
+[data-page="workshops"] .events .ws-hero-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+[data-page="workshops"] .events h2{text-align:center}
+[data-page="workshops"] .events .intro{margin:26px auto 0;padding-bottom:44px;text-align:center}
+</style>
+</head>
+<body data-route="home">
+<header><a class="brandmark" href="#/home" aria-label="Kirari Art Club — home"><img class="brand-logo" src="assets/kirari-star-lime.png" alt="Kirari Art Club logo"></a><div class="h-tools"><div class="langwrap" id="langwrap"><button class="langpill" id="langpill" type="button" aria-haspopup="true" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>LANGUAGE<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="3"><path d="M4 9l8 8 8-8"/></svg></button><div class="langmenu" id="langmenu" role="menu"><button type="button" id="lang-en" class="sel">English<span class="ck">✓</span></button><button type="button" id="lang-ja">日本語<span class="ck">✓</span></button></div></div><a class="igbtn" href="https://www.instagram.com/kirariartclub/" target="_blank" rel="noopener" aria-label="Kirari Art Club on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f3f0e8" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="#f3f0e8" stroke="none"/></svg></a><button class="menu-btn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false"><span class="lines"><span></span><span></span></span></button></div></header>
+<nav class="overlay" id="overlay" aria-label="Site menu"><div class="ov-list">
+<a class="ov-item" href="#/home" data-route="home"><span class="ov-name" data-en="Home" data-ja="ホーム">Home</span></a>
+<a class="ov-item" href="#/about" data-route="about"><span class="ov-name" data-en="About Us" data-ja="私たちについて">About Us</span></a>
+<div class="ov-group"><div class="ov-item" data-route="workshops"><a class="ov-mainlink" href="#/workshops"><span class="ov-name" data-en="Workshops" data-ja="ワークショップ">Workshops</span></a><button class="ov-chev" id="wsChev" type="button" aria-expanded="false" aria-controls="wsSub" aria-label="Show workshop list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg></button></div><div class="ov-sub" id="wsSub"><a class="ov-sub-item" href="#/wreath"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></a><a class="ov-sub-item" href="#/calendar"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></a></div></div>
+<a class="ov-item" href="#/faq" data-route="faq"><span class="ov-name" data-en="FAQ" data-ja="よくある質問">FAQ</span></a>
+<a class="ov-item" href="#/contact" data-route="contact"><span class="ov-name" data-en="Contact" data-ja="お問い合わせ">Contact</span></a>
+</div></nav>
+<div class="frame-scroll" id="frameScroll" aria-hidden="false"><span>Scroll Down</span><button type="button" aria-label="Scroll down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></button></div>
+<main id="top">
+
+<div class="page" data-page="home">
+<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-stage"><p class="h-kicker" data-en="An international creative community in Kansai" data-ja="関西の国際的なクリエイティブコミュニティ">An international creative community in Kansai</p><div class="hero-logo"><img class="hero-logo-img" src="assets/kirari-logo-hero.png" alt="Kirari Art Club logo"><span class="hero-shine" aria-hidden="true"></span><span class="spark spark-1" aria-hidden="true"><img src="assets/kirari-star-hero.png" alt=""></span><span class="spark spark-2" aria-hidden="true"><img src="assets/kirari-star-hero.png" alt=""></span></div><div class="hero-actions"><a class="btn primary sm" href="#/workshops"><span data-en="Explore workshops" data-ja="開催予定を見る">Explore workshops</span></a><a class="btn ghost sm js-why" href="#/home" data-en="Discover Kirari" data-ja="Kirariについて">Discover Kirari</a></div></div><div class="frame-loc" aria-hidden="true">International Art Community</div></section>
+<section class="home-intro"><div class="why-unit"><div class="marquee"><div class="marquee-track"><span class="mq-chunk">CREATE TOGETHER<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SHARE CULTURES<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>MAKE CONNECTIONS<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><span class="mq-chunk" aria-hidden="true">CREATE TOGETHER<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SHARE CULTURES<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>MAKE CONNECTIONS<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><span class="mq-chunk" aria-hidden="true">CREATE TOGETHER<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SHARE CULTURES<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>MAKE CONNECTIONS<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><span class="mq-chunk" aria-hidden="true">CREATE TOGETHER<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SHARE CULTURES<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>MAKE CONNECTIONS<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><span class="mq-chunk" aria-hidden="true">CREATE TOGETHER<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SHARE CULTURES<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>MAKE CONNECTIONS<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><span class="mq-chunk" aria-hidden="true">CREATE TOGETHER<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SHARE CULTURES<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>MAKE CONNECTIONS<svg class="mq-sep" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111820" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span></div></div>
+<div class="wrap why-wrap"><div class="why-screen"><div class="why-star rv" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="home-brand rv">Why Kirari?</h2><div class="rv"><p class="intro" data-en="&quot;Kirari&quot; means to sparkle." data-ja="「きらり」と輝く、一人ひとりの個性やアイデア。">"Kirari" means to sparkle.</p><p class="intro" data-en="We believe that bringing different people,<br>cultures and ideas together<br>creates new inspiration and sparks." data-ja="異なる文化や人との出会いから<br>生まれる、新しい発見や<br>ひらめきを大切にしたい。">We believe that bringing different people,<br>cultures and ideas together<br>creates new inspiration and sparks.</p></div></div></div>
+<div class="photo-strip" aria-label="Photos from Kirari workshops"><div class="ps-track"><div class="ps-group"><img src="assets/strip-1.jpg" alt="A handmade collage calendar cover reading “The Calendar”, held upright with a yellow clip"><img src="assets/strip-2.jpg" alt="Hands sorting through colourful pipe cleaners"><img src="assets/strip-3.jpg" alt="Participants making collages together at a Kirari workshop"><img src="assets/strip-4.jpg" alt="Close-up of hands arranging collage pieces on a table"><img src="assets/strip-5.jpg" alt="A handmade collage calendar laid flat among craft materials"><img src="assets/strip-6.jpg" alt="The collage calendar lying on a craft table surrounded by paper pieces"><img src="assets/strip-7.jpg" alt="Close-up of colourful pipe-cleaner flowers"><img src="assets/strip-8.jpg" alt="Two handmade Christmas wreaths with ribbons and gold bells"></div><div class="ps-group" aria-hidden="true"><img src="assets/strip-1.jpg" alt=""><img src="assets/strip-2.jpg" alt=""><img src="assets/strip-3.jpg" alt=""><img src="assets/strip-4.jpg" alt=""><img src="assets/strip-5.jpg" alt=""><img src="assets/strip-6.jpg" alt=""><img src="assets/strip-7.jpg" alt=""><img src="assets/strip-8.jpg" alt=""></div></div></div></div><div class="wrap">
+<div class="purpose-screen"><div class="home-purpose rv"><div class="home-star" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="hp-title">Our Purpose</h2><div class="hp-values">
+<article class="hp-value"><h3 class="hp-name"><span class="hp-word" data-en="Connect" data-ja="つながる">Connect</span></h3><p class="hp-text" data-en="Bringing international residents and<br>local Japanese people together." data-ja="日本に暮らす外国人と地域の人々が出会い、<br>新しいつながりをつくる。">Bringing international residents and<br>local Japanese people together.</p></article>
+<article class="hp-value"><h3 class="hp-name"><span class="hp-word" data-en="Create" data-ja="創る">Create</span></h3><p class="hp-text" data-en="Enjoying creative workshops, making things together and bringing ideas to life." data-ja="ワークショップなどを通じて、一緒にものづくりを<br>楽しみ、アイデアを形にする。">Enjoying creative workshops, making things together and bringing ideas to life.</p></article>
+<article class="hp-value"><h3 class="hp-name"><span class="hp-word" data-en="Culture" data-ja="文化に触れる">Culture</span></h3><p class="hp-text" data-en="Discovering new cultures, sharing perspectives<br>and learning from each other." data-ja="異なる文化や価値観に触れ、<br>新しい発見や視点を楽しむ。">Discovering new cultures, sharing perspectives<br>and learning from each other.</p></article>
+</div></div>
+<div class="home-join"><p class="hj-close" data-en="<span class='hj-s1'>We host regular craft workshops across Kansai.</span><br>All nationalities, languages<br>and experience levels welcome!" data-ja="<span class='hj-s1'>関西でアート＆クラフト交流イベントを定期開催中！</span><br><span class='hj-s2'>国籍・言語・経験を問わず、どなたでも大歓迎！</span>"><span class="hj-s1">We host regular craft workshops across Kansai.</span><br>All nationalities, languages<br>and experience levels welcome!</p><a class="btn primary hj-btn" href="#/register">Join Us!</a></div></div>
+<div class="home-star rv" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div>
+<h2 class="pickup-title rv">Workshops</h2>
+<div class="pickup rv"><div class="pk-track">
+<a class="pk-card" href="#/register?ws=wreath"><span class="pk-img"><img src="assets/poster-wreath.jpg" alt="Christmas Wreath Workshop poster"></span><span class="pk-book"><span data-en="Register" data-ja="申し込む">Register</span></span></a>
+<a class="pk-card" href="#/register?ws=calendar"><span class="pk-img"><img src="assets/poster-calendar.jpg" alt="Calendar Collage Workshop poster"></span><span class="pk-book"><span data-en="Register" data-ja="申し込む">Register</span></span></a>
+</div></div>
+</div></section>
+</div>
+
+<div class="page" data-page="about">
+<section class="about-new"><div class="wrap"><p class="kicker ab-kicker" data-en="About Us" data-ja="私たちについて">About Us</p><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="ab-title">An INTERNATIONAL<br>Creative COMMUNITY</h2></div><figure class="ab-fullpic rv"><img src="assets/workshop-table.jpg" alt="Participants making collages together around a workshop table"></figure><div class="wrap"><div class="ab-block rv"><h2 class="ab-sec-title">Kirari Art Club</h2><p class="ab-body" data-en="&quot;Kirari&quot; means to sparkle. We believe that bringing different people, cultures and ideas together creates new inspiration and sparks." data-ja="「きらり」と輝く、一人ひとりの個性やアイデア。異なる文化や人との出会いから生まれる、新しい発見やひらめきを大切にしたい。">"Kirari" means to sparkle. We believe that bringing different people, cultures and ideas together creates new inspiration and sparks.</p></div><div class="ab-purpose"><p class="kicker ab-kicker">OUR PURPOSE</p><div class="about-words"><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Connect" data-ja="つながる">Connect</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Bringing international residents and local Japanese people together." data-ja="日本に暮らす外国人と地域の人々が出会い、新しいつながりをつくる。">Bringing international residents and local Japanese people together.</p></div></article><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Create" data-ja="創る">Create</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Enjoying creative workshops, making things together and bringing ideas to life." data-ja="ワークショップなどを通じて、一緒にものづくりを楽しみ、アイデアを形にする。">Enjoying creative workshops, making things together and bringing ideas to life.</p></div></article><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Culture" data-ja="文化に触れる">Culture</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Discovering new cultures, sharing perspectives and learning from each other." data-ja="異なる文化や価値観に触れ、新しい発見や視点を楽しむ。">Discovering new cultures, sharing perspectives and learning from each other.</p></div></article></div></div></div><figure class="ab-fullpic rv"><img src="assets/hands-pipecleaners.jpg" alt="Hands sorting through colourful pipe cleaners at a workshop"></figure><div class="wrap"><div class="ab-block rv"><p class="kicker ab-kicker">Our Events</p><p class="ab-body" data-en="We host regular craft workshops across Kansai.<br>All nationalities, languages and experience levels welcome!" data-ja="関西でアート＆クラフト交流イベントを定期開催中！<br>国籍・言語・経験を問わず、どなたでも大歓迎！">We host regular craft workshops across Kansai.<br>All nationalities, languages and experience levels welcome!</p></div><div class="ev-wrap ab-ev"><a class="ev-card rv" href="#/wreath"><span class="ev-bg"><img src="assets/wreaths.jpg" alt="Handmade pipe-cleaner Christmas wreaths"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,1.0 54.7,8.3 60.9,2.2 63.9,10.4 71.3,5.9 72.3,14.4 80.6,11.7 79.7,20.3 88.3,19.4 85.6,27.7 94.1,28.7 89.6,36.1 97.8,39.1 91.7,45.3 99.0,50.0 91.7,54.7 97.8,60.9 89.6,63.9 94.1,71.3 85.6,72.3 88.3,80.6 79.7,79.7 80.6,88.3 72.3,85.6 71.3,94.1 63.9,89.6 60.9,97.8 54.7,91.7 50.0,99.0 45.3,91.7 39.1,97.8 36.1,89.6 28.7,94.1 27.7,85.6 19.4,88.3 20.3,79.7 11.7,80.6 14.4,72.3 5.9,71.3 10.4,63.9 2.2,60.9 8.3,54.7 1.0,50.0 8.3,45.3 2.2,39.1 10.4,36.1 5.9,28.7 14.4,27.7 11.7,19.4 20.3,20.3 19.4,11.7 27.7,14.4 28.7,5.9 36.1,10.4 39.1,2.2 45.3,8.3" fill="#ffffff"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></h3><p class="ev-desc" data-en="Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world." data-ja="友だちに贈るクリスマスリースを作りながら、コーヒー片手に新しい国際交流を。">Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world.</p></span><span class="ev-date">12 / 12 <small>(Sat)</small></span></span></a><a class="ev-card rv" href="#/calendar"><span class="ev-bg"><img src="assets/calendar.jpg" alt="A handmade collage calendar"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,1.0 54.7,8.3 60.9,2.2 63.9,10.4 71.3,5.9 72.3,14.4 80.6,11.7 79.7,20.3 88.3,19.4 85.6,27.7 94.1,28.7 89.6,36.1 97.8,39.1 91.7,45.3 99.0,50.0 91.7,54.7 97.8,60.9 89.6,63.9 94.1,71.3 85.6,72.3 88.3,80.6 79.7,79.7 80.6,88.3 72.3,85.6 71.3,94.1 63.9,89.6 60.9,97.8 54.7,91.7 50.0,99.0 45.3,91.7 39.1,97.8 36.1,89.6 28.7,94.1 27.7,85.6 19.4,88.3 20.3,79.7 11.7,80.6 14.4,72.3 5.9,71.3 10.4,63.9 2.2,60.9 8.3,54.7 1.0,50.0 8.3,45.3 2.2,39.1 10.4,36.1 5.9,28.7 14.4,27.7 11.7,19.4 20.3,20.3 19.4,11.7 27.7,14.4 28.7,5.9 36.1,10.4 39.1,2.2 45.3,8.3" fill="#ffffff"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></h3><p class="ev-desc" data-en="Create your 2027 calendar while chatting with people from around the world over coffee." data-ja="2027年のカレンダーを作りながら、世界各地の人たちとコーヒー片手に交流。">Create your 2027 calendar while chatting with people from around the world over coffee.</p></span><span class="ev-date">12 / 13 <small>(Sun)</small></span></span></a></div><div class="ab-stars rv"><p data-en="*Interested in cultural and international exchange.<br>*Enjoy creative activities.<br>*Curious about new ideas and perspectives." data-ja="*文化交流や国際交流に興味がある方。<br>*ものづくりを楽しみたい方。<br>*新しいアイデアや視点に好奇心がある方。">*Interested in cultural and international exchange.<br>*Enjoy creative activities.<br>*Curious about new ideas and perspectives.</p></div><div class="ab-join"><a class="btn primary" href="#/workshops">Join Us!</a></div></div></section>
+</div>
+
+<div class="page" data-page="workshops">
+<section class="events"><div class="wrap"><div class="ws-hero-head"><div><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2>Upcoming Workshops</h2></div><p class="intro" data-en="Meet new people, try something creative and take home something made by you." data-ja="新しい人と出会い、ものづくりを楽しみ、自分だけの作品を持ち帰りましょう。">Meet new people, try something creative and take home something made by you.</p></div><figure class="ws-hero-photo"><img src="assets/workshop-table.jpg" alt="Participants making collages together around a workshop table"></figure>
+</div></section>
+<div class="ws-projects"><div class="wrap ev-wrap">
+<a class="ev-card rv" id="ws-wreath" href="#/register?ws=wreath"><span class="ev-bg"><img src="assets/wreaths.jpg" alt="Handmade pipe-cleaner Christmas wreaths"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,1.0 54.7,8.3 60.9,2.2 63.9,10.4 71.3,5.9 72.3,14.4 80.6,11.7 79.7,20.3 88.3,19.4 85.6,27.7 94.1,28.7 89.6,36.1 97.8,39.1 91.7,45.3 99.0,50.0 91.7,54.7 97.8,60.9 89.6,63.9 94.1,71.3 85.6,72.3 88.3,80.6 79.7,79.7 80.6,88.3 72.3,85.6 71.3,94.1 63.9,89.6 60.9,97.8 54.7,91.7 50.0,99.0 45.3,91.7 39.1,97.8 36.1,89.6 28.7,94.1 27.7,85.6 19.4,88.3 20.3,79.7 11.7,80.6 14.4,72.3 5.9,71.3 10.4,63.9 2.2,60.9 8.3,54.7 1.0,50.0 8.3,45.3 2.2,39.1 10.4,36.1 5.9,28.7 14.4,27.7 11.7,19.4 20.3,20.3 19.4,11.7 27.7,14.4 28.7,5.9 36.1,10.4 39.1,2.2 45.3,8.3" fill="#ffffff"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></h3><p class="ev-desc" data-en="Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world." data-ja="友だちに贈るクリスマスリースを作りながら、コーヒー片手に新しい国際交流を。">Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world.</p></span><span class="ev-date">12 / 12 <small>(Sat)</small></span></span></a>
+<a class="ev-card rv" id="ws-calendar" href="#/register?ws=calendar"><span class="ev-bg"><img src="assets/calendar.jpg" alt="A handmade collage calendar"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,1.0 54.7,8.3 60.9,2.2 63.9,10.4 71.3,5.9 72.3,14.4 80.6,11.7 79.7,20.3 88.3,19.4 85.6,27.7 94.1,28.7 89.6,36.1 97.8,39.1 91.7,45.3 99.0,50.0 91.7,54.7 97.8,60.9 89.6,63.9 94.1,71.3 85.6,72.3 88.3,80.6 79.7,79.7 80.6,88.3 72.3,85.6 71.3,94.1 63.9,89.6 60.9,97.8 54.7,91.7 50.0,99.0 45.3,91.7 39.1,97.8 36.1,89.6 28.7,94.1 27.7,85.6 19.4,88.3 20.3,79.7 11.7,80.6 14.4,72.3 5.9,71.3 10.4,63.9 2.2,60.9 8.3,54.7 1.0,50.0 8.3,45.3 2.2,39.1 10.4,36.1 5.9,28.7 14.4,27.7 11.7,19.4 20.3,20.3 19.4,11.7 27.7,14.4 28.7,5.9 36.1,10.4 39.1,2.2 45.3,8.3" fill="#ffffff"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></h3><p class="ev-desc" data-en="Create your 2027 calendar while chatting with people from around the world over coffee." data-ja="2027年のカレンダーを作りながら、世界各地の人たちとコーヒー片手に交流。">Create your 2027 calendar while chatting with people from around the world over coffee.</p></span><span class="ev-date">12 / 13 <small>(Sun)</small></span></span></a>
+</div></div>
+<section class="ws-cal-sec"><div class="wrap"><div class="cal rv"><div class="cal-head"><div class="cal-title" id="calTitle">December 2026</div><div class="cal-nav"><button type="button" id="calPrev" aria-label="Previous month">‹</button><button type="button" id="calNext" aria-label="Next month">›</button></div></div><div class="cal-grid" id="calGrid"></div><div class="cal-legend">
+<a class="cal-leg" href="#/register?ws=wreath"><span class="cal-dot"></span><b data-en="Christmas Wreath Workshop" data-ja="クリスマスリースワークショップ">Christmas Wreath Workshop</b><span>12.12 Sat · ¥3,000</span></a>
+<a class="cal-leg" href="#/register?ws=calendar"><span class="cal-dot"></span><b data-en="Calendar Collage Workshop" data-ja="カレンダーコラージュワークショップ">Calendar Collage Workshop</b><span>12.13 Sun · ¥2,500</span></a>
+</div><p class="cal-note" data-en="Tap a highlighted day to register for that workshop." data-ja="色のついた日をタップすると、そのワークショップの申し込みに進めます。">Tap a highlighted day to register for that workshop.</p></div></div></section>
+<section class="posters-sec"><div class="wrap"><p class="list-label rv">POSTERS</p><div class="posters"><img src="assets/poster-wreath.jpg" alt="Christmas Wreath Workshop poster — December 12, Saturday, 14:00–17:00 at CAFE NAMS KOBE, ¥3,000 per person"><img src="assets/poster-calendar.jpg" alt="Calendar Collage Workshop poster — December 13, Sunday, 14:00–17:00 at CAFE NAMS KOBE, ¥2,500 per person"></div><p class="mat-note" data-en="Materials included. Drinks are separate. Pay in cash on the day." data-ja="材料費込み・ドリンク代別。当日現金払い。">Materials included. Drinks are separate. Pay in cash on the day.</p></div></section>
+</div>
+
+<div class="page" data-page="wreath">
+<section class="ws-detail"><div class="wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="wsd-title" data-en="Christmas Wreath Workshop" data-ja="クリスマスリースワークショップ">Christmas Wreath Workshop</h2><p class="wsd-dateline" data-en="Kobe, Japan — December 12 (Sat) 14:00–17:00" data-ja="神戸 — 12月12日（土）14:00–17:00">Kobe, Japan — December 12 (Sat) 14:00–17:00</p><figure class="wsd-poster"><img src="assets/wsd-poster-wreath.jpg" alt="Christmas Wreath Workshop poster — Kobe, Japan, December 12 (Sat), 14:00–17:00"></figure>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Theme" data-ja="テーマ">Theme</h2><p class="wsd-line" data-en="Christmas Wreath (~15cm)" data-ja="クリスマスリース（約15cm）">Christmas Wreath (~15cm)</p><div class="wsd-gallery g2"><img src="assets/wsd-wreath-1.jpg" alt="Two finished handmade Christmas wreaths with ribbons and gold bells"><img src="assets/wsd-wreath-2.jpg" alt="Finished Christmas wreaths in green with red gingham bows"></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Schedule" data-ja="タイムスケジュール">Schedule</h2><div class="sched wsd-sched"><div class="sched-row"><span class="sched-t">14:00 - 14:10</span><span class="sched-a" data-en="Welcome, Cafe Order" data-ja="受付・ドリンク注文">Welcome, Cafe Order</span></div><div class="sched-row"><span class="sched-t">14:10 - 14:20</span><span class="sched-a" data-en="Self-Introduction" data-ja="自己紹介">Self-Introduction</span></div><div class="sched-row"><span class="sched-t">14:20 - 16:45</span><span class="sched-a" data-en="Creation &amp; Free Chat" data-ja="制作＆自由交流">Creation &amp; Free Chat</span></div><div class="sched-row"><span class="sched-t">16:45 - 17:00</span><span class="sched-a" data-en="Photo Time" data-ja="作品撮影">Photo Time</span></div></div></div>
+<div class="wsd-sec"><div class="wsd-capfee"><span class="cf-item"><span class="wsd-k" data-en="Capacity" data-ja="定員">Capacity</span><span class="cf-v">12</span></span><span class="cf-sep" aria-hidden="true">|</span><span class="cf-item"><span class="wsd-k" data-en="Fee" data-ja="参加費">Fee</span><span class="cf-v">¥3,000</span></span></div><div class="wsd-notes"><p data-en="*materials included, drink excluded" data-ja="*材料費込み・ドリンク代別">*materials included, drink excluded</p><p data-en="*All materials and tools provided. You may bring your own." data-ja="*道具・材料はこちらで用意します。持ち込みもOK!">*All materials and tools provided. You may bring your own.</p><p data-en="*At least one drink order is required." data-ja="*お一人様につき、1ドリンクご注文をお願いします。">*At least one drink order is required.</p></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Payment" data-ja="お支払い">Payment</h2><p class="wsd-line" data-en="Cash on the day" data-ja="当日現金払い">Cash on the day</p></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="IMPORTANT NOTICE" data-ja="お申し込み時のご注意">IMPORTANT NOTICE</h2><div class="wsd-notes notice"><p data-en="Please register only if you can commit to attending." data-ja="材料準備の都合上、確実に参加できる方のみお申し込みください。">Please register only if you can commit to attending.</p><p data-en="Registration will close once capacity is reached." data-ja="定員に達し次第、受付を終了いたします。">Registration will close once capacity is reached.</p><p data-en="Please contact us via Instagram DM at least 2 days before the event." data-ja="キャンセルはイベントの2日前までにInstagramのDMでご連絡ください。">Please contact us via Instagram DM at least 2 days before the event.</p></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Organizer" data-ja="主催者">Organizer</h2><img class="org-logo ctr" src="assets/kane-logo-white.png" alt="KA-NE logo"><div class="wsd-split org-split"><div><p class="wsd-body" data-en="an illustrator from Macau, based in Kobe, Japan. She enjoys exploring different creative activities and bringing people together through art, handmade crafts and cultural exchange." data-ja="マカオ出身、神戸を拠点に活動するイラストレーター。ものづくりを通じて、さまざまな国や文化の人々が交流できる場づくりを楽しんでいる。">an illustrator from Macau, based in Kobe, Japan. She enjoys exploring different creative activities and bringing people together through art, handmade crafts and cultural exchange.</p><div class="wsd-lang"><span class="wsd-k" data-en="Languages" data-ja="対応言語">Languages</span><p class="lang-chips"><span class="lang-chip" data-en="Cantonese" data-ja="広東語">Cantonese</span><span class="lang-chip" data-en="Mandarin" data-ja="普通話">Mandarin</span><span class="lang-chip" data-en="English" data-ja="英語">English</span><span class="lang-chip" data-en="Japanese" data-ja="日本語">Japanese</span></p></div></div><figure><img src="assets/wsd-organizer.jpg" alt="KA-NE, the workshop organizer, in front of her illustrations at an exhibition"></figure></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Venue" data-ja="会場">Venue</h2><div class="wsd-split"><div class="venue-slider" data-slider><div class="vs-track"><img src="assets/wsd-venue-ig1.jpg" alt="CAFE NAMS KOBE interior — concrete walls, white tables and a vase of red flowers"><img src="assets/wsd-venue-ig2.jpg" alt="Inside CAFE NAMS KOBE — green plants and the concrete counter under track lights"><img src="assets/wsd-venue-ig3.jpg" alt="A corner of CAFE NAMS KOBE — a white table and wooden bench against concrete walls"><img src="assets/wsd-venue-ig4.jpg" alt="A small Christmas tree on a table inside CAFE NAMS KOBE, with the counter behind"><img src="assets/wsd-venue-ig5.jpg" alt="Chocolate cake and two layered drinks on a wooden table at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig6.jpg" alt="A strawberry ade with sliced strawberries in a tall glass at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig7.jpg" alt="Hot and iced chocolate lattes at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig8.jpg" alt="Petit Noël — a small chocolate Christmas cake with berries at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig9.jpg" alt="A marron shortcake and a hojicha drink beside a plant at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig10.jpg" alt="A bulgogi egg sandwich from the bakery menu at CAFE NAMS KOBE"></div><button class="vs-arrow vs-prev" type="button" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button class="vs-arrow vs-next" type="button" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="vs-count" aria-hidden="true">1 / 10</span></div><div class="venue-info"><h3 class="wsd-name">CAFE NAMS KOBE</h3><p class="wsd-body" data-en="A stylish, minimalist grey Korean-style cafe. An inspiring space for workshops, offering great coffee and sweets." data-ja="神戸・三宮のグレーを基調とした無機質でスタイリッシュな韓国風カフェ。ワークショップや美味しいコーヒーを楽しめる、クリエイティブな空間です。">A stylish, minimalist grey Korean-style cafe. An inspiring space for workshops, offering great coffee and sweets.</p><p class="wsd-addr" data-en="2-1-6 Miyukidori, Chuo-ku, Kobe, Hyogo 651-0087" data-ja="〒651-0087 兵庫県神戸市中央区御幸通2丁目1-6">2-1-6 Miyukidori, Chuo-ku, Kobe, Hyogo 651-0087</p><div class="venue-icons"><a class="v-icon" href="https://www.google.com/maps/search/?api=1&query=CAFE%20NAMS%20KOBE%20%E3%80%92651-0087%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BE%A1%E5%B9%B8%E9%80%9A2%E4%B8%81%E7%9B%AE1-6" target="_blank" rel="noopener" aria-label="CAFE NAMS KOBE on Google Maps" title="Google Maps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></a><a class="v-icon" href="https://www.instagram.com/nams_cafe_kobe/" target="_blank" rel="noopener" aria-label="CAFE NAMS KOBE on Instagram (@nams_cafe_kobe)" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a></div></div></div></div>
+</div></section>
+</div>
+
+<div class="page" data-page="calendar">
+<section class="ws-detail"><div class="wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="wsd-title" data-en="Calendar Collage Workshop" data-ja="カレンダーコラージュワークショップ">Calendar Collage Workshop</h2><p class="wsd-dateline" data-en="Kobe, Japan — December 13 (Sun) 14:00–17:00" data-ja="神戸 — 12月13日（日）14:00–17:00">Kobe, Japan — December 13 (Sun) 14:00–17:00</p><figure class="wsd-poster"><img src="assets/wsd-poster-calendar.jpg" alt="Calendar Collage Workshop poster — Kobe, Japan, December 13 (Sun), 14:00–17:00"></figure>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Theme" data-ja="テーマ">Theme</h2><p class="wsd-line" data-en="2027 Collage Calendar (A4 Size)" data-ja="2027年カレンダーコラージュ（A4サイズ）">2027 Collage Calendar (A4 Size)</p><div class="wsd-gallery g3"><img src="assets/wsd-cal-1.jpg" alt="The finished 2027 collage calendar cover, held upright with a yellow clip"><img src="assets/wsd-cal-2.jpg" alt="Finished collage calendar pages for February and March"><img src="assets/wsd-cal-3.jpg" alt="Finished collage calendar pages for May and June"></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Schedule" data-ja="タイムスケジュール">Schedule</h2><div class="sched wsd-sched"><div class="sched-row"><span class="sched-t">14:00 - 14:10</span><span class="sched-a" data-en="Welcome, Cafe Order" data-ja="受付・ドリンク注文">Welcome, Cafe Order</span></div><div class="sched-row"><span class="sched-t">14:10 - 14:20</span><span class="sched-a" data-en="Self-Introduction" data-ja="自己紹介">Self-Introduction</span></div><div class="sched-row"><span class="sched-t">14:20 - 16:45</span><span class="sched-a" data-en="Creation &amp; Free Chat" data-ja="制作＆自由交流">Creation &amp; Free Chat</span></div><div class="sched-row"><span class="sched-t">16:45 - 17:00</span><span class="sched-a" data-en="Photo Time" data-ja="作品撮影">Photo Time</span></div></div></div>
+<div class="wsd-sec"><div class="wsd-capfee"><span class="cf-item"><span class="wsd-k" data-en="Capacity" data-ja="定員">Capacity</span><span class="cf-v">12</span></span><span class="cf-sep" aria-hidden="true">|</span><span class="cf-item"><span class="wsd-k" data-en="Fee" data-ja="参加費">Fee</span><span class="cf-v">¥2,500</span></span></div><div class="wsd-notes"><p data-en="*materials included, drink excluded" data-ja="*材料費込み・ドリンク代別">*materials included, drink excluded</p><p data-en="*All materials and tools provided. You may bring your own." data-ja="*道具・材料はこちらで用意します。持ち込みもOK!">*All materials and tools provided. You may bring your own.</p><p data-en="*At least one drink order is required." data-ja="*お一人様につき、1ドリンクご注文をお願いします。">*At least one drink order is required.</p></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Payment" data-ja="お支払い">Payment</h2><p class="wsd-line" data-en="Cash on the day" data-ja="当日現金払い">Cash on the day</p></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="IMPORTANT NOTICE" data-ja="お申し込み時のご注意">IMPORTANT NOTICE</h2><div class="wsd-notes notice"><p data-en="Please register only if you can commit to attending." data-ja="材料準備の都合上、確実に参加できる方のみお申し込みください。">Please register only if you can commit to attending.</p><p data-en="Registration will close once capacity is reached." data-ja="定員に達し次第、受付を終了いたします。">Registration will close once capacity is reached.</p><p data-en="Please contact us via Instagram DM at least 2 days before the event." data-ja="キャンセルはイベントの2日前までにInstagramのDMでご連絡ください。">Please contact us via Instagram DM at least 2 days before the event.</p></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Organizer" data-ja="主催者">Organizer</h2><img class="org-logo ctr" src="assets/kane-logo-white.png" alt="KA-NE logo"><div class="wsd-split org-split"><div><p class="wsd-body" data-en="an illustrator from Macau, based in Kobe, Japan. She enjoys exploring different creative activities and bringing people together through art, handmade crafts and cultural exchange." data-ja="マカオ出身、神戸を拠点に活動するイラストレーター。ものづくりを通じて、さまざまな国や文化の人々が交流できる場づくりを楽しんでいる。">an illustrator from Macau, based in Kobe, Japan. She enjoys exploring different creative activities and bringing people together through art, handmade crafts and cultural exchange.</p><div class="wsd-lang"><span class="wsd-k" data-en="Languages" data-ja="対応言語">Languages</span><p class="lang-chips"><span class="lang-chip" data-en="Cantonese" data-ja="広東語">Cantonese</span><span class="lang-chip" data-en="Mandarin" data-ja="普通話">Mandarin</span><span class="lang-chip" data-en="English" data-ja="英語">English</span><span class="lang-chip" data-en="Japanese" data-ja="日本語">Japanese</span></p></div></div><figure><img src="assets/wsd-organizer.jpg" alt="KA-NE, the workshop organizer, in front of her illustrations at an exhibition"></figure></div></div>
+<div class="wsd-sec"><h2 class="wsd-sec-title" data-en="Venue" data-ja="会場">Venue</h2><div class="wsd-split"><div class="venue-slider" data-slider><div class="vs-track"><img src="assets/wsd-venue-ig1.jpg" alt="CAFE NAMS KOBE interior — concrete walls, white tables and a vase of red flowers"><img src="assets/wsd-venue-ig2.jpg" alt="Inside CAFE NAMS KOBE — green plants and the concrete counter under track lights"><img src="assets/wsd-venue-ig3.jpg" alt="A corner of CAFE NAMS KOBE — a white table and wooden bench against concrete walls"><img src="assets/wsd-venue-ig4.jpg" alt="A small Christmas tree on a table inside CAFE NAMS KOBE, with the counter behind"><img src="assets/wsd-venue-ig5.jpg" alt="Chocolate cake and two layered drinks on a wooden table at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig6.jpg" alt="A strawberry ade with sliced strawberries in a tall glass at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig7.jpg" alt="Hot and iced chocolate lattes at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig8.jpg" alt="Petit Noël — a small chocolate Christmas cake with berries at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig9.jpg" alt="A marron shortcake and a hojicha drink beside a plant at CAFE NAMS KOBE"><img src="assets/wsd-venue-ig10.jpg" alt="A bulgogi egg sandwich from the bakery menu at CAFE NAMS KOBE"></div><button class="vs-arrow vs-prev" type="button" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button class="vs-arrow vs-next" type="button" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="vs-count" aria-hidden="true">1 / 10</span></div><div class="venue-info"><h3 class="wsd-name">CAFE NAMS KOBE</h3><p class="wsd-body" data-en="A stylish, minimalist grey Korean-style cafe. An inspiring space for workshops, offering great coffee and sweets." data-ja="神戸・三宮のグレーを基調とした無機質でスタイリッシュな韓国風カフェ。ワークショップや美味しいコーヒーを楽しめる、クリエイティブな空間です。">A stylish, minimalist grey Korean-style cafe. An inspiring space for workshops, offering great coffee and sweets.</p><p class="wsd-addr" data-en="2-1-6 Miyukidori, Chuo-ku, Kobe, Hyogo 651-0087" data-ja="〒651-0087 兵庫県神戸市中央区御幸通2丁目1-6">2-1-6 Miyukidori, Chuo-ku, Kobe, Hyogo 651-0087</p><div class="venue-icons"><a class="v-icon" href="https://www.google.com/maps/search/?api=1&query=CAFE%20NAMS%20KOBE%20%E3%80%92651-0087%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BE%A1%E5%B9%B8%E9%80%9A2%E4%B8%81%E7%9B%AE1-6" target="_blank" rel="noopener" aria-label="CAFE NAMS KOBE on Google Maps" title="Google Maps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></a><a class="v-icon" href="https://www.instagram.com/nams_cafe_kobe/" target="_blank" rel="noopener" aria-label="CAFE NAMS KOBE on Instagram (@nams_cafe_kobe)" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a></div></div></div></div>
+</div></section>
+</div>
+
+<div class="page" data-page="contact">
+<section class="join"><div class="wrap join-inner"><div class="join-left"><div class="page-star" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 data-en="Let's Connect" data-ja="お問い合わせ">Let's Connect</h2><p class="join-sub" data-en="For workshop questions, collaborations, or just to say hello." data-ja="ワークショップのご質問、コラボレーションのご相談、またはちょっとしたご挨拶でも、お気軽にどうぞ。">For workshop questions, collaborations, or just to say hello.</p><div class="join-info"><p class="ji-row"><span class="ji-k" data-en="Location" data-ja="所在地">Location</span><span>Kobe, Japan</span></p><p class="ji-row"><span class="ji-k">Instagram</span><a href="https://www.instagram.com/kirariartclub/" target="_blank" rel="noopener">@kirariartclub</a></p></div></div><div class="contact-card"><form class="contactform" id="contactform" novalidate>
+<div class="c-row"><div class="fld" id="fld-c-name"><label for="c-name"><span data-en="Name" data-ja="名">Name</span> <span class="req">*</span></label><input type="text" id="c-name" autocomplete="given-name"><p class="fld-err" data-en="Please enter your name." data-ja="名をご入力ください。">Please enter your name.</p></div>
+<div class="fld" id="fld-c-lastname"><label for="c-lastname"><span data-en="Last name" data-ja="姓">Last name</span> <span class="req">*</span></label><input type="text" id="c-lastname" autocomplete="family-name"><p class="fld-err" data-en="Please enter your last name." data-ja="姓をご入力ください。">Please enter your last name.</p></div></div>
+<div class="fld" id="fld-c-email"><label for="c-email"><span data-en="Email" data-ja="メールアドレス">Email</span> <span class="req">*</span></label><input type="email" id="c-email" autocomplete="email"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div>
+<div class="fld"><label for="c-subject"><span data-en="Subject" data-ja="件名">Subject</span> <span class="opt-tag" data-en="(optional)" data-ja="（任意）">(optional)</span></label><input type="text" id="c-subject"></div>
+<div class="fld"><label for="c-message"><span data-en="Message" data-ja="メッセージ">Message</span> <span class="opt-tag" data-en="(optional)" data-ja="（任意）">(optional)</span></label><textarea id="c-message" rows="6"></textarea></div>
+<div class="err-summary" id="contactErrSummary" data-en="Please check the highlighted fields above." data-ja="未入力の必須項目をご確認ください。">Please check the highlighted fields above.</div>
+<div class="contact-notice" id="contactNotice" role="status"><span data-en="Online sending isn't available yet — please get in touch via Instagram DM instead: " data-ja="オンライン送信はまだご利用いただけません。お手数ですが、InstagramのDMからご連絡ください：">Online sending isn't available yet — please get in touch via Instagram DM instead: </span><a href="https://www.instagram.com/kirariartclub/" target="_blank" rel="noopener">Instagram (@kirariartclub)</a></div>
+<button class="btn primary submit-btn" type="submit" id="contactSubmitBtn" data-en="Send" data-ja="送信">Send</button>
+</form></div></div></section>
+</div>
+
+<div class="page" data-page="faq">
+<section class="faqsec"><div class="wrap"><div class="faq-head"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="faq-title" data-en="FAQ" data-ja="よくある質問">FAQ</h2></div>
+<div class="faq-list">
+<div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true"><span data-en="Do I need any experience to join?" data-ja="初心者でも参加できますか？">Do I need any experience to join?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Not at all. Our workshops are designed for complete beginners as well as experienced makers. We guide you step by step, and all materials are provided." data-ja="もちろん大丈夫です。初心者の方から経験者の方まで、どなたでも楽しめる内容です。材料はすべてこちらで用意し、作り方はスタッフが丁寧にサポートします。">Not at all. Our workshops are designed for complete beginners as well as experienced makers. We guide you step by step, and all materials are provided.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="What language are the events held in?" data-ja="イベントは何語で行われますか？">What language are the events held in?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="It depends on the instructor and the type of event. Events are held mainly in English and Japanese." data-ja="講師やイベントの内容によって異なりますが、主に英語と日本語で行われます。">It depends on the instructor and the type of event. Events are held mainly in English and Japanese.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="How do I book a place?" data-ja="予約はどうすればいいですか？">How do I book a place?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Choose a workshop on the Workshops page and register through the form. The number of participants depends on the type of event and the venue." data-ja="Workshopsページから参加したいワークショップを選び、フォームからお申し込みください。参加人数はイベントの内容や会場によって異なります。">Choose a workshop on the Workshops page and register through the form. The number of participants depends on the type of event and the venue.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="What is included in the fee?" data-ja="参加費には何が含まれますか？">What is included in the fee?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="All materials are included in the registration fee. You're also welcome to bring your own." data-ja="材料はすべて参加費に含まれています。ご自身の材料をお持ちいただくこともできます。">All materials are included in the registration fee. You're also welcome to bring your own.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="Can I bring friends?" data-ja="友達を連れて行ってもいいですか？">Can I bring friends?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Very welcome! If an event has a capacity limit, please make sure your friends register separately as well." data-ja="大歓迎です！定員のあるイベントの場合は、お友達も別途お申し込みください。">Very welcome! If an event has a capacity limit, please make sure your friends register separately as well.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="Can I come on my own?" data-ja="一人で参加しても大丈夫ですか？">Can I come on my own?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Of course. Many participants join solo — it's a friendly place to meet new people while making something together." data-ja="もちろんです。一人で参加される方も多く、ものづくりを通じて新しい出会いを楽しめる場です。">Of course. Many participants join solo — it's a friendly place to meet new people while making something together.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="What if I need to cancel?" data-ja="キャンセルしたい場合は？">What if I need to cancel?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Please let us know through the Contact page as early as you can, so we can offer your place to someone else." data-ja="できるだけお早めに、お問い合わせページからご連絡ください。空いたお席を他の方にご案内できます。">Please let us know through the Contact page as early as you can, so we can offer your place to someone else.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="Can you run a workshop for a group or event?" data-ja="グループやイベント向けのワークショップはできますか？">Can you run a workshop for a group or event?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Possibly! For group bookings, collaborations or private events, please get in touch via the Contact page." data-ja="グループ予約、コラボレーション、プライベートイベントのご相談は、お問い合わせページからご連絡ください。">Possibly! For group bookings, collaborations or private events, please get in touch via the Contact page.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span data-en="Can I host an event as an instructor?" data-ja="講師としてイベントを開くことはできますか？">Can I host an event as an instructor?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p data-en="Yes, very welcome! If you have an idea for a workshop or event, please get in touch — we'll help you plan it and bring it to life." data-ja="大歓迎です！ワークショップやイベントのアイデアがあれば、ぜひご連絡ください。企画から開催までお手伝いします。">Yes, very welcome! If you have an idea for a workshop or event, please get in touch — we'll help you plan it and bring it to life.</p></div></div>
+</div>
+</div></section>
+</div>
+
+<div class="page" data-page="register">
+<section class="regsec"><div class="reg-wrap"><div class="kicker" data-en="REGISTER" data-ja="申し込み">REGISTER</div><div class="page-star" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 data-en="Join a workshop." data-ja="ワークショップに申し込む。">Join a workshop.</h2><p class="reg-lead" data-en="Choose your workshop and fill in the form — it takes about a minute." data-ja="ワークショップを選んで、フォームにご記入ください。1分ほどで完了します。">Choose your workshop and fill in the form — it takes about a minute.</p>
+<form class="regform" id="regform" novalidate>
+<div class="fld" id="fld-ws"><span class="fld-label"><span data-en="Choose your workshop" data-ja="ワークショップを選ぶ">Choose your workshop</span> <span class="req">*</span></span><div class="ws-pick">
+<label class="wsopt" id="wsopt-wreath"><input type="radio" name="ws" value="wreath"><span class="ws-date">12/12 <small style="font:14px 'Manrope','Noto Sans JP',sans-serif">(SAT)</small></span><h3 data-en="Christmas Wreath Workshop" data-ja="クリスマスリースワークショップ">Christmas Wreath Workshop</h3><span class="ws-meta">14:00–17:00 · ¥3,000 · CAFE NAMS KOBE</span></label>
+<label class="wsopt" id="wsopt-calendar"><input type="radio" name="ws" value="calendar"><span class="ws-date">12/13 <small style="font:14px 'Manrope','Noto Sans JP',sans-serif">(SUN)</small></span><h3 data-en="Calendar Collage Workshop" data-ja="カレンダーコラージュワークショップ">Calendar Collage Workshop</h3><span class="ws-meta">14:00–17:00 · ¥2,500 · CAFE NAMS KOBE</span></label>
+</div><p class="fld-err" data-en="Please choose a workshop." data-ja="ワークショップを選んでください。">Please choose a workshop.</p></div>
+
+<div class="fld" id="fld-name"><label for="f-name"><span data-en="Name" data-ja="お名前">Name</span> <span class="req">*</span></label><input type="text" id="f-name" autocomplete="name"><p class="fld-err" data-en="Please enter your name." data-ja="お名前をご入力ください。">Please enter your name.</p></div>
+
+<div class="fld" id="fld-email"><label for="f-email"><span data-en="Email Address" data-ja="メールアドレス">Email Address</span> <span class="req">*</span></label><input type="email" id="f-email" autocomplete="email"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div>
+
+<div class="fld"><label for="f-phone"><span data-en="Phone Number" data-ja="電話番号">Phone Number</span> <span class="opt-tag" data-en="(optional)" data-ja="（任意）">(optional)</span></label><input type="tel" id="f-phone" autocomplete="tel"></div>
+
+<div class="fld"><label for="f-ig"><span data-en="Instagram ID" data-ja="Instagram ID">Instagram ID</span> <span class="opt-tag" data-en="(optional)" data-ja="（任意）">(optional)</span></label><input type="text" id="f-ig" placeholder="@xxxx"></div>
+
+<div class="fld" id="fld-from"><label for="f-from"><span data-en="Where are you from?" data-ja="ご出身はどちらですか？">Where are you from?</span> <span class="req">*</span></label><input type="text" id="f-from"><p class="fld-err" data-en="Please tell us where you are from." data-ja="ご出身をご入力ください。">Please tell us where you are from.</p></div>
+
+<div class="fld"><span class="fld-label"><span data-en="How did you hear about us?" data-ja="どこで知りましたか？">How did you hear about us?</span> <span class="opt-tag" data-en="(optional)" data-ja="（任意）">(optional)</span></span><div class="opts">
+<label class="opt"><input type="checkbox" name="hear" value="Instagram"><span>Instagram</span></label>
+<label class="opt"><input type="checkbox" name="hear" value="Friend｜友人の紹介"><span data-en="From a friend" data-ja="友人の紹介">From a friend</span></label>
+<label class="opt"><input type="checkbox" name="hear" value="__other__" id="hear-other"><span data-en="Other" data-ja="その他">Other</span></label>
+</div><input type="text" class="other-input" id="hear-other-text" data-en-ph="Please specify" data-ja-ph="具体的にご記入ください" placeholder="Please specify" style="width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--cream);padding:14px 16px;border-radius:10px;font-size:16px"></div>
+
+<div class="fld" id="fld-interest"><span class="fld-label"><span data-en="What are you interested in?" data-ja="参加目的">What are you interested in?</span> <span class="req">*</span></span><div class="opts">
+<label class="opt"><input type="checkbox" name="interest" value="Handmade experience｜ものづくり体験"><span data-en="Handmade experience" data-ja="ものづくり体験">Handmade experience</span></label>
+<label class="opt"><input type="checkbox" name="interest" value="Making new friends｜友達作り"><span data-en="Making new friends" data-ja="友達作り">Making new friends</span></label>
+<label class="opt"><input type="checkbox" name="interest" value="Cultural exchange｜異文化交流"><span data-en="Cultural exchange" data-ja="異文化交流">Cultural exchange</span></label>
+<label class="opt"><input type="checkbox" name="interest" value="Language practice｜言語練習"><span data-en="Language practice" data-ja="言語練習">Language practice</span></label>
+<label class="opt"><input type="checkbox" name="interest" value="Relax & have fun｜気分転換"><span data-en="Relax & have fun" data-ja="気分転換">Relax &amp; have fun</span></label>
+<label class="opt"><input type="checkbox" name="interest" value="__other__" id="int-other"><span data-en="Other" data-ja="その他">Other</span></label>
+</div><input type="text" class="other-input" id="int-other-text" data-en-ph="Please specify" data-ja-ph="具体的にご記入ください" placeholder="Please specify" style="width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--cream);padding:14px 16px;border-radius:10px;font-size:16px"><p class="fld-err" data-en="Please choose at least one." data-ja="1つ以上選んでください。">Please choose at least one.</p></div>
+
+<div class="fld" id="fld-lang"><span class="fld-label"><span data-en="Preferred Language" data-ja="当日使いたい言語">Preferred Language</span> <span class="req">*</span></span><div class="opts">
+<label class="opt"><input type="radio" name="plang" value="English"><span>English</span></label>
+<label class="opt"><input type="radio" name="plang" value="日本語"><span data-en="Japanese" data-ja="日本語">Japanese</span></label>
+<label class="opt"><input type="radio" name="plang" value="Both｜どちらでも"><span data-en="Both" data-ja="どちらでも">Both</span></label>
+</div><p class="fld-err" data-en="Please choose one." data-ja="1つ選んでください。">Please choose one.</p></div>
+
+<div class="fld" id="fld-photo"><span class="fld-label"><span data-en="Photo Permission" data-ja="写真の掲載について">Photo Permission</span> <span class="req">*</span></span><div class="opts">
+<label class="opt"><input type="radio" name="photo" value="OK"><span>OK</span></label>
+<label class="opt"><input type="radio" name="photo" value="NO"><span data-en="No" data-ja="いいえ">No</span></label>
+<label class="opt"><input type="radio" name="photo" value="Yes, but not my face｜顔が写らなければOK"><span data-en="Yes, but not my face" data-ja="顔が写らなければOK">Yes, but not my face</span></label>
+</div><p class="fld-err" data-en="Please choose one." data-ja="1つ選んでください。">Please choose one.</p></div>
+
+<div class="err-summary" id="errSummary" data-en="Please check the highlighted fields above." data-ja="未入力の必須項目をご確認ください。">Please check the highlighted fields above.</div>
+<p class="err-summary" id="sendError" data-en="Sending failed — please check your connection and try again." data-ja="送信できませんでした。接続をご確認のうえ、もう一度お試しください。">Sending failed — please check your connection and try again.</p>
+<button class="btn primary submit-btn" type="submit" id="submitBtn" data-en="Submit registration" data-ja="申し込む">Submit registration</button>
+<p class="form-note" data-en="Materials included. Drinks are separate. Pay in cash on the day." data-ja="材料費込み・ドリンク代別。当日現金払い。">Materials included. Drinks are separate. Pay in cash on the day.</p>
+</form>
+<div class="thanks" id="thanks"><div class="kicker" data-en="REGISTRATION" data-ja="申し込み">REGISTRATION</div><h2 data-en="Thank you." data-ja="ありがとうございます。">Thank you.</h2><p data-en="We've opened the Google Form for your workshop in a new tab — please complete and submit it there to finish your registration. If the form didn't open, please contact us on Instagram." data-ja="新しいタブでワークショップのGoogleフォームを開きました。そちらで入力・送信すると申し込み完了です。フォームが開かなかった場合は、InstagramのDMでお問い合わせください。">We've opened the Google Form for your workshop in a new tab — please complete and submit it there to finish your registration. If the form didn't open, please contact us on Instagram.</p><a class="btn" href="#/workshops" data-en="Back to workshops" data-ja="ワークショップに戻る">Back to workshops</a></div>
+</div></section>
+</div>
+
+</main>
+<a class="reg-follow rf-wreath" href="#/register?ws=wreath" data-en="Register" data-ja="申し込む">Register</a>
+<a class="reg-follow rf-calendar" href="#/register?ws=calendar" data-en="Register" data-ja="申し込む">Register</a>
+<footer><div class="wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h3 class="news-title" data-en="Newsletter" data-ja="ニュースレター">Newsletter</h3><div class="news-block"><p class="news-copy" data-en="Be the first to hear about events." data-ja="イベントのお知らせをお届けします。">Be the first to hear about events.</p><form class="news-form" id="newsform" novalidate><div class="fld" id="fld-news-email"><label for="news-email"><span data-en="Enter your email address" data-ja="メールアドレス">Enter your email address</span> <span class="req">*</span></label><input type="email" id="news-email" autocomplete="email" data-en-ph="Email address" data-ja-ph="メールアドレス" placeholder="Email address"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div><div class="fld news-consent-fld" id="fld-news-consent"><div class="news-consent-row"><label class="news-consent" for="news-consent"><input type="checkbox" id="news-consent"><span data-en="Yes, subscribe me to your newsletter." data-ja="ニュースレターの配信を希望します。">Yes, subscribe me to your newsletter.</span></label></div><p class="fld-err" data-en="Please tick the box to agree before subscribing." data-ja="登録するには、チェックを入れて同意してください。">Please tick the box to agree before subscribing.</p></div><button class="btn news-btn" type="submit" data-en="Subscribe" data-ja="登録する">Subscribe</button><div class="news-notice" id="newsNotice" role="status"><span data-en="Thank you! Newsletter sign-up isn't open yet, so your email hasn't been saved. For the latest news, follow us on " data-ja="ありがとうございます！ニュースレターの登録はまだ受付を開始していないため、メールアドレスは保存されていません。最新情報はこちら：">Thank you! Newsletter sign-up isn't open yet, so your email hasn't been saved. For the latest news, follow us on </span><a href="https://www.instagram.com/kirariartclub/" target="_blank" rel="noopener">Instagram (@kirariartclub)</a></div></form></div><a class="foot-logo" href="#/home" aria-label="Kirari Art Club — home"><img src="assets/kirari-logo-v2-white.png" alt="Kirari Art Club logo"></a><p class="foot-kicker" data-en="AN INTERNATIONAL CREATIVE COMMUNITY IN KANSAI" data-ja="関西の国際的なクリエイティブコミュニティ">AN INTERNATIONAL CREATIVE COMMUNITY IN KANSAI</p><div class="footlinks"><a href="#/about" data-en="ABOUT" data-ja="私たちについて">ABOUT</a><a href="#/workshops" data-en="WORKSHOPS" data-ja="ワークショップ">WORKSHOPS</a><a href="#/contact" data-en="CONTACT" data-ja="お問い合わせ">CONTACT</a><a href="#/faq" data-en="FAQ" data-ja="よくある質問">FAQ</a><a href="#/register" data-en="REGISTER" data-ja="申し込み">REGISTER</a><a class="foot-top" href="#/home">BACK TO TOP <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-1px" aria-hidden="true"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg></a></div></div><div class="wrap"><p>© 2026 KIRARI ART CLUB · KANSAI, JAPAN</p></div></footer>
+
+<div class="reserve-card" id="reserveCard"><button class="rc-close" id="reserveClose" type="button" aria-label="Collapse registration ticket" aria-expanded="true" aria-controls="reserveCard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a class="ticket" href="#/register"><span class="tk-main"><span class="tk-title" data-en="Registration Open" data-ja="申し込み受付中">Registration Open</span><span class="tk-dates" data-en="12/12・Christmas Wreath・KOBE&#10;12/13・Calendar Collage・KOBE" data-ja="12/12・リース・KOBE&#10;12/13・カレンダーコラージュ・KOBE">12/12・Christmas Wreath・KOBE
+12/13・Calendar Collage・KOBE</span></span><span class="tk-stub"><span data-en="Book Now!" data-ja="予約する！">Book Now!</span></span></a></div>
+<button class="tk-tab" id="reserveTab" type="button" aria-label="Expand registration ticket" aria-expanded="false" aria-controls="reserveCard"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span data-en="Book Now!" data-ja="予約する！">Book Now!</span></button>
+
+<script>
+var pages={home:1,about:1,workshops:1,wreath:1,calendar:1,contact:1,faq:1,register:1};
+var ja=false;
+/* ---------- routing (hash, with ?ws= preselect) ---------- */
+function closeMenu(){document.body.classList.remove('menu-open');var mb=document.getElementById('menubtn');if(mb)mb.setAttribute('aria-expanded','false');}
+function route(){
+  var raw=(location.hash||'').replace(/^#\/?/,'');
+  var parts=raw.split('?');var h=parts[0];var qs=parts[1]||'';
+  if(!pages[h])h='home';
+  document.body.classList.add('routed');document.body.setAttribute('data-route',h);
+  var ps=document.querySelectorAll('.page');
+  for(var i=0;i<ps.length;i++){ps[i].classList.toggle('on',ps[i].getAttribute('data-page')===h);}
+  var as=document.querySelectorAll('[data-route]');
+  for(var j=0;j<as.length;j++){if(as[j].classList.contains('ov-item'))as[j].classList.toggle('active',as[j].getAttribute('data-route')===h);}
+  closeMenu();window.scrollTo(0,0);
+  if(h==='register'){var m=/ws=(wreath|calendar)/.exec(qs);if(m)selectWorkshop(m[1]);}
+  revealScan();
+  if(pendingWs){var pw=pendingWs;pendingWs=null;var pel=document.getElementById('ws-'+pw);if(pel)setTimeout(function(){pel.scrollIntoView();},80);}
+}
+window.addEventListener('hashchange',route);
+/* ---------- overlay menu ---------- */
+var menuBtn=document.getElementById('menubtn');
+menuBtn.addEventListener('click',function(){var open=document.body.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',open?'true':'false');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeLang();}});
+/* ---------- language pill dropdown ---------- */
+var langwrap=document.getElementById('langwrap');
+function closeLang(){langwrap.classList.remove('open');document.getElementById('langpill').setAttribute('aria-expanded','false');}
+document.getElementById('langpill').addEventListener('click',function(e){e.stopPropagation();var o=langwrap.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');});
+document.addEventListener('click',function(e){if(!langwrap.contains(e.target))closeLang();});
+function setLang(toJa){
+  ja=toJa;document.documentElement.lang=ja?'ja':'en';
+  document.getElementById('lang-en').classList.toggle('sel',!ja);
+  document.getElementById('lang-ja').classList.toggle('sel',ja);
+  var els=document.querySelectorAll('[data-en]');
+  for(var i=0;i<els.length;i++){var v=ja?els[i].getAttribute('data-ja'):els[i].getAttribute('data-en');if(v.indexOf('<br>')>-1){els[i].innerHTML=v;}else{els[i].textContent=v;}els[i].style.display=(els[i].textContent==='')?'none':'';}
+  var ph=document.querySelectorAll('[data-en-ph]');
+  for(var k=0;k<ph.length;k++){ph[k].setAttribute('placeholder',ja?ph[k].getAttribute('data-ja-ph'):ph[k].getAttribute('data-en-ph'));}
+  renderCalendar();
+  twInit();
+}
+document.getElementById('lang-en').addEventListener('click',function(){setLang(false);closeLang();});
+document.getElementById('lang-ja').addEventListener('click',function(){setLang(true);closeLang();});
+/* ---------- reveal on scroll ---------- */
+var io=null;
+if('IntersectionObserver' in window){io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08});}
+function revealScan(){var els=document.querySelectorAll('.rv:not(.in)');for(var i=0;i<els.length;i++){if(io)io.observe(els[i]);else els[i].classList.add('in');}}
+/* ---------- Our Purpose timeline : the sequence starts only once the visitor has actually landed on the Our Purpose + Join Us screen (stop 3) — never while the screen is still scrolling into view, so no station can appear early, skip a step, or finish before the visitor arrives. Landing means: scrolling has settled (no scroll event for 170ms) with the screen's top edge at the viewport top — the defined stop position — allowing a few px of drift either way (the screen's content is centred, so a small overshoot still shows the whole block). Only then is .tl-play added, and the stations run in their strict CSS order: dot pops in, title fades in, body text fades in, the line grows down to the next dot, and so on; the Join Us block fades in only after the third station completes. If the visitor prefers reduced motion, no classes are added and the timeline is shown statically. ---------- */
+var tlSec=document.querySelector('.home-purpose');
+var tlStage=document.querySelector('.purpose-screen');
+if(tlSec&&tlStage&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  tlSec.classList.add('tl-anim');
+  var tlPlayed=false,tlSettleTimer=null;
+  function tlCheck(){
+    if(tlPlayed)return;
+    if(!tlStage.getClientRects().length)return; /* home page not shown */
+    var top=tlStage.getBoundingClientRect().top;
+    if(top<=8&&top>=-80){
+      tlPlayed=true;
+      window.removeEventListener('scroll',tlOnScroll);
+      window.removeEventListener('resize',tlOnScroll);
+      window.removeEventListener('hashchange',tlOnScroll);
+      tlSec.classList.add('tl-play');
+    }
+  }
+  function tlOnScroll(){
+    if(tlSettleTimer)clearTimeout(tlSettleTimer);
+    tlSettleTimer=setTimeout(tlCheck,170);
+  }
+  window.addEventListener('scroll',tlOnScroll,{passive:true});
+  window.addEventListener('resize',tlOnScroll);
+  window.addEventListener('hashchange',tlOnScroll);
+  tlOnScroll(); /* the page may load already resting on the stop (scroll restoration) */
+}
+/* ---------- frame scroll indicator (home only) ---------- */
+var frameScroll=document.getElementById('frameScroll');
+function fsToggle(){
+  if(!frameScroll)return;
+  var hide=false;
+  var foot=document.querySelector('footer');
+  if(foot){var r=foot.getBoundingClientRect();if(r.top<window.innerHeight)hide=true;}
+  if(!hide&&(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2))hide=true;
+  frameScroll.classList.toggle('off',hide);
+  frameScroll.setAttribute('aria-hidden',hide?'true':'false');
+  var fsBtn=frameScroll.querySelector('button');if(fsBtn)fsBtn.disabled=hide;
+}
+window.addEventListener('scroll',fsToggle,{passive:true});
+window.addEventListener('resize',fsToggle);
+/* ---------- defined scroll stops, anchored on element top edges ----------
+   Stop sequence: 0 (hero) -> stop 2 -> the top edge of the Our Purpose +
+   Join Us screen (.purpose-screen) -> the Workshops stop -> the footer's
+   top edge. Stop 2 sits STOP2_TAIL px above the lime marquee's top edge, so
+   a thin tail of the hero photo shows above the marquee; the stop-2 unit
+   (.why-unit) is exactly that much shorter than a full viewport height, so
+   the marquee + the reduced blue Why Kirari block + the photo strip band
+   (its height and auto-flow unchanged) still fill the landed screen
+   exactly. The Workshops stop is the other exception to a
+   plain element top: it is anchored on the first workshop card's Register
+   button (see below). */
+var STOP2_TAIL=64;
+function docTop(el){return el?Math.round(el.getBoundingClientRect().top+window.scrollY):null;}
+function scrollStops(){
+  var stops=[0],t,i;
+  t=docTop(document.querySelector('.marquee'));if(t!==null)stops.push(Math.max(0,t-STOP2_TAIL));
+  t=docTop(document.querySelector('.purpose-screen'));if(t!==null)stops.push(t);
+  /* Workshops stop: land so the first card's Register button sits 54px
+     above the viewport bottom, with the Workshops title and the whole
+     first card in frame above it. Clamped three ways: never scroll so far
+     that the title slides under the fixed header — the title's top edge
+     must land at least (header bottom + 12px) down the viewport, clear of
+     the LANGUAGE pill; never stop so high that the Join Us block above
+     the title enters the frame; and the header clearance is a hard cap,
+     applied last, so the title is never hidden behind the pill. */
+  t=docTop(document.querySelector('.pickup-title'));
+  if(t!==null){
+    var bk=document.querySelector('.pk-card .pk-book');
+    var hdr=document.querySelector('header');
+    var clear=hdr?Math.round(hdr.getBoundingClientRect().bottom)+12:0;
+    if(bk){
+      var anchored=Math.round(bk.getBoundingClientRect().bottom+window.scrollY)-window.innerHeight+54;
+      var capped=Math.min(t-clear,anchored);
+      var join=document.querySelector('.home-join');
+      if(join)capped=Math.max(capped,Math.round(join.getBoundingClientRect().bottom+window.scrollY)+8);
+      capped=Math.min(capped,t-clear);
+      stops.push(Math.max(0,capped));
+    }else{stops.push(Math.max(0,t-clear));}
+  }
+  t=docTop(document.querySelector('footer'));if(t!==null)stops.push(t);
+  stops.sort(function(a,b){return a-b;});
+  var out=[];
+  for(i=0;i<stops.length;i++){if(!out.length||stops[i]>out[out.length-1])out.push(stops[i]);}
+  return out;
+}
+/* Smooth-scroll to an exact scrollY, then settle-correct: once the smooth
+   animation stops moving, snap any remaining few-px drift to the target. */
+function scrollToStop(target){
+  target=Math.max(0,Math.round(target));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){window.scrollTo(0,target);return;}
+  window.scrollTo({top:target,behavior:'smooth'});
+  var lastY=window.scrollY,stable=0,tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    var y=window.scrollY;
+    if(Math.abs(y-target)<=0.5){clearInterval(iv);return;}
+    if(Math.abs(y-lastY)<0.5){stable++;}else{stable=0;}
+    lastY=y;
+    if(stable>=3||tries>40){
+      clearInterval(iv);
+      var de=document.documentElement,prev=de.style.scrollBehavior;
+      de.style.scrollBehavior='auto';
+      window.scrollTo(0,target);
+      de.style.scrollBehavior=prev;
+    }
+  },90);
+}
+/* Scroll-down button: jump to the next defined stop below the current
+   scroll position, wherever the visitor currently is; past the last stop,
+   fall back to an 85vh step. */
+if(frameScroll){frameScroll.querySelector('button').addEventListener('click',function(){
+  var stops=scrollStops(),next=null;
+  for(var j=0;j<stops.length;j++){if(stops[j]>window.scrollY+4){next=stops[j];break;}}
+  if(next!==null){scrollToStop(next);}
+  else{
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({top:Math.round(window.innerHeight*.85),behavior:reduce?'auto':'smooth'});
+  }
+});}
+/* ---------- Discover Kirari : land exactly on stop 2 — STOP2_TAIL px
+   above the marquee's top edge, so a thin tail of the hero photo shows
+   above the marquee, same as the scroll-down button's stop 2. ---------- */
+function scrollToWhy(){
+  var mq=document.querySelector('.marquee');if(!mq)return;
+  scrollToStop(Math.max(0,docTop(mq)-STOP2_TAIL));
+}
+var whyBtn=document.querySelector('.js-why');
+if(whyBtn){whyBtn.addEventListener('click',function(e){e.preventDefault();scrollToWhy();});}
+/* ---------- workshops calendar ---------- */
+var calY=2026,calM=11; /* December 2026 by default */
+var calEvents={'2026-12-12':{key:'wreath',en:'Christmas Wreath Workshop',ja:'クリスマスリースワークショップ',shortEn:'Wreath',shortJa:'リース'},'2026-12-13':{key:'calendar',en:'Calendar Collage Workshop',ja:'カレンダーコラージュワークショップ',shortEn:'Collage',shortJa:'コラージュ'}};
+var monthsEn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var wdEn=['MON','TUE','WED','THU','FRI','SAT','SUN'],wdJa=['月','火','水','木','金','土','日'];
+function renderCalendar(){
+  var title=document.getElementById('calTitle');if(!title)return;
+  title.textContent=ja?(calY+'年'+(calM+1)+'月'):(monthsEn[calM]+' '+calY);
+  var grid=document.getElementById('calGrid');grid.innerHTML='';
+  var wd=ja?wdJa:wdEn;
+  for(var w=0;w<7;w++){var h=document.createElement('div');h.className='cal-wd';h.textContent=wd[w];grid.appendChild(h);}
+  var first=new Date(calY,calM,1);var startDay=(first.getDay()+6)%7; /* Monday start */
+  var days=new Date(calY,calM+1,0).getDate();
+  for(var b=0;b<startDay;b++){var bl=document.createElement('div');bl.className='cal-day blank';grid.appendChild(bl);}
+  for(var d=1;d<=days;d++){
+    var key=calY+'-'+('0'+(calM+1)).slice(-2)+'-'+('0'+d).slice(-2);
+    var ev=calEvents[key];
+    if(ev){
+      var btn=document.createElement('button');btn.type='button';btn.className='cal-day ev';
+      btn.setAttribute('aria-label',(ja?ev.ja:ev.en)+' — '+key);
+      btn.innerHTML='<span>'+d+'</span><span class="cal-evname">'+(ja?ev.shortJa:ev.shortEn)+'</span>';
+      (function(k){btn.addEventListener('click',function(){location.hash='#/register?ws='+k;});})(ev.key);
+      grid.appendChild(btn);
+    }else{
+      var cell=document.createElement('div');cell.className='cal-day';cell.innerHTML='<span>'+d+'</span>';grid.appendChild(cell);
+    }
+  }
+}
+document.getElementById('calPrev').addEventListener('click',function(){calM--;if(calM<0){calM=11;calY--;}renderCalendar();});
+document.getElementById('calNext').addEventListener('click',function(){calM++;if(calM>11){calM=0;calY++;}renderCalendar();});
+/* ---------- register form ---------- */
+var FORM_URLS={wreath:'https://docs.google.com/forms/d/e/1FAIpQLSdNcOduxZ2YeoPKqzCvdHBs0_pISO-WrY9AfOhNlXpC9tZ2ZA/viewform',calendar:'https://docs.google.com/forms/d/e/1FAIpQLScebanLJL9MabgAtC83Bf2--hX33J5YzZp1X-9Xvx9vL65XLQ/viewform'};
+function selectWorkshop(key){
+  var r=document.querySelector('input[name="ws"][value="'+key+'"]');
+  if(r){r.checked=true;markWs();}
+  document.getElementById('fld-ws').classList.remove('invalid');
+}
+function markWs(){
+  var ws=document.querySelectorAll('input[name="ws"]');
+  for(var i=0;i<ws.length;i++){document.getElementById('wsopt-'+ws[i].value).classList.toggle('sel',ws[i].checked);}
+}
+var wsInputs=document.querySelectorAll('input[name="ws"]');
+for(var wi=0;wi<wsInputs.length;wi++){wsInputs[wi].addEventListener('change',function(){markWs();document.getElementById('fld-ws').classList.remove('invalid');});}
+function bindOther(cbId,textId){var cb=document.getElementById(cbId),tx=document.getElementById(textId);cb.addEventListener('change',function(){tx.classList.toggle('show',cb.checked);if(cb.checked)tx.focus();});}
+bindOther('hear-other','hear-other-text');bindOther('int-other','int-other-text');
+function setInvalid(fldId,bad){document.getElementById(fldId).classList.toggle('invalid',bad);return !bad;}
+document.getElementById('regform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true,firstBad=null;
+  function fail(id,bad){var r=setInvalid(id,bad);if(bad&&!firstBad)firstBad=document.getElementById(id);if(!r)ok=false;}
+  var wsSel=document.querySelector('input[name="ws"]:checked');
+  fail('fld-ws',!wsSel);
+  var name=document.getElementById('f-name');name.classList.toggle('bad',!name.value.trim());fail('fld-name',!name.value.trim());
+  var email=document.getElementById('f-email');var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());email.classList.toggle('bad',!emailOk);fail('fld-email',!emailOk);
+  var from=document.getElementById('f-from');from.classList.toggle('bad',!from.value.trim());fail('fld-from',!from.value.trim());
+  var ints=document.querySelectorAll('input[name="interest"]:checked');fail('fld-interest',ints.length===0);
+  fail('fld-lang',!document.querySelector('input[name="plang"]:checked'));
+  fail('fld-photo',!document.querySelector('input[name="photo"]:checked'));
+  var summary=document.getElementById('errSummary');summary.classList.toggle('show',!ok);
+  document.getElementById('sendError').classList.remove('show');
+  if(!ok){if(firstBad)firstBad.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  window.open(FORM_URLS[wsSel.value],'_blank','noopener');
+  document.getElementById('regform').style.display='none';
+  var th=document.getElementById('thanks');th.classList.add('show');th.scrollIntoView({behavior:'smooth',block:'center'});
+});
+/* ---------- contact form : client-side validation only. Nothing is sent
+   or stored anywhere (no external service is connected yet) — on a valid
+   submit the form simply shows an honest notice asking the visitor to
+   reach us via Instagram DM instead. ---------- */
+var contactForm=document.getElementById('contactform');
+if(contactForm){contactForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true,firstBad=null;
+  function cfail(id,bad){var r=setInvalid(id,bad);if(bad&&!firstBad)firstBad=document.getElementById(id);if(!r)ok=false;}
+  var cName=document.getElementById('c-name');cName.classList.toggle('bad',!cName.value.trim());cfail('fld-c-name',!cName.value.trim());
+  var cLast=document.getElementById('c-lastname');cLast.classList.toggle('bad',!cLast.value.trim());cfail('fld-c-lastname',!cLast.value.trim());
+  var cEmail=document.getElementById('c-email');var cEmailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cEmail.value.trim());cEmail.classList.toggle('bad',!cEmailOk);cfail('fld-c-email',!cEmailOk);
+  document.getElementById('contactErrSummary').classList.toggle('show',!ok);
+  var cNotice=document.getElementById('contactNotice');cNotice.classList.remove('show');
+  if(!ok){if(firstBad)firstBad.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  cNotice.classList.add('show');cNotice.scrollIntoView({behavior:'smooth',block:'center'});
+});}
+/* ---------- about : interactive word rows (Connect / Create / Culture) ----------
+   All rows start collapsed. Only one row is open at a time: opening a row
+   closes the others. On hover-capable pointers, moving the mouse onto a
+   row opens it and moving off closes it; everywhere (and always on touch)
+   tapping / clicking the word toggles its row. */
+var awRows=document.querySelectorAll('.aw-row');
+function awSet(row,open){
+  row.classList.toggle('open',open);
+  var head=row.querySelector('.aw-head');
+  if(head)head.setAttribute('aria-expanded',open?'true':'false');
+}
+function awOpenOnly(row){
+  for(var i=0;i<awRows.length;i++)awSet(awRows[i],awRows[i]===row);
+}
+var awHover=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+for(var awi=0;awi<awRows.length;awi++){(function(row){
+  var head=row.querySelector('.aw-head');
+  if(head)head.addEventListener('click',function(){
+    if(row.classList.contains('open')){awSet(row,false);}
+    else{awOpenOnly(row);}
+  });
+  if(awHover){
+    row.addEventListener('mouseenter',function(){awOpenOnly(row);});
+    row.addEventListener('mouseleave',function(){awSet(row,false);});
+  }
+})(awRows[awi]);}
+/* ---------- faq accordion ---------- */
+var faqBtns=document.querySelectorAll('.faq-q');
+for(var fi=0;fi<faqBtns.length;fi++){faqBtns[fi].addEventListener('click',function(){var item=this.parentNode;var open=item.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');});}
+/* ---------- floating ticket card : collapse / expand toggle ----------
+   The visible ✕ button (#reserveClose, a dark disc with a fluorescent
+   glyph at the ticket's top-right corner) collapses the ticket: the
+   whole card slides off to the right edge of the screen and the black
+   edge tab (#reserveTab, "Book Now!") slides in flush against the
+   right edge in its place. Clicking the tab expands the ticket again;
+   the two controls toggle back and forth. Under
+   prefers-reduced-motion the CSS transitions are removed, so the
+   switch is instant. On the register page both stay hidden, as before. */
+var reserveCardEl=document.getElementById('reserveCard');
+var reserveToggleBtn=document.getElementById('reserveClose');
+var reserveTabBtn=document.getElementById('reserveTab');
+function setTicketCollapsed(collapsed){
+  reserveCardEl.classList.toggle('collapsed',collapsed);
+  reserveTabBtn.classList.toggle('show',collapsed);
+  reserveToggleBtn.setAttribute('aria-expanded',collapsed?'false':'true');
+  reserveTabBtn.setAttribute('aria-expanded',collapsed?'false':'true');
+}
+reserveToggleBtn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();setTicketCollapsed(true);});
+reserveTabBtn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();setTicketCollapsed(false);});
+/* ---------- hero kicker typewriter : type -> hold -> delete -> pause, looping ----------
+   Timing: type 60–110ms/char (avg ~85ms), hold full text 2400ms,
+   delete 30ms/char, pause empty 650ms. Under prefers-reduced-motion the
+   full sentence stays static and no caret is inserted. The kicker is a
+   single nowrap line with a reserved min-height, so the logo and buttons
+   below never move while it types. */
+var kickerEl=document.querySelector('.h-kicker');
+var twTimer=null;
+function twFullText(){return ja?kickerEl.getAttribute('data-ja'):kickerEl.getAttribute('data-en');}
+function twInit(){
+  if(!kickerEl)return;
+  if(twTimer){clearTimeout(twTimer);twTimer=null;}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){kickerEl.textContent=twFullText();return;}
+  var full=twFullText();
+  kickerEl.setAttribute('aria-label',full);
+  kickerEl.innerHTML='<span class="tw-text" aria-hidden="true"></span><span class="tw-caret" aria-hidden="true"></span>';
+  var out=kickerEl.querySelector('.tw-text');
+  var n=0,phase='type';
+  function step(){
+    if(phase==='type'){
+      n++;out.textContent=full.slice(0,n);
+      if(n>=full.length){phase='hold';twTimer=setTimeout(step,2400);return;}
+      twTimer=setTimeout(step,60+Math.random()*50);
+    }else if(phase==='hold'){
+      phase='del';twTimer=setTimeout(step,30);
+    }else if(phase==='del'){
+      n--;out.textContent=full.slice(0,n);
+      if(n<=0){phase='wait';twTimer=setTimeout(step,650);return;}
+      twTimer=setTimeout(step,30);
+    }else{
+      phase='type';twTimer=setTimeout(step,60+Math.random()*50);
+    }
+  }
+  step();
+}
+/* ---------- overlay menu : Workshops dropdown ----------
+   The "Workshops" text itself stays a plain link to the Workshops
+   page; each sub-item links to that workshop's own detail page
+   (#/wreath / #/calendar). On hover-capable pointers the sub-panel
+   opens automatically when the pointer moves onto the Workshops row
+   and closes when it leaves — no chevron click needed. The chevron
+   click toggle remains as the fallback for touch / no-hover devices. */
+var pendingWs=null;
+var wsChev=document.getElementById('wsChev');
+var wsSub=document.getElementById('wsSub');
+function wsSetSub(open){
+  if(!wsSub||!wsChev)return;
+  wsSub.classList.toggle('open',open);
+  wsChev.classList.toggle('open',open);
+  wsChev.setAttribute('aria-expanded',open?'true':'false');
+}
+if(wsChev&&wsSub){
+  wsChev.addEventListener('click',function(){wsSetSub(!wsSub.classList.contains('open'));});
+  var wsGroup=document.querySelector('.ov-group');
+  if(wsGroup&&window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    wsGroup.addEventListener('mouseenter',function(){wsSetSub(true);});
+    wsGroup.addEventListener('mouseleave',function(){wsSetSub(false);});
+  }
+}
+/* ---------- workshop detail : venue photo switcher — one photo at a
+   time; the prev / next arrows step through the photos (wrapping at
+   both ends) and a horizontal touch swipe does the same on phones.
+   The counter pill keeps the visitor oriented (1 / 10 …). ---------- */
+var venueSliders=document.querySelectorAll('[data-slider]');
+for(var vsi=0;vsi<venueSliders.length;vsi++){(function(slider){
+  var track=slider.querySelector('.vs-track');
+  var slides=track.children.length;
+  var count=slider.querySelector('.vs-count');
+  var idx=0;
+  function go(n){
+    idx=((n%slides)+slides)%slides;
+    track.style.transform='translateX('+(-idx*100)+'%)';
+    if(count)count.textContent=(idx+1)+' / '+slides;
+  }
+  var prev=slider.querySelector('.vs-prev'),next=slider.querySelector('.vs-next');
+  if(prev)prev.addEventListener('click',function(){go(idx-1);});
+  if(next)next.addEventListener('click',function(){go(idx+1);});
+  var tx=null;
+  slider.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;},{passive:true});
+  slider.addEventListener('touchend',function(e){
+    if(tx===null)return;
+    var dx=e.changedTouches[0].clientX-tx;
+    if(dx<=-40)go(idx+1);else if(dx>=40)go(idx-1);
+    tx=null;
+  },{passive:true});
+  go(0);
+})(venueSliders[vsi]);}
+/* ---------- footer newsletter : client-side validation only, then a
+   notice. Nothing is sent or stored anywhere; no external service is
+   connected yet (same pattern as the contact form). Submitting checks
+   the email format first, then the consent checkbox: if the box is not
+   ticked, the consent row is flagged with a "please agree first" error
+   and focus moves to the checkbox — nothing else happens. ---------- */
+var newsForm=document.getElementById('newsform');
+if(newsForm){newsForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var nEmail=document.getElementById('news-email');
+  var nOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nEmail.value.trim());
+  nEmail.classList.toggle('bad',!nOk);
+  setInvalid('fld-news-email',!nOk);
+  var nConsent=document.getElementById('news-consent');
+  var cOk=!!(nConsent&&nConsent.checked);
+  setInvalid('fld-news-consent',!cOk);
+  var nNotice=document.getElementById('newsNotice');nNotice.classList.remove('show');
+  if(!nOk){nEmail.focus();return;}
+  if(!cOk){nConsent.focus();return;}
+  nNotice.classList.add('show');nNotice.scrollIntoView({behavior:'smooth',block:'center'});
+});
+var newsConsentBox=document.getElementById('news-consent');
+if(newsConsentBox){newsConsentBox.addEventListener('change',function(){if(this.checked)setInvalid('fld-news-consent',false);});}}
+/* ---------- init ---------- */
+renderCalendar();route();revealScan();fsToggle();twInit();
+</script>
+</body>
+</html>
