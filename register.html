@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Kirari Art Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Noto+Serif+JP:wght@200;400&family=Manrope:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="members.css">
+</head>
+<body class="km-body">
+<main class="km-wrap">
+  <span class="km-topstar" aria-hidden="true">✦</span>
+  <h1 class="km-title">Register</h1>
+  <p class="km-subtitle">Confirm your booking — your profile details are already filled in.
+    <span class="ja">申込確認 — プロフィールの情報が自動で入っています。</span></p>
+
+  <!-- 未登入 -->
+  <section class="km-card" id="card-login" hidden>
+    <h2>Members book faster<span class="star">✦</span></h2>
+    <p class="km-hint">申込にはログイン（無料登録）が必要です。登録すると次回から自動入力されます。</p>
+    <p>
+      <a class="km-btn" id="btn-to-login" href="auth.html">Log in</a>
+      <a class="km-btn ghost" id="btn-to-signup" href="auth.html#signup">Sign up</a>
+    </p>
+  </section>
+
+  <!-- 活動 + 確認 -->
+  <section class="km-card" id="card-book" hidden>
+    <h2 id="ws-title">Workshop<span class="star">✦</span></h2>
+    <p class="km-hint" id="ws-meta"></p>
+    <p id="ws-desc" style="font-size:14.5px"></p>
+
+    <div class="km-field">
+      <label>Booking as<span class="ja">申込者（プロフィールより）</span></label>
+      <p id="profile-summary" style="margin:4px 0 0;font-size:14.5px"></p>
+      <p style="margin:4px 0 0;font-size:12.5px"><a href="mypage.html" style="color:var(--km-lime)">Edit profile ／ プロフィールを編集</a></p>
+    </div>
+
+    <div class="km-field">
+      <label for="party">How many people, including you?<span class="ja">合計人数（本人含む）</span></label>
+      <select id="party">
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option>
+      </select>
+    </div>
+
+    <p style="font-size:13px;color:var(--km-muted)">
+      Please pay in cash on the day. Cancellations: up to 2 days before the event,
+      from My Page or by Instagram DM.<br>
+      参加費は当日現金でお支払いください。キャンセルはイベント2日前までに、My Page または Instagram DM でお願いします。
+    </p>
+
+    <button class="km-btn block" id="btn-confirm" type="button">Confirm booking</button>
+    <p class="km-msg" id="book-msg" role="status"></p>
+  </section>
+
+  <!-- 完成 -->
+  <section class="km-card" id="card-done" hidden>
+    <h2>You are booked!<span class="star">✦</span></h2>
+    <p class="km-hint">申込が完了しました。当日お会いできるのを楽しみにしています。</p>
+    <p><a class="km-btn" href="mypage.html">See it on My Page</a></p>
+  </section>
+
+  <section class="km-card" id="card-error" hidden>
+    <h2>Workshop not found<span class="star">✦</span></h2>
+    <p class="km-hint">指定されたワークショップが見つかりませんでした。</p>
+    <p><a class="km-btn ghost" href="index.html">Back to home</a></p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="members.js"></script>
+<script>
+(function () {
+  var slug = new URLSearchParams(location.search).get("ws");
+  var client = KirariMembers.initSupabase();
+  var cards = {
+    login: document.getElementById("card-login"),
+    book: document.getElementById("card-book"),
+    done: document.getElementById("card-done"),
+    error: document.getElementById("card-error")
+  };
+  function show(card) {
+    Object.keys(cards).forEach(function (k) { cards[k].hidden = cards[k] !== card; });
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) +
+           " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  if (!client || !slug) { show(cards.error); return; }
+  var members = KirariMembers.createMembers(client);
+
+  (async function () {
+    var session = await members.getSession();
+    if (!session.data) {
+      var back = encodeURIComponent("register.html?ws=" + slug);
+      document.getElementById("btn-to-login").href = "auth.html?next=" + back;
+      document.getElementById("btn-to-signup").href = "auth.html?next=" + back + "#signup";
+      show(cards.login);
+      return;
+    }
+    var ws = await members.getWorkshopBySlug(slug);
+    if (ws.error || !ws.data) { show(cards.error); return; }
+    var w = ws.data;
+
+    document.getElementById("ws-title").innerHTML =
+      esc(w.title_en) + (w.title_ja ? ' <span style="font-size:16px;color:var(--km-muted)">' + esc(w.title_ja) + "</span>" : "") + '<span class="star">✦</span>';
+    document.getElementById("ws-meta").textContent =
+      fmtDate(w.starts_at) + " · " + w.venue + (w.price_yen ? " · ¥" + Number(w.price_yen).toLocaleString() : "");
+    document.getElementById("ws-desc").textContent = w.description_en || "";
+
+    var prof = await members.getProfile();
+    var p = prof.data || {};
+    document.getElementById("profile-summary").textContent =
+      (p.full_name || "(no name yet)") + " · " + (session.data.user.email || "") +
+      (p.phone ? " · " + p.phone : "") + (p.instagram ? " · IG " + p.instagram : "");
+    show(cards.book);
+
+    document.getElementById("btn-confirm").addEventListener("click", async function () {
+      var btn = this;
+      btn.disabled = true;
+      var res = await members.createRegistration(w.id, Number(document.getElementById("party").value));
+      var msgEl = document.getElementById("book-msg");
+      if (res.error) {
+        btn.disabled = false;
+        if (res.error.message === "already_booked") {
+          msgEl.textContent = "You have already booked this workshop. See My Page. ／ すでに申込済みです。";
+          msgEl.className = "km-msg ok";
+        } else {
+          msgEl.textContent = "Could not book: " + res.error.message;
+          msgEl.className = "km-msg error";
+        }
+        return;
+      }
+      show(cards.done);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

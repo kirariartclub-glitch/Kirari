@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in / Sign up — Kirari Art Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Noto+Serif+JP:wght@200;400&family=Manrope:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="members.css">
+</head>
+<body class="km-body">
+<main class="km-wrap">
+  <span class="km-topstar" aria-hidden="true">✦</span>
+  <h1 class="km-title">Welcome</h1>
+  <p class="km-subtitle">Log in to book workshops faster and see your records.
+    <span class="ja">ログインすると、申込が簡単になり、参加記録が見られます。</span></p>
+
+  <div class="km-tabs" role="tablist">
+    <button class="km-tab" id="tab-login" role="tab" aria-selected="true">Log in</button>
+    <button class="km-tab" id="tab-signup" role="tab" aria-selected="false">Sign up</button>
+  </div>
+
+  <!-- 登入 -->
+  <form class="km-card" id="form-login">
+    <h2>Log in<span class="star">✦</span></h2>
+    <p class="km-hint">ログイン</p>
+    <div class="km-field">
+      <label for="login-email">Email<span class="ja">メールアドレス</span></label>
+      <input type="email" id="login-email" autocomplete="email" required>
+    </div>
+    <div class="km-field">
+      <label for="login-password">Password<span class="ja">パスワード</span></label>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+    </div>
+    <button class="km-btn block" type="submit">Log in</button>
+    <p class="km-msg" id="login-msg" role="status"></p>
+  </form>
+
+  <!-- 註冊 -->
+  <form class="km-card" id="form-signup" hidden>
+    <h2>Sign up<span class="star">✦</span></h2>
+    <p class="km-hint">新規登録 — 無料です。登録後は My Page でプロフィールを完成させてください。</p>
+    <div class="km-field">
+      <label for="signup-name">Name<span class="ja">お名前（任意）</span></label>
+      <input type="text" id="signup-name" autocomplete="name">
+    </div>
+    <div class="km-field">
+      <label for="signup-email">Email<span class="ja">メールアドレス</span></label>
+      <input type="email" id="signup-email" autocomplete="email" required>
+    </div>
+    <div class="km-field">
+      <label for="signup-password">Password<span class="ja">パスワード（6文字以上）</span></label>
+      <input type="password" id="signup-password" autocomplete="new-password" minlength="6" required>
+    </div>
+    <button class="km-btn block" type="submit">Create account</button>
+    <p class="km-msg" id="signup-msg" role="status"></p>
+  </form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="members.js"></script>
+<script>
+(function () {
+  var client = KirariMembers.initSupabase();
+  var tabs = { login: document.getElementById("tab-login"), signup: document.getElementById("tab-signup") };
+  var forms = { login: document.getElementById("form-login"), signup: document.getElementById("form-signup") };
+
+  function show(which) {
+    tabs.login.setAttribute("aria-selected", which === "login");
+    tabs.signup.setAttribute("aria-selected", which === "signup");
+    forms.login.hidden = which !== "login";
+    forms.signup.hidden = which !== "signup";
+  }
+  tabs.login.addEventListener("click", function () { show("login"); });
+  tabs.signup.addEventListener("click", function () { show("signup"); });
+  if (location.hash === "#signup") show("signup");
+
+  function nextUrl() {
+    var next = new URLSearchParams(location.search).get("next");
+    return next ? decodeURIComponent(next) : "mypage.html";
+  }
+  function msg(id, text, ok) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = "km-msg " + (ok ? "ok" : "error");
+  }
+
+  if (!client) {
+    msg("login-msg", "Member system is not set up yet. (config.js)", false);
+    msg("signup-msg", "Member system is not set up yet. (config.js)", false);
+    return;
+  }
+  var members = KirariMembers.createMembers(client);
+
+  // 已登入就直接去 My Page／next
+  members.getSession().then(function (s) { if (s.data) location.href = nextUrl(); });
+
+  forms.login.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var res = await members.signIn(
+      document.getElementById("login-email").value.trim(),
+      document.getElementById("login-password").value
+    );
+    if (res.error) { msg("login-msg", "Could not log in: " + res.error.message, false); return; }
+    location.href = nextUrl();
+  });
+
+  forms.signup.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var name = document.getElementById("signup-name").value.trim();
+    var res = await members.signUp(
+      document.getElementById("signup-email").value.trim(),
+      document.getElementById("signup-password").value
+    );
+    if (res.error) { msg("signup-msg", "Could not sign up: " + res.error.message, false); return; }
+    if (!res.data.session) {
+      // 項目開咗電郵確認：未有 session，要去信箱撳確認連結先
+      msg("signup-msg", "Account created! Please check your email and click the confirmation link, then log in. ／ 確認メールを送りました。リンクを押してからログインしてください。", true);
+      show("login");
+      return;
+    }
+    if (name) await members.updateProfile({ full_name: name });
+    location.href = nextUrl();
+  });
+})();
+</script>
+</body>
+</html>

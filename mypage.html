@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Page — Kirari Art Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Noto+Serif+JP:wght@200;400&family=Manrope:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="members.css">
+</head>
+<body class="km-body">
+<main class="km-wrap">
+  <span class="km-topstar" aria-hidden="true">✦</span>
+  <h1 class="km-title">My Page</h1>
+  <p class="km-subtitle">Your profile, bookings and recommendations.
+    <span class="ja">プロフィール・申込記録・おすすめワークショップ</span></p>
+
+  <!-- 個人資料 -->
+  <form class="km-card" id="profile-form">
+    <h2>Profile<span class="star">✦</span></h2>
+    <p class="km-hint">プロフィール — 申込のときに自動で入力されます。</p>
+    <div class="km-field">
+      <label>Email<span class="ja">メールアドレス（変更不可）</span></label>
+      <input type="email" id="f-email" disabled>
+    </div>
+    <div class="km-field">
+      <label for="f-name">Name<span class="ja">お名前</span></label>
+      <input type="text" id="f-name" autocomplete="name">
+    </div>
+    <div class="km-field">
+      <label for="f-phone">Phone<span class="ja">電話番号（当日の連絡用）</span></label>
+      <input type="tel" id="f-phone" autocomplete="tel">
+    </div>
+    <div class="km-field">
+      <label for="f-instagram">Instagram ID<span class="ja">Instagram ID</span></label>
+      <input type="text" id="f-instagram" placeholder="@">
+    </div>
+    <div class="km-field">
+      <label for="f-from">Where are you from?<span class="ja">ご出身</span></label>
+      <input type="text" id="f-from">
+    </div>
+    <div class="km-field">
+      <label>Interests<span class="ja">興味のあること（複数OK・おすすめに使います）</span></label>
+      <div class="km-checks" id="f-interests"></div>
+    </div>
+    <div class="km-field">
+      <label>Preferred language<span class="ja">当日期待する言語</span></label>
+      <div class="km-radios" id="f-language">
+        <label class="km-check"><input type="radio" name="lang" value="english"> English</label>
+        <label class="km-check"><input type="radio" name="lang" value="japanese"> 日本語</label>
+        <label class="km-check"><input type="radio" name="lang" value="both" checked> Both</label>
+      </div>
+    </div>
+    <div class="km-field">
+      <label>Photo permission<span class="ja">写真をInstagramに載せてもいいですか？</span></label>
+      <div class="km-radios" id="f-photo">
+        <label class="km-check"><input type="radio" name="photo" value="yes" checked> Yes</label>
+        <label class="km-check"><input type="radio" name="photo" value="yes_no_face"> Yes, but not my face</label>
+        <label class="km-check"><input type="radio" name="photo" value="no"> No</label>
+      </div>
+    </div>
+    <button class="km-btn" type="submit">Save profile</button>
+    <p class="km-msg" id="profile-msg" role="status"></p>
+  </form>
+
+  <!-- 推選 -->
+  <section class="km-card">
+    <h2>Recommended for you<span class="star">✦</span></h2>
+    <p class="km-hint">あなたへのおすすめ — プロフィールの「興味」に合わせて選んでいます。</p>
+    <div id="recommended"><p class="km-empty">Loading…</p></div>
+  </section>
+
+  <!-- 報名記錄 -->
+  <section class="km-card">
+    <h2>My bookings<span class="star">✦</span></h2>
+    <p class="km-hint">申込記録</p>
+    <h3 style="font-family:var(--km-serif);font-weight:400;margin:18px 0 4px">Upcoming</h3>
+    <div id="upcoming"><p class="km-empty">Loading…</p></div>
+    <h3 style="font-family:var(--km-serif);font-weight:400;margin:26px 0 4px">History</h3>
+    <div id="past"><p class="km-empty">Loading…</p></div>
+  </section>
+
+  <p style="text-align:center">
+    <button class="km-btn ghost small" id="btn-logout" type="button">Log out</button>
+  </p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="members.js"></script>
+<script>
+(function () {
+  var client = KirariMembers.initSupabase();
+  if (!client) { document.getElementById("recommended").innerHTML = '<p class="km-empty">Member system is not set up yet. (config.js)</p>'; return; }
+  var members = KirariMembers.createMembers(client);
+
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) +
+           " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function title(w) { return esc(w.title_en) + (w.title_ja ? ' <span style="font-size:14px;color:var(--km-muted)">' + esc(w.title_ja) + "</span>" : ""); }
+  function metaLine(w) {
+    return fmtDate(w.starts_at) + " · " + esc(w.venue) + (w.price_yen ? " · ¥" + Number(w.price_yen).toLocaleString() + " (cash on the day)" : "");
+  }
+
+  // 興趣 checkbox（由 members.js 嘅 INTERESTS 生成，唔使手寫）
+  var box = document.getElementById("f-interests");
+  KirariMembers.INTERESTS.forEach(function (it) {
+    var label = document.createElement("label");
+    label.className = "km-check";
+    label.innerHTML = '<input type="checkbox" value="' + it.value + '"> ' + esc(it.en) + " / " + esc(it.ja);
+    box.appendChild(label);
+  });
+
+  var state = { profile: null };
+
+  async function load() {
+    var session = await members.getSession();
+    if (!session.data) { location.href = "auth.html?next=mypage.html"; return; }
+    document.getElementById("f-email").value = session.data.user.email || "";
+    var res = await members.loadMyPage();
+    if (res.error) { document.getElementById("upcoming").innerHTML = '<p class="km-empty">Could not load: ' + esc(res.error.message) + "</p>"; return; }
+    state.profile = res.data.profile || {};
+    fillProfile(state.profile);
+    renderRecommended(res.data.recommended);
+    renderBookings(res.data.upcoming, res.data.past);
+  }
+
+  function fillProfile(p) {
+    document.getElementById("f-name").value = p.full_name || "";
+    document.getElementById("f-phone").value = p.phone || "";
+    document.getElementById("f-instagram").value = p.instagram || "";
+    document.getElementById("f-from").value = p.from_place || "";
+    box.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
+      cb.checked = (p.interests || []).indexOf(cb.value) !== -1;
+    });
+    document.querySelectorAll('input[name="lang"]').forEach(function (r) {
+      r.checked = r.value === (p.preferred_language || "both");
+    });
+    document.querySelectorAll('input[name="photo"]').forEach(function (r) {
+      r.checked = r.value === (p.photo_permission || "yes");
+    });
+  }
+
+  function renderRecommended(list) {
+    var el = document.getElementById("recommended");
+    if (!list.length) { el.innerHTML = '<p class="km-empty">No upcoming workshops right now — check back soon! ／ 現在募集中のワークショップはありません。</p>'; return; }
+    el.innerHTML = "";
+    list.forEach(function (w) {
+      var div = document.createElement("div");
+      div.className = "km-item";
+      div.innerHTML =
+        "<div><h3>" + title(w) + '</h3><div class="meta">' + metaLine(w) + "</div>" +
+        (w.description_en ? '<p class="desc">' + esc(w.description_en) + "</p>" : "") + "</div>" +
+        "<div style='display:flex;flex-direction:column;gap:8px;align-items:flex-end'>" +
+        (w.match_score > 0 ? '<span class="km-badge match">Matches your interests</span>' : '<span class="km-badge dim">Coming soon</span>') +
+        '<a class="km-btn small" href="register.html?ws=' + encodeURIComponent(w.slug) + '">Register</a></div>';
+      el.appendChild(div);
+    });
+  }
+
+  function renderBookings(upcoming, past) {
+    var up = document.getElementById("upcoming");
+    var pa = document.getElementById("past");
+    up.innerHTML = ""; pa.innerHTML = "";
+    if (!upcoming.length) up.innerHTML = '<p class="km-empty">No upcoming bookings. ／ 予定している申込はありません。</p>';
+    if (!past.length) pa.innerHTML = '<p class="km-empty">No history yet. ／ まだ記録がありません。</p>';
+    upcoming.forEach(function (item) {
+      var w = item.workshop; if (!w) return;
+      var div = document.createElement("div");
+      div.className = "km-item";
+      div.innerHTML =
+        "<div><h3>" + title(w) + '</h3><div class="meta">' + metaLine(w) + " · " +
+        item.registration.party_size + " person(s)</div></div>" +
+        '<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">' +
+        '<span class="km-badge">Booked</span>' +
+        '<button class="km-btn ghost small" type="button">Cancel</button></div>';
+      div.querySelector("button").addEventListener("click", async function () {
+        if (!confirm("Cancel this booking? ／ この申込をキャンセルしますか？")) return;
+        var r = await members.cancelRegistration(item.registration.id);
+        if (r.error) { alert("Could not cancel: " + r.error.message); return; }
+        load();
+      });
+      up.appendChild(div);
+    });
+    past.forEach(function (item) {
+      var w = item.workshop; if (!w) return;
+      var label = { attended: "Attended", cancelled: "Cancelled", no_show: "No-show", booked: "Booked" }[item.registration.status] || item.registration.status;
+      var div = document.createElement("div");
+      div.className = "km-item";
+      div.innerHTML =
+        "<div><h3>" + title(w) + '</h3><div class="meta">' + metaLine(w) + "</div></div>" +
+        '<span class="km-badge dim">' + label + "</span>";
+      pa.appendChild(div);
+    });
+  }
+
+  document.getElementById("profile-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var interests = [];
+    box.querySelectorAll("input[type=checkbox]:checked").forEach(function (cb) { interests.push(cb.value); });
+    var res = await members.updateProfile({
+      full_name: document.getElementById("f-name").value.trim(),
+      phone: document.getElementById("f-phone").value.trim(),
+      instagram: document.getElementById("f-instagram").value.trim(),
+      from_place: document.getElementById("f-from").value.trim(),
+      interests: interests,
+      preferred_language: (document.querySelector('input[name="lang"]:checked') || {}).value || "both",
+      photo_permission: (document.querySelector('input[name="photo"]:checked') || {}).value || "yes"
+    });
+    var msgEl = document.getElementById("profile-msg");
+    if (res.error) { msgEl.textContent = "Could not save: " + res.error.message; msgEl.className = "km-msg error"; return; }
+    msgEl.textContent = "Saved! ／ 保存しました。";
+    msgEl.className = "km-msg ok";
+    load(); // 重新推選（興趣可能改咗）
+  });
+
+  document.getElementById("btn-logout").addEventListener("click", async function () {
+    await members.signOut();
+    location.href = "index.html";
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

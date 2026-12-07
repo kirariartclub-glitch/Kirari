@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Kirari Art Club — 會員系統樣式（members.css）
+   設計語言跟主站：螢光 #E6FF93、大標題 Playfair Display／Noto Serif JP 正體幼身、
+   內文 Manrope／Noto Sans JP、pill 掣（正體襯線字＋靜止 ✦）、頁頂翻轉 ✦ 星。
+   喺頁面 <head> 先載呢支 css，再載主站 css（如有）都得；本檔 class 全部
+   用 km- 前綴，唔會撞主站既有 class。
+   ========================================================================== */
+
+:root{
+  --km-lime:#E6FF93;
+  --km-ink:#111820;
+  --km-ink-2:#1a2530;
+  --km-cream:#f6f3ea;
+  --km-muted:#aeb8bf;
+  --km-line:rgba(246,243,234,.18);
+  --km-blue:#0484B6;
+  --km-danger:#ff9d8a;
+  --km-serif:"Playfair Display","Noto Serif JP",serif;
+  --km-sans:"Manrope","Noto Sans JP",sans-serif;
+}
+
+.km-body{
+  margin:0;background:var(--km-ink);color:var(--km-cream);
+  font-family:var(--km-sans);line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.km-wrap{width:min(880px,calc(100% - 40px));margin:0 auto;padding:56px 0 96px}
+
+/* ---- 頁頂：翻轉星 + A1 大標題 ---- */
+.km-topstar{
+  display:block;width:30px;height:30px;margin:0 auto 14px;
+  color:var(--km-lime);font-size:30px;line-height:1;text-align:center;
+  animation:km-star-flip 2.4s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes km-star-flip{
+  0%{transform:rotateY(0deg)}100%{transform:rotateY(180deg)}
+}
+@media (prefers-reduced-motion: reduce){
+  .km-topstar{animation:none}
+}
+.km-title{
+  font-family:var(--km-serif);font-weight:400;font-style:normal;
+  font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.01em;
+  color:var(--km-lime);text-align:center;margin:0 0 10px;
+}
+.km-subtitle{text-align:center;color:var(--km-muted);font-size:14px;margin:0 0 40px}
+.km-subtitle .ja{display:block;font-size:12px;margin-top:2px}
+
+/* ---- 卡片 ---- */
+.km-card{
+  background:var(--km-ink-2);border:1px solid var(--km-line);
+  border-radius:18px;padding:30px 30px 34px;margin:0 0 26px;
+}
+.km-card h2{
+  font-family:var(--km-serif);font-weight:400;font-style:normal;
+  font-size:27px;margin:0 0 6px;color:var(--km-cream);
+}
+.km-card h2 .star{color:var(--km-lime);font-size:18px;vertical-align:super;margin-left:4px}
+.km-card .km-hint{color:var(--km-muted);font-size:13px;margin:0 0 20px}
+
+/* ---- 表格 ---- */
+.km-field{margin:0 0 20px}
+.km-field label{
+  display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--km-lime);margin:0 0 7px;font-weight:700;
+}
+.km-field label .ja{letter-spacing:.05em;text-transform:none;color:var(--km-muted);font-weight:400;margin-left:6px}
+.km-field input[type="text"],
+.km-field input[type="email"],
+.km-field input[type="password"],
+.km-field input[type="tel"],
+.km-field select{
+  width:100%;box-sizing:border-box;background:transparent;border:0;
+  border-bottom:1px solid var(--km-line);border-radius:0;
+  color:var(--km-cream);font:15px var(--km-sans);padding:9px 2px;outline:none;
+}
+.km-field input:focus,.km-field select:focus{border-bottom-color:var(--km-lime)}
+.km-field select option{color:#111}
+.km-checks{display:flex;flex-wrap:wrap;gap:9px}
+.km-check{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  border:1px solid var(--km-line);border-radius:999px;padding:7px 14px;font-size:13px;
+}
+.km-check input{accent-color:#9db84e;margin:0}
+.km-check:has(input:checked){border-color:var(--km-lime);color:var(--km-lime)}
+.km-radios{display:flex;gap:9px;flex-wrap:wrap}
+
+/* ---- 掣（跟主站規格：pill + 正體襯線 + 靜止 ✦，冇箭嘴） ---- */
+.km-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  font-family:var(--km-serif);font-style:normal;font-weight:500;font-size:16px;
+  border-radius:999px;padding:13px 30px;border:1px solid var(--km-lime);
+  background:var(--km-lime);color:var(--km-ink);cursor:pointer;text-decoration:none;
+  transition:transform .18s ease, opacity .18s ease;
+}
+.km-btn::after{content:"✦";font-size:12px;margin-left:8px}
+.km-btn:hover{transform:translateY(-2px)}
+.km-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.km-btn.ghost{background:transparent;color:var(--km-lime)}
+.km-btn.small{padding:9px 20px;font-size:14px}
+.km-btn.block{width:100%}
+
+/* ---- 訊息 ---- */
+.km-msg{font-size:14px;min-height:1.4em;margin:14px 0 0}
+.km-msg.error{color:var(--km-danger)}
+.km-msg.ok{color:var(--km-lime)}
+
+/* ---- 分頁切換（登入／註冊） ---- */
+.km-tabs{display:flex;gap:10px;justify-content:center;margin:0 0 26px}
+.km-tab{
+  font-family:var(--km-serif);font-size:17px;padding:9px 24px;border-radius:999px;
+  border:1px solid var(--km-line);background:transparent;color:var(--km-muted);cursor:pointer;
+}
+.km-tab[aria-selected="true"]{background:var(--km-lime);border-color:var(--km-lime);color:var(--km-ink)}
+
+/* ---- 記錄／推選清單 ---- */
+.km-item{
+  display:flex;gap:18px;justify-content:space-between;align-items:flex-start;
+  border-top:1px solid var(--km-line);padding:18px 0;
+}
+.km-item:first-of-type{border-top:0}
+.km-item h3{font-family:var(--km-serif);font-weight:400;font-size:21px;margin:0 0 4px}
+.km-item .meta{font-size:13px;color:var(--km-muted)}
+.km-item .desc{font-size:13.5px;color:#d9dcd8;margin:6px 0 0;max-width:520px}
+.km-badge{
+  flex:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  border:1px solid var(--km-lime);color:var(--km-lime);border-radius:999px;padding:4px 12px;
+}
+.km-badge.dim{border-color:var(--km-line);color:var(--km-muted)}
+.km-badge.match{background:var(--km-lime);color:var(--km-ink)}
+.km-empty{color:var(--km-muted);font-size:14px;padding:10px 0}
+
+/* ---- Header 登入狀態（俾主站 header／menu 掛載） ---- */
+.km-authnav{display:inline-flex;gap:10px;align-items:center}
+.km-authnav a,.km-authnav button{
+  font-family:var(--km-serif);font-style:normal;font-size:14.5px;
+  border-radius:999px;padding:8px 18px;cursor:pointer;text-decoration:none;
+  border:1px solid var(--km-lime);background:transparent;color:var(--km-lime);
+}
+.km-authnav a.primary,.km-authnav button.primary{background:var(--km-lime);color:var(--km-ink)}
+.km-authnav .km-hello{font-family:var(--km-sans);font-size:13px;color:var(--km-muted);border:0;padding:0}
+
+@media (max-width:560px){
+  .km-card{padding:24px 20px 28px}
+  .km-item{flex-direction:column;gap:8px}
+}
