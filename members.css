@@ -141,6 +141,13 @@
 .km-authnav a.primary,.km-authnav button.primary{background:var(--km-lime);color:var(--km-ink)}
 .km-authnav .km-hello{font-family:var(--km-sans);font-size:13px;color:var(--km-muted);border:0;padding:0}
 
+/* ---- 會員 QR Code（打卡用） ---- */
+.km-qr-card{text-align:center}
+.km-qr{display:inline-block;background:#fff;border-radius:18px;padding:16px;margin:20px 0 14px;line-height:0}
+.km-qr img,.km-qr canvas{display:block;width:220px;height:220px;max-width:100%}
+.km-qr-code{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--km-lime);margin:0 0 6px}
+.km-qr-name{font-size:14px;color:var(--km-cream);margin:0}
+
 @media (max-width:560px){
   .km-card{padding:24px 20px 28px}
   .km-item{flex-direction:column;gap:8px}

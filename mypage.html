@@ -16,6 +16,15 @@
   <p class="km-subtitle">Your profile, bookings and recommendations.
     <span class="ja">プロフィール・申込記録・おすすめワークショップ</span></p>
 
+  <!-- 會員 QR Code — 出席活動時出示打卡 -->
+  <section class="km-card km-qr-card">
+    <h2>Member QR Code<span class="star">✦</span></h2>
+    <p class="km-hint">出席活動時出示畀工作人員掃描打卡。Show this QR code at events for check-in.</p>
+    <div class="km-qr" id="member-qr"><p class="km-empty">Loading…</p></div>
+    <p class="km-qr-code" id="member-code"></p>
+    <p class="km-qr-name" id="member-qr-name"></p>
+  </section>
+
   <!-- 個人資料 -->
   <form class="km-card" id="profile-form">
     <h2>Profile<span class="star">✦</span></h2>
@@ -87,12 +96,13 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script src="members.js"></script>
 <script>
 (function () {
   var client = KirariMembers.initSupabase();
-  if (!client) { document.getElementById("recommended").innerHTML = '<p class="km-empty">Member system is not set up yet. (config.js)</p>'; return; }
+  if (!client) { document.getElementById("recommended").innerHTML = '<p class="km-empty">Member system is not set up yet. (config.js)</p>'; document.getElementById("member-qr").innerHTML = '<p class="km-empty">Member system is not set up yet. (config.js)</p>'; return; }
   var members = KirariMembers.createMembers(client);
 
   function fmtDate(iso) {
@@ -119,16 +129,34 @@
     box.appendChild(label);
   });
 
+  // 會員 QR Code — 內容係登入用戶嘅 id，格式 KIRARI-MEMBER:<uuid>；
+  // 短碼 KIRARI-XXXXXXXX 係 uuid 頭 8 位，方便人手對照，唔使改 schema。
+  function renderMemberQR(user) {
+    var code = "KIRARI-" + String(user.id).slice(0, 8).toUpperCase();
+    var payload = "KIRARI-MEMBER:" + user.id;
+    var qrEl = document.getElementById("member-qr");
+    qrEl.innerHTML = "";
+    if (window.QRCode) {
+      new QRCode(qrEl, { text: payload, width: 220, height: 220, colorDark: "#111820", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    } else {
+      qrEl.innerHTML = '<p class="km-empty">QR code could not load — please use the member code below.</p>';
+    }
+    document.getElementById("member-code").textContent = code;
+    document.getElementById("member-qr-name").textContent = user.email || "";
+  }
+
   var state = { profile: null };
 
   async function load() {
     var session = await members.getSession();
     if (!session.data) { location.href = "auth.html?next=mypage.html"; return; }
+    renderMemberQR(session.data.user);
     document.getElementById("f-email").value = session.data.user.email || "";
     var res = await members.loadMyPage();
     if (res.error) { document.getElementById("upcoming").innerHTML = '<p class="km-empty">Could not load: ' + esc(res.error.message) + "</p>"; return; }
     state.profile = res.data.profile || {};
     fillProfile(state.profile);
+    if (state.profile.full_name) document.getElementById("member-qr-name").textContent = state.profile.full_name;
     renderRecommended(res.data.recommended);
     renderBookings(res.data.upcoming, res.data.past);
   }
