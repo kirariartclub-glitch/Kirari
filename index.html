@@ -122,7 +122,7 @@ h2{font:400 clamp(48px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em;margin:1
 @media(max-width:720px){.home-star{margin-bottom:14px}.home-star svg{width:22px;height:22px}}
 @media(max-width:720px){.why-star{margin-bottom:16px}.why-star svg{width:22px;height:22px}}
 /* Stop-2 screen unit: landed on stop 2, the screen is composed of a thin 64px tail of the hero photo above the marquee, then the lime marquee, the blue Why Kirari block and the photo strip band flowing along the bottom — exactly one viewport height in total. The unit itself is therefore one viewport height minus the 64px hero tail (the scroll stop sits 64px above the marquee's top edge — see STOP2_TAIL in the script). The marquee and the photo strip keep their existing heights (the strip keeps auto-flowing as before); the only block that changes size is the blue Why Kirari block, which flexes to fill what remains and is therefore 64px shorter than in the original full-screen unit — its excess empty blue above and below the (unchanged, still centred) text is trimmed by that amount. */
-.why-unit{display:flex;flex-direction:column;min-height:calc(100svh - 64px);min-height:calc(100dvh - 64px)}
+.why-unit{display:flex;flex-direction:column;min-height:100svh;min-height:100dvh}
 .why-wrap{display:flex;flex:1 1 auto;min-height:0}
 .why-unit .why-screen{flex:1 1 auto}
 /* ---------- home : Our Purpose + Join Us fill one screen together (.purpose-screen is a full-viewport flex stage centring the two blocks). It is exactly one full viewport height, so landed on this stop the screen's bottom edge ends flush with the section's own bottom edge and the Workshops title below (which also has a 26px margin-top) stays completely out of frame. ---------- */
@@ -296,7 +296,8 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ab-logo-title img{display:block;margin:0 auto;width:min(150px,32vw);height:auto}
 .ab-body{font-size:15.5px;line-height:1.75;color:#eef1f3;max-width:640px;margin:22px auto 0}
 .ab-purpose-screen{display:flex;flex-direction:column;min-height:100svh;margin-top:92px}
-.ab-purpose-screen .wrap{padding-top:88px}
+.ab-purpose-screen .wrap{padding-top:68px}
+.ab-purpose-screen .about-words{margin-top:60px}
 .ab-purpose{margin-top:0}
 .ab-purpose-screen .ab-purpose-photo{margin-top:auto}
 .ab-purpose-screen .ab-purpose-photo img{height:36svh}
@@ -308,10 +309,10 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ab-stars p{margin:0;font-size:15.5px;line-height:2.05;color:#eef1f3}
 .ab-stars .ab-ifyou{font:400 clamp(24px,3.4vw,34px)/1.2 var(--serif);color:var(--cream);margin:0 0 16px;text-align:center}
 .ab-bullets{list-style:none;margin:0 auto;max-width:640px;padding:0;text-align:center}
-.ab-bullets li{display:block;width:fit-content;max-width:100%;margin:0 auto 16px;background:#fff;color:var(--kirari-blue);border-radius:32px;padding:14px 30px;font-size:clamp(15px,4.3vw,17px);line-height:1.55;font-weight:600}
+.ab-bullets li{display:block;width:fit-content;max-width:100%;margin:0 auto 16px;background:#fff;color:var(--kirari-blue);border-radius:32px;padding:12px 26px;font-size:15.5px;line-height:1.6;font-weight:500}
 .ab-bullets li:last-child{margin-bottom:0}
 .ab-join{margin-top:54px;text-align:center}
-.ab-join .btn{font-size:clamp(30px,8.5vw,44px);padding:24px 56px;min-height:0;gap:14px}
+.ab-join .btn{font-size:clamp(15px,4.25vw,22px);padding:12px 28px;min-height:0;gap:8px}
 @media(max-width:720px){
 .ab-title{font-size:clamp(32px,9.6vw,44px)}
 .ab-fullpic{margin-top:52px}
@@ -320,7 +321,9 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ab-block{margin-top:56px}
 .ab-body{font-size:14.5px}
 .ab-purpose-screen{margin-top:68px}
-.ab-purpose-screen .wrap{padding-top:80px}
+.ab-purpose-screen .wrap{padding-top:64px}
+.ab-purpose-screen .about-words{margin-top:52px}
+.ab-bullets li{font-size:14.5px}
 .ab-purpose-screen .ab-purpose-photo img{height:34svh}
 .ab-ev .ev-card{min-height:470px}
 .ab-stars p{font-size:14.5px;line-height:1.95}
@@ -1292,15 +1295,16 @@ window.addEventListener('resize',fsToggle);
    exactly. The Workshops stop is the other exception to a
    plain element top: it is anchored on the first workshop card's Register
    button (see below). */
-var STOP2_TAIL=64;
-function docTop(el){return el?Math.round(el.getBoundingClientRect().top+window.scrollY):null;}
+var STOP2_TAIL=0;
+function docTop(el){if(!el)return null;var y=0,n=el;while(n){y+=n.offsetTop||0;n=n.offsetParent;}return Math.round(y);}
 function scrollStops(){
   var stops=[0],t,i;
   if(document.body.getAttribute('data-route')==='about'){
     t=docTop(document.querySelector('.ab-purpose-screen'));if(t!==null)stops.push(t);
-    t=docTop(document.querySelector('.ab-stars'));if(t!==null)stops.push(Math.max(0,t-88));
-    t=docTop(document.querySelector('.ab-cal'));if(t!==null)stops.push(Math.max(0,t-Math.round(window.innerHeight*0.14)));
-    t=docTop(document.querySelector('.ev-wrap.ab-ev'));if(t!==null)stops.push(Math.max(0,t-88));
+    t=docTop(document.querySelector('.ab-stars'));if(t!==null)stops.push(Math.max(0,t-64));
+    var abBlocks=document.querySelectorAll('.ab-block');
+    if(abBlocks.length>1){t=docTop(abBlocks[1]);if(t!==null)stops.push(Math.max(0,t-88));}
+    t=docTop(document.querySelector('.ev-wrap.ab-ev'));if(t!==null)stops.push(Math.max(0,t-40));
     t=docTop(document.querySelector('footer'));if(t!==null)stops.push(t);
     stops.sort(function(a,b){return a-b;});
     var outA=[];
@@ -1326,8 +1330,7 @@ function scrollStops(){
       var anchored=Math.round(bk.getBoundingClientRect().bottom+window.scrollY)-window.innerHeight+54;
       var capped=Math.min(t-clear,anchored);
       var join=document.querySelector('.home-join');
-      if(join)capped=Math.max(capped,Math.round(join.getBoundingClientRect().bottom+window.scrollY)+8);
-      capped=Math.min(capped,t-clear);
+      if(join)capped=Math.max(capped,docTop(join)+join.offsetHeight+1);
       stops.push(Math.max(0,capped));
     }else{stops.push(Math.max(0,t-clear));}
   }
@@ -1405,7 +1408,7 @@ window.addEventListener('scroll',function(){
     if(rt2!=='home'&&rt2!=='about')return;
     var y=window.scrollY,stops=scrollStops(),best=null,bd=1e9,i,d;
     for(i=0;i<stops.length;i++){d=Math.abs(stops[i]-y);if(d<bd){bd=d;best=stops[i];}}
-    if(best!==null&&bd>1&&bd<=56)scrollToStop(best);
+    if(best!==null&&bd>1&&bd<=90)scrollToStop(best);
   },160);
 },{passive:true});
 /* ---------- workshops calendar ---------- */
