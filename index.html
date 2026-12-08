@@ -51,7 +51,7 @@ body.menu-open{overflow:hidden}
 .frame-scroll button svg{animation:scrollDrop 2.2s ease-in-out infinite}
 @keyframes scrollDrop{0%{transform:translateY(-5px);opacity:0}28%{transform:translateY(-1px);opacity:1}72%{transform:translateY(3px);opacity:1}100%{transform:translateY(7px);opacity:0}}
 .frame-scroll.off{opacity:0;pointer-events:none}
-body:not([data-route="home"]) .frame-scroll{display:none}
+body:not([data-route="home"]):not([data-route="about"]) .frame-scroll{display:none}
 /* ---------- full-screen overlay menu ---------- */
 .overlay{position:fixed;inset:0;background:var(--ink2);z-index:60;padding:128px max(24px,calc((100vw - 1240px)/2)) 40px;display:none;overflow-y:auto}
 body.menu-open .overlay{display:block;animation:ovFade .3s ease both}
@@ -232,7 +232,7 @@ html[lang="ja"] .hj-s1,html[lang="ja"] .hj-s2{white-space:nowrap}
 /* Under each poster there is only the Register button — no date pill, event name or venue line (the poster itself carries all three) */
 .pk-book{display:inline-flex;align-items:center;gap:7px;margin-top:13px;background:var(--lime);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.05em;padding:9px 16px;border-radius:999px;font-family:var(--serif)}
 /* ---------- about : page composition (2026-12-06 spec) — a centred single-column flow on the page blue ground: page-top flipping star, "About Us" kicker, the A1 community title (fluorescent #E6FF93, centred, upright thin serif; kept in English in JA mode), a full-width workshop photo, the Kirari Art Club heading + intro, the Our Purpose kicker with the interactive Connect / Create / Culture word rows below it (the .about-words block, unchanged), a second full-width workshop photo, the Our Events copy, the two workshop cards (the Workshops page .ev-card pattern, linking to each workshop detail page), the three asterisk lines, and a Join Us! pill button to the Workshops page. The earlier Tradica-style composition rules (.ab-hero-*, .ab-mission, .ab-cta …) are retired and unused. ---------- */
-.about-new{background:var(--kirari-blue);position:relative;overflow:hidden;padding:180px 0 120px}
+.about-new{background:var(--kirari-blue);position:relative;overflow:hidden;padding:84px 0 120px}
 .about-hero{position:relative;z-index:3;text-align:left}
 .about-hero .page-star{margin-bottom:22px}
 .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.85fr);gap:56px;align-items:end}
@@ -295,7 +295,11 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ab-logo-title{margin:0;text-align:center}
 .ab-logo-title img{display:block;margin:0 auto;width:min(150px,32vw);height:auto}
 .ab-body{font-size:15.5px;line-height:1.75;color:#eef1f3;max-width:640px;margin:22px auto 0}
-.ab-purpose{margin-top:92px}
+.ab-purpose-screen{display:flex;flex-direction:column;min-height:100svh;margin-top:92px}
+.ab-purpose-screen .wrap{padding-top:88px}
+.ab-purpose{margin-top:0}
+.ab-purpose-screen .ab-purpose-photo{margin-top:auto}
+.ab-purpose-screen .ab-purpose-photo img{height:36svh}
 .ab-purpose .about-words{max-width:920px;margin:28px auto 0}
 .ab-ev{margin-top:58px;text-align:left}
 .ab-cal{margin-top:58px}
@@ -303,8 +307,9 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ab-stars{margin-top:66px;text-align:center}
 .ab-stars p{margin:0;font-size:15.5px;line-height:2.05;color:#eef1f3}
 .ab-stars .ab-ifyou{font:400 clamp(24px,3.4vw,34px)/1.2 var(--serif);color:var(--cream);margin:0 0 16px;text-align:center}
-.ab-bullets{list-style:disc inside;margin:0 auto;max-width:640px;padding:0;text-align:left;font-size:17px;line-height:2.3;color:#E6FF93}
-.ab-bullets li{margin:0;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.ab-bullets{list-style:none;margin:0 auto;max-width:640px;padding:0;text-align:center;font-size:clamp(15.5px,4.4vw,17px);line-height:1.9;color:#E6FF93}
+.ab-bullets li{margin:0 0 20px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.ab-bullets li:last-child{margin-bottom:0}
 .ab-join{margin-top:46px;text-align:center}
 @media(max-width:720px){
 .ab-title{font-size:clamp(32px,9.6vw,44px)}
@@ -313,7 +318,9 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ab-fullpic-arch img{height:54vh}
 .ab-block{margin-top:56px}
 .ab-body{font-size:14.5px}
-.ab-purpose{margin-top:68px}
+.ab-purpose-screen{margin-top:68px}
+.ab-purpose-screen .wrap{padding-top:80px}
+.ab-purpose-screen .ab-purpose-photo img{height:34svh}
 .ab-ev .ev-card{min-height:470px}
 .ab-stars p{font-size:14.5px;line-height:1.95}
 }
@@ -332,19 +339,27 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .ws-cal-sec{padding:4px 0 110px}
 /* Workshops calendar as a white card: only the calendar block's ground changes to white, so the calendar stays crisp over the blue page background. Day numbers, weekday labels, the lime event-day highlights, legend and every text colour inside are unchanged. */
 .cal{background:#fff;border:1px solid #d8d3c4;padding:34px}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-.cal-title{font:500 34px var(--serif);color:var(--ink)}
+.cal-head{text-align:center;margin-bottom:18px}
+.cal-year{font-size:13px;letter-spacing:.22em;color:#8a8574}
+.cal-monthrow{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:2px}
+.cal-title{font:500 clamp(26px,4.5vw,32px) var(--serif);color:var(--ink);min-width:5.2em;text-align:center}
 .cal-nav{display:flex;gap:8px}
-.cal-nav button{width:42px;height:42px;border-radius:50%;border:1px solid #cfccc2;background:transparent;font-size:18px;color:var(--ink);line-height:1}
+.cal-nav button{width:38px;height:38px;border-radius:50%;border:1px solid #cfccc2;background:transparent;font-size:18px;color:var(--ink);line-height:1}
 .cal-nav button:hover{border-color:var(--ink)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-wd{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#85898a;text-align:center;padding:6px 0}
 .cal-day{min-height:64px;border:1px solid #e7e2d2;background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;gap:3px;font-size:14px;color:var(--ink)}
 .cal-day.blank{border:0;background:transparent}
+.cal-day.away{background:#efede6;border-color:#e3ded0;color:#b3ae9d}
 .cal-day.ev{background:var(--lime);border-color:#E6FF93;font-weight:700;cursor:pointer;transition:transform .15s}
 .cal-day.ev:hover{transform:scale(1.05)}
-.cal-evname{font-size:8.5px;font-weight:400;line-height:1.15;text-align:center;padding:0 3px;color:#2c3405}
-.cal-legend{margin-top:20px;border-top:1px solid #e0dbcb}
+.cal-evname{font-size:9.5px;font-weight:600;line-height:1.25;text-align:center;padding:0 2px;color:#2c3405}
+.cal-status{font-size:13px;font-weight:400;line-height:1;color:#2c3405}
+.cal-city{font-size:9px;font-weight:400;line-height:1.2;color:#5c6414}
+.cal-keys{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;padding-top:16px;border-top:1px solid #e0dbcb;font-size:12px;color:#5c5a4e}
+.cal-key{display:inline-flex;align-items:center;gap:6px}
+.cal-key b{font-size:14px;color:var(--ink)}
+.cal-away-sw{display:inline-block;width:12px;height:12px;background:#efede6;border:1px solid #e3ded0}
 .cal-leg{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid #e0dbcb;transition:padding-left .25s}
 .cal-leg:hover{padding-left:12px}
 .cal-dot{width:10px;height:10px;border-radius:50%;background:var(--lime);border:1px solid #E6FF93;flex:none;align-self:center}
@@ -575,12 +590,12 @@ html[lang="en"] .hj-s1{letter-spacing:-.03em}
 html[lang="ja"] .hj-s1{letter-spacing:-.03em}
 html[lang="ja"] .hj-s2{letter-spacing:-.02em}
 .hj-btn{margin-top:20px}
-.about-new{padding:120px 0 84px}.ab-hero-grid{display:block}.ab-hero-title{font-size:clamp(36px,10.6vw,44px)}html[lang="ja"] .ab-hero-title{font-size:clamp(30px,9vw,38px)}.ab-hero-intro{margin-top:22px;padding-bottom:26px;max-width:100%}.about-bigpic{margin-top:-18px}.about-bigpic img{height:44vh}.ab-badge{width:96px;height:96px;left:16px;bottom:16px}.ab-badge span{font-size:12px;padding:0 13px}.ab-mission{display:block;margin-top:64px}.ab-mission-photo>img{height:380px}.ab-quote{bottom:20px;font-size:13.5px;padding:18px 20px 16px;max-width:88%}.ab-mission .about-words{margin-top:18px}.ab-mission-photo{margin-bottom:52px}.about-words{margin-top:44px}.aw-row{padding:16px 16px 18px}.aw-mark{width:10px;height:10px}.aw-body>p{font-size:14px}.about-banner{margin-top:64px}.about-banner img{height:38vh}.ab-cta{grid-template-columns:1fr;margin-top:64px}.ab-cta-left{padding:52px 26px}.ab-cta-photo{min-height:300px}.events{padding:120px 0 0}[data-page="workshops"] .events .ws-hero-head{display:block}[data-page="workshops"] .events h2{font-size:clamp(40px,11.4vw,52px)}[data-page="workshops"] .events .intro{margin:20px 0 0;max-width:100%}.ws-hero-photo{margin-top:-14px}.ws-hero-photo img{height:38vh}.ws-cal-sec{padding:0 0 76px}.ev-notch{width:78px;height:78px;right:-24px;bottom:-24px}.join{padding:130px 0 100px}.regsec{padding:120px 0 100px}
+.about-new{padding:64px 0 84px}.ab-hero-grid{display:block}.ab-hero-title{font-size:clamp(36px,10.6vw,44px)}html[lang="ja"] .ab-hero-title{font-size:clamp(30px,9vw,38px)}.ab-hero-intro{margin-top:22px;padding-bottom:26px;max-width:100%}.about-bigpic{margin-top:-18px}.about-bigpic img{height:44vh}.ab-badge{width:96px;height:96px;left:16px;bottom:16px}.ab-badge span{font-size:12px;padding:0 13px}.ab-mission{display:block;margin-top:64px}.ab-mission-photo>img{height:380px}.ab-quote{bottom:20px;font-size:13.5px;padding:18px 20px 16px;max-width:88%}.ab-mission .about-words{margin-top:18px}.ab-mission-photo{margin-bottom:52px}.about-words{margin-top:44px}.aw-row{padding:16px 16px 18px}.aw-mark{width:10px;height:10px}.aw-body>p{font-size:14px}.about-banner{margin-top:64px}.about-banner img{height:38vh}.ab-cta{grid-template-columns:1fr;margin-top:64px}.ab-cta-left{padding:52px 26px}.ab-cta-photo{min-height:300px}.events{padding:120px 0 0}[data-page="workshops"] .events .ws-hero-head{display:block}[data-page="workshops"] .events h2{font-size:clamp(40px,11.4vw,52px)}[data-page="workshops"] .events .intro{margin:20px 0 0;max-width:100%}.ws-hero-photo{margin-top:-14px}.ws-hero-photo img{height:38vh}.ws-cal-sec{padding:0 0 76px}.ev-notch{width:78px;height:78px;right:-24px;bottom:-24px}.join{padding:130px 0 100px}.regsec{padding:120px 0 100px}
 .section-top{display:block;margin-bottom:34px}.intro{margin-top:20px}
 .idx-row{grid-template-columns:38px 1fr;padding:24px 4px;gap:14px}
 .idx-meta{grid-column:2;text-align:left;margin-top:2px}
 .idx-year{display:inline}.idx-tag{display:inline;margin-left:12px}.idx-arrow{display:none}
-.cal{padding:20px 14px}.cal-day{min-height:50px;font-size:13px}.cal-evname{display:none}
+.cal{padding:20px 14px}.cal-day{min-height:50px;font-size:13px}.cal-evname{font-size:8.5px}
 .cal-leg b{font-size:18px}.cal-leg span{display:none}
 .ws-projects{padding:44px 0 60px}
 .ev-wrap{gap:20px}
@@ -842,10 +857,7 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 </div>
 
 <div class="page" data-page="about">
-<section class="about-new"><div class="wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="ab-title">About Us</h2></div><figure class="ab-fullpic ab-fullpic-arch rv"><img src="group-collage-outdoor.jpg" alt="Participants crafting together around a long table outdoors under the trees"></figure><div class="wrap"><div class="ab-block rv"><h2 class="ab-logo-title"><img src="kirari-logo-v2-lime.png" alt="Kirari Art Club"></h2><p class="ab-body" data-en="&quot;Kirari&quot; means to sparkle.<br>We believe that bringing different people,<br>cultures and ideas together<br>creates new inspiration and sparks." data-ja="「きらり」と輝く、一人ひとりの個性やアイデア。<br>異なる文化や人との出会いから<br>生まれる、新しい発見や<br>ひらめきを大切にしたい。">"Kirari" means to sparkle.<br>We believe that bringing different people,<br>cultures and ideas together<br>creates new inspiration and sparks.</p></div><div class="ab-purpose"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="ab-sec-title">Our Purpose</h2><div class="about-words"><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Connect" data-ja="つながる">Connect</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Bringing international residents and local Japanese people together." data-ja="日本に暮らす外国人と地域の人々が出会い、新しいつながりをつくる。">Bringing international residents and local Japanese people together.</p></div></article><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Create" data-ja="創る">Create</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Enjoying creative workshops, making things together and bringing ideas to life." data-ja="ワークショップなどを通じて、一緒にものづくりを楽しみ、アイデアを形にする。">Enjoying creative workshops, making things together and bringing ideas to life.</p></div></article><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Culture" data-ja="文化に触れる">Culture</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Discovering new cultures, sharing perspectives and learning from each other." data-ja="異なる文化や価値観に触れ、新しい発見や視点を楽しむ。">Discovering new cultures, sharing perspectives and learning from each other.</p></div></article></div></div></div><figure class="ab-fullpic rv"><img src="group-collage-closeup.jpg" alt="Hands making collages together at a shared workshop table"></figure><div class="wrap"><div class="ab-stars rv"><p class="ab-ifyou">If you</p><ul class="ab-bullets"><li data-en="Interested in cultural and international exchange." data-ja="文化交流や国際交流に興味がある方。">Interested in cultural and international exchange.</li><li data-en="Enjoy creative activities." data-ja="ものづくりを楽しみたい方。">Enjoy creative activities.</li><li data-en="Curious about new ideas and perspectives." data-ja="新しいアイデアや視点に好奇心がある方。">Curious about new ideas and perspectives.</li></ul></div><div class="ab-join"><a class="btn primary" href="#/workshops">Join Us!</a></div><div class="ab-block rv"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="ab-sec-title">Events</h2><p class="ab-body" data-en="We host regular craft workshops across Kansai.<br>All nationalities, languages<br>and experience levels welcome!" data-ja="関西でアート＆クラフト交流イベントを定期開催中！<br>国籍・言語・経験を問わず、どなたでも大歓迎！">We host regular craft workshops across Kansai.<br>All nationalities, languages<br>and experience levels welcome!</p></div><div class="ev-wrap ab-ev"><a class="ev-card rv" href="#/wreath"><span class="ev-bg"><img src="wreaths.jpg" alt="Handmade pipe-cleaner Christmas wreaths"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></h3><p class="ev-desc" data-en="Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world." data-ja="友だちに贈るクリスマスリースを作りながら、コーヒー片手に新しい国際交流を。">Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world.</p></span><span class="ev-date">12 / 12 <small>(Sat)</small></span></span></a><a class="ev-card rv" href="#/calendar"><span class="ev-bg"><img src="calendar.jpg" alt="A handmade collage calendar"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></h3><p class="ev-desc" data-en="Create your 2027 calendar while chatting with people from around the world over coffee." data-ja="2027年のカレンダーを作りながら、世界各地の人たちとコーヒー片手に交流。">Create your 2027 calendar while chatting with people from around the world over coffee.</p></span><span class="ev-date">12 / 13 <small>(Sun)</small></span></span></a></div><div class="cal rv ab-cal"><div class="cal-head"><div class="cal-title">December 2026</div><div class="cal-nav"><button type="button" class="cal-prev" aria-label="Previous month">‹</button><button type="button" class="cal-next" aria-label="Next month">›</button></div></div><div class="cal-grid"></div><div class="cal-legend">
-<a class="cal-leg" href="#/register?ws=wreath"><span class="cal-dot"></span><b data-en="Christmas Wreath Workshop" data-ja="クリスマスリースワークショップ">Christmas Wreath Workshop</b><span>12.12 Sat · ¥3,000</span></a>
-<a class="cal-leg" href="#/register?ws=calendar"><span class="cal-dot"></span><b data-en="Calendar Collage Workshop" data-ja="カレンダーコラージュワークショップ">Calendar Collage Workshop</b><span>12.13 Sun · ¥2,500</span></a>
-</div><p class="cal-note" data-en="Tap a highlighted day to register for that workshop." data-ja="色のついた日をタップすると、そのワークショップの申し込みに進めます。">Tap a highlighted day to register for that workshop.</p></div></div></section>
+<section class="about-new"><figure class="ab-fullpic ab-fullpic-arch rv"><img src="group-collage-outdoor.jpg" alt="Participants crafting together around a long table outdoors under the trees"></figure><div class="wrap"><div class="ab-block rv"><h2 class="ab-logo-title"><img src="kirari-logo-v2-lime.png" alt="Kirari Art Club"></h2><p class="ab-body" data-en="&quot;Kirari&quot; means to sparkle.<br>We believe that bringing different people,<br>cultures and ideas together<br>creates new inspiration and sparks." data-ja="「きらり」と輝く、一人ひとりの個性やアイデア。<br>異なる文化や人との出会いから<br>生まれる、新しい発見や<br>ひらめきを大切にしたい。">"Kirari" means to sparkle.<br>We believe that bringing different people,<br>cultures and ideas together<br>creates new inspiration and sparks.</p></div></div><div class="ab-purpose-screen"><div class="wrap"><div class="ab-purpose"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="ab-sec-title">Our Purpose</h2><div class="about-words"><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Connect" data-ja="つながる">Connect</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Bringing international residents and local Japanese people together." data-ja="日本に暮らす外国人と地域の人々が出会い、新しいつながりをつくる。">Bringing international residents and local Japanese people together.</p></div></article><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Create" data-ja="創る">Create</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Enjoying creative workshops, making things together and bringing ideas to life." data-ja="ワークショップなどを通じて、一緒にものづくりを楽しみ、アイデアを形にする。">Enjoying creative workshops, making things together and bringing ideas to life.</p></div></article><article class="aw-row"><h3 class="aw-h"><button class="aw-head" type="button" aria-expanded="false"><span class="aw-word" data-en="Culture" data-ja="文化に触れる">Culture</span><span class="aw-mark" aria-hidden="true"></span></button></h3><div class="aw-body"><p data-en="Discovering new cultures, sharing perspectives and learning from each other." data-ja="異なる文化や価値観に触れ、新しい発見や視点を楽しむ。">Discovering new cultures, sharing perspectives and learning from each other.</p></div></article></div></div></div><figure class="ab-fullpic ab-purpose-photo rv"><img src="group-collage-closeup.jpg" alt="Hands making collages together at a shared workshop table"></figure></div><div class="wrap"><div class="ab-stars rv"><p class="ab-ifyou">If you</p><ul class="ab-bullets"><li data-en="Interested in cultural and<br>international exchange." data-ja="文化交流や国際交流に<br>興味がある方。">Interested in cultural and<br>international exchange.</li><li data-en="Enjoy creative activities." data-ja="ものづくりを楽しみたい方。">Enjoy creative activities.</li><li data-en="Curious about new ideas<br>and perspectives." data-ja="新しいアイデアや視点に<br>好奇心がある方。">Curious about new ideas<br>and perspectives.</li></ul></div><div class="ab-join"><a class="btn primary" href="#/workshops">Join Us!</a></div><div class="ab-block rv"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="ab-sec-title">Events</h2><p class="ab-body" data-en="We host regular craft workshops across Kansai.<br>All nationalities, languages<br>and experience levels welcome!" data-ja="関西でアート＆クラフト交流イベントを定期開催中！<br>国籍・言語・経験を問わず、どなたでも大歓迎！">We host regular craft workshops across Kansai.<br>All nationalities, languages<br>and experience levels welcome!</p></div><div class="cal rv ab-cal"><div class="cal-head"><div class="cal-year">2026</div><div class="cal-monthrow"><button type="button" class="cal-prev" aria-label="Previous month">‹</button><div class="cal-title">December</div><button type="button" class="cal-next" aria-label="Next month">›</button></div></div><div class="cal-grid"></div><div class="cal-keys"><span class="cal-key"><b>○</b><span data-en="Available" data-ja="空きあり">Available</span></span><span class="cal-key"><b>△</b><span data-en="Few spots left" data-ja="残りわずか">Few spots left</span></span><span class="cal-key"><b>×</b><span data-en="Full" data-ja="満席">Full</span></span><span class="cal-key"><span class="cal-away-sw"></span><span data-en="Dec 19 – Jan 4 · Away" data-ja="12月19日〜1月4日・お休み">Dec 19 – Jan 4 · Away</span></span></div><p class="cal-note" data-en="Tap a highlighted day to register for that workshop." data-ja="色のついた日をタップすると、そのワークショップの申し込みに進めます。">Tap a highlighted day to register for that workshop.</p></div><div class="ev-wrap ab-ev"><a class="ev-card rv" href="#/wreath"><span class="ev-bg"><img src="wreaths.jpg" alt="Handmade pipe-cleaner Christmas wreaths"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></h3><p class="ev-desc" data-en="Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world." data-ja="友だちに贈るクリスマスリースを作りながら、コーヒー片手に新しい国際交流を。">Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world.</p></span><span class="ev-date">12 / 12 <small>(Sat)</small></span></span></a><a class="ev-card rv" href="#/calendar"><span class="ev-bg"><img src="calendar.jpg" alt="A handmade collage calendar"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></h3><p class="ev-desc" data-en="Create your 2027 calendar while chatting with people from around the world over coffee." data-ja="2027年のカレンダーを作りながら、世界各地の人たちとコーヒー片手に交流。">Create your 2027 calendar while chatting with people from around the world over coffee.</p></span><span class="ev-date">12 / 13 <small>(Sun)</small></span></span></a></div></div></section>
 </div>
 
 <div class="page" data-page="workshops">
@@ -855,10 +867,7 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 <a class="ev-card rv" id="ws-wreath" href="#/register?ws=wreath"><span class="ev-bg"><img src="wreaths.jpg" alt="Handmade pipe-cleaner Christmas wreaths"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></h3><p class="ev-desc" data-en="Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world." data-ja="友だちに贈るクリスマスリースを作りながら、コーヒー片手に新しい国際交流を。">Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world.</p></span><span class="ev-date">12 / 12 <small>(Sat)</small></span></span></a>
 <a class="ev-card rv" id="ws-calendar" href="#/register?ws=calendar"><span class="ev-bg"><img src="calendar.jpg" alt="A handmade collage calendar"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></h3><p class="ev-desc" data-en="Create your 2027 calendar while chatting with people from around the world over coffee." data-ja="2027年のカレンダーを作りながら、世界各地の人たちとコーヒー片手に交流。">Create your 2027 calendar while chatting with people from around the world over coffee.</p></span><span class="ev-date">12 / 13 <small>(Sun)</small></span></span></a>
 </div></div>
-<section class="ws-cal-sec"><div class="wrap"><div class="cal rv"><div class="cal-head"><div class="cal-title">December 2026</div><div class="cal-nav"><button type="button" class="cal-prev" aria-label="Previous month">‹</button><button type="button" class="cal-next" aria-label="Next month">›</button></div></div><div class="cal-grid"></div><div class="cal-legend">
-<a class="cal-leg" href="#/register?ws=wreath"><span class="cal-dot"></span><b data-en="Christmas Wreath Workshop" data-ja="クリスマスリースワークショップ">Christmas Wreath Workshop</b><span>12.12 Sat · ¥3,000</span></a>
-<a class="cal-leg" href="#/register?ws=calendar"><span class="cal-dot"></span><b data-en="Calendar Collage Workshop" data-ja="カレンダーコラージュワークショップ">Calendar Collage Workshop</b><span>12.13 Sun · ¥2,500</span></a>
-</div><p class="cal-note" data-en="Tap a highlighted day to register for that workshop." data-ja="色のついた日をタップすると、そのワークショップの申し込みに進めます。">Tap a highlighted day to register for that workshop.</p></div></div></section>
+<section class="ws-cal-sec"><div class="wrap"><div class="cal rv"><div class="cal-head"><div class="cal-year">2026</div><div class="cal-monthrow"><button type="button" class="cal-prev" aria-label="Previous month">‹</button><div class="cal-title">December</div><button type="button" class="cal-next" aria-label="Next month">›</button></div></div><div class="cal-grid"></div><div class="cal-keys"><span class="cal-key"><b>○</b><span data-en="Available" data-ja="空きあり">Available</span></span><span class="cal-key"><b>△</b><span data-en="Few spots left" data-ja="残りわずか">Few spots left</span></span><span class="cal-key"><b>×</b><span data-en="Full" data-ja="満席">Full</span></span><span class="cal-key"><span class="cal-away-sw"></span><span data-en="Dec 19 – Jan 4 · Away" data-ja="12月19日〜1月4日・お休み">Dec 19 – Jan 4 · Away</span></span></div><p class="cal-note" data-en="Tap a highlighted day to register for that workshop." data-ja="色のついた日をタップすると、そのワークショップの申し込みに進めます。">Tap a highlighted day to register for that workshop.</p></div></div></section>
 <section class="posters-sec"><div class="wrap"><p class="list-label rv">POSTERS</p><div class="posters"><img src="poster-wreath.jpg" alt="Christmas Wreath Workshop poster — December 12, Saturday, 14:00–17:00 at CAFE NAMS KOBE, ¥3,000 per person"><img src="poster-calendar.jpg" alt="Calendar Collage Workshop poster — December 13, Sunday, 14:00–17:00 at CAFE NAMS KOBE, ¥2,500 per person"></div><p class="mat-note" data-en="Materials included. Drinks are separate. Pay in cash on the day." data-ja="材料費込み・ドリンク代別。当日現金払い。">Materials included. Drinks are separate. Pay in cash on the day.</p></div></section>
 </div>
 
@@ -1284,6 +1293,17 @@ var STOP2_TAIL=64;
 function docTop(el){return el?Math.round(el.getBoundingClientRect().top+window.scrollY):null;}
 function scrollStops(){
   var stops=[0],t,i;
+  if(document.body.getAttribute('data-route')==='about'){
+    t=docTop(document.querySelector('.ab-purpose-screen'));if(t!==null)stops.push(t);
+    t=docTop(document.querySelector('.ab-stars'));if(t!==null)stops.push(Math.max(0,t-88));
+    var abBlocks=document.querySelectorAll('.ab-block');
+    if(abBlocks.length>1){t=docTop(abBlocks[1]);if(t!==null)stops.push(Math.max(0,t-88));}
+    t=docTop(document.querySelector('footer'));if(t!==null)stops.push(t);
+    stops.sort(function(a,b){return a-b;});
+    var outA=[];
+    for(i=0;i<stops.length;i++){if(!outA.length||stops[i]>outA[outA.length-1])outA.push(stops[i]);}
+    return outA;
+  }
   t=docTop(document.querySelector('.marquee'));if(t!==null)stops.push(Math.max(0,t-STOP2_TAIL));
   t=docTop(document.querySelector('.purpose-screen'));if(t!==null)stops.push(t);
   /* Workshops stop: land so the first card's Register button sits 54px
@@ -1374,10 +1394,12 @@ if(footTop){footTop.addEventListener('click',function(e){
    alone; scrollToStop's own settle-correction keeps the landing exact. */
 var settleTimer=null;
 window.addEventListener('scroll',function(){
-  if(document.body.getAttribute('data-route')!=='home')return;
+  var rt=document.body.getAttribute('data-route');
+  if(rt!=='home'&&rt!=='about')return;
   clearTimeout(settleTimer);
   settleTimer=setTimeout(function(){
-    if(document.body.getAttribute('data-route')!=='home')return;
+    var rt2=document.body.getAttribute('data-route');
+    if(rt2!=='home'&&rt2!=='about')return;
     var y=window.scrollY,stops=scrollStops(),best=null,bd=1e9,i,d;
     for(i=0;i<stops.length;i++){d=Math.abs(stops[i]-y);if(d<bd){bd=d;best=stops[i];}}
     if(best!==null&&bd>1&&bd<=56)scrollToStop(best);
@@ -1385,14 +1407,17 @@ window.addEventListener('scroll',function(){
 },{passive:true});
 /* ---------- workshops calendar ---------- */
 var calY=2026,calM=11; /* December 2026 by default */
-var calEvents={'2026-12-12':{key:'wreath',en:'Christmas Wreath Workshop',ja:'クリスマスリースワークショップ',shortEn:'Wreath',shortJa:'リース'},'2026-12-13':{key:'calendar',en:'Calendar Collage Workshop',ja:'カレンダーコラージュワークショップ',shortEn:'Collage',shortJa:'コラージュ'}};
+/* status: 'open' = ○ available, 'few' = △ few spots left, 'full' = × full */
+var calEvents={'2026-12-12':{key:'wreath',en:'Christmas Wreath Workshop',ja:'クリスマスリースワークショップ',nameEn:'Christmas Wreath',nameJa:'クリスマスリース',cityEn:'Kobe',cityJa:'神戸',status:'open'},'2026-12-13':{key:'calendar',en:'Calendar Collage Workshop',ja:'カレンダーコラージュワークショップ',nameEn:'Calendar Collage',nameJa:'カレンダーコラージュ',cityEn:'Kobe',cityJa:'神戸',status:'open'}};
+var calStatusMark={open:'○',few:'△',full:'×'};
 var monthsEn=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var wdEn=['MON','TUE','WED','THU','FRI','SAT','SUN'],wdJa=['月','火','水','木','金','土','日'];
 function renderCalendar(){
   var cals=document.querySelectorAll('.cal');
   for(var c=0;c<cals.length;c++){
   var title=cals[c].querySelector('.cal-title');if(!title)continue;
-  title.textContent=ja?(calY+'年'+(calM+1)+'月'):(monthsEn[calM]+' '+calY);
+  var yearEl=cals[c].querySelector('.cal-year');if(yearEl)yearEl.textContent=ja?(calY+'年'):String(calY);
+  title.textContent=ja?((calM+1)+'月'):monthsEn[calM];
   var grid=cals[c].querySelector('.cal-grid');grid.innerHTML='';
   var wd=ja?wdJa:wdEn;
   for(var w=0;w<7;w++){var h=document.createElement('div');h.className='cal-wd';h.textContent=wd[w];grid.appendChild(h);}
@@ -1405,11 +1430,11 @@ function renderCalendar(){
     if(ev){
       var btn=document.createElement('button');btn.type='button';btn.className='cal-day ev';
       btn.setAttribute('aria-label',(ja?ev.ja:ev.en)+' — '+key);
-      btn.innerHTML='<span>'+d+'</span><span class="cal-evname">'+(ja?ev.shortJa:ev.shortEn)+'</span>';
+      btn.innerHTML='<span>'+d+'</span><span class="cal-status">'+(calStatusMark[ev.status]||'○')+'</span><span class="cal-evname">'+(ja?ev.nameJa:ev.nameEn)+'</span><span class="cal-city">'+(ja?ev.cityJa:ev.cityEn)+'</span>';
       (function(k){btn.addEventListener('click',function(){location.hash='#/register?ws='+k;});})(ev.key);
       grid.appendChild(btn);
     }else{
-      var cell=document.createElement('div');cell.className='cal-day';cell.innerHTML='<span>'+d+'</span>';grid.appendChild(cell);
+      var cell=document.createElement('div');var dt=new Date(calY,calM,d);cell.className='cal-day'+((dt>=new Date(2026,11,19)&&dt<=new Date(2027,0,4))?' away':'');cell.innerHTML='<span>'+d+'</span>';grid.appendChild(cell);
     }
   }
   }
