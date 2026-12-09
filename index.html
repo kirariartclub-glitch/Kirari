@@ -1092,7 +1092,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
       <div class="km-checks" id="m-interests"></div>
     </div>
     <div class="km-field">
-      <label data-en="Preferred language" data-ja="当日期待する言語">Preferred language</label>
+      <label data-en="Preferred language *" data-ja="当日期待する言語 *">Preferred language *</label>
       <div class="km-radios" id="m-language">
         <label class="km-check"><input type="radio" name="m-lang" value="english"> English</label>
         <label class="km-check"><input type="radio" name="m-lang" value="japanese"> 日本語</label>
@@ -1148,7 +1148,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
   <form class="km-card" id="form-login">
     
     <div class="km-field">
-      <label for="login-email" data-en="Email" data-ja="メールアドレス">Email</label>
+      <label for="login-email" data-en="Email *" data-ja="メールアドレス *">Email *</label>
       <input type="email" id="login-email" autocomplete="email" required>
     </div>
     <div class="km-field">
@@ -1163,12 +1163,20 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
   <form class="km-card" id="form-signup" hidden>
     
     <div class="km-field">
-      <label for="signup-name" data-en="Name" data-ja="お名前（任意）">Name</label>
-      <input type="text" id="signup-name" autocomplete="name">
+      <label for="signup-name" data-en="Name *" data-ja="お名前 *">Name *</label>
+      <input type="text" id="signup-name" autocomplete="name" required>
     </div>
     <div class="km-field">
       <label for="signup-email" data-en="Email" data-ja="メールアドレス">Email</label>
       <input type="email" id="signup-email" autocomplete="email" required>
+    </div>
+    <div class="km-field">
+      <label for="signup-password" data-en="Password *" data-ja="パスワード（6文字以上）">Password *</label>
+      <input type="password" id="signup-password" autocomplete="new-password" minlength="6" required>
+    </div>
+    <div class="km-field">
+      <label for="signup-password2" data-en="Password (again) *" data-ja="パスワード（確認）*">Password (again) *</label>
+      <input type="password" id="signup-password2" autocomplete="new-password" minlength="6" required>
     </div>
     <div class="km-field">
       <label for="signup-phone" data-en="Phone" data-ja="電話番号（当日の連絡用）">Phone</label>
@@ -1179,11 +1187,11 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
       <input type="text" id="signup-instagram" placeholder="@">
     </div>
     <div class="km-field">
-      <label for="signup-from" data-en="Where are you from?" data-ja="ご出身">Where are you from?</label>
-      <input type="text" id="signup-from">
+      <label for="signup-from" data-en="Where are you from? *" data-ja="ご出身 *">Where are you from? *</label>
+      <input type="text" id="signup-from" required>
     </div>
     <div class="km-field">
-      <label data-en="How did you hear about us? (optional)" data-ja="どこで知りましたか？（任意）">How did you hear about us? (optional)</label>
+      <label data-en="How did you hear about us? *" data-ja="どこで知りましたか？*">How did you hear about us? *</label>
       <div class="km-opts">
         <label class="km-opt"><input type="checkbox" name="s-hear" value="Instagram"><span>Instagram</span></label>
         <label class="km-opt"><input type="checkbox" name="s-hear" value="Friend"><span data-en="From a friend" data-ja="友人の紹介">From a friend</span></label>
@@ -1191,7 +1199,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
       </div>
     </div>
     <div class="km-field">
-      <label data-en="What are you interested in?" data-ja="興味のあることは？">What are you interested in?</label>
+      <label data-en="What are you interested in? *" data-ja="興味のあることは？*">What are you interested in? *</label>
       <div class="km-opts">
         <label class="km-opt"><input type="checkbox" name="s-interest" value="handmade-experience"><span data-en="Handmade experience" data-ja="ものづくり体験">Handmade experience</span></label>
         <label class="km-opt"><input type="checkbox" name="s-interest" value="make-friends"><span data-en="Making new friends" data-ja="友達作り">Making new friends</span></label>
@@ -1210,20 +1218,23 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
       </div>
     </div>
     <div class="km-field">
-      <label data-en="Photo permission" data-ja="写真の掲載について">Photo permission</label>
+      <label data-en="Photo permission *" data-ja="写真の掲載について *">Photo permission *</label>
       <div class="km-opts">
         <label class="km-opt"><input type="radio" name="s-photo" value="yes" checked><span>OK</span></label>
         <label class="km-opt"><input type="radio" name="s-photo" value="no"><span data-en="No" data-ja="いいえ">No</span></label>
         <label class="km-opt"><input type="radio" name="s-photo" value="yes_no_face"><span data-en="Yes, but not my face" data-ja="顔が写らなければOK">Yes, but not my face</span></label>
       </div>
     </div>
-    <div class="km-field">
-      <label for="signup-password" data-en="Password" data-ja="パスワード（6文字以上）">Password</label>
-      <input type="password" id="signup-password" autocomplete="new-password" minlength="6" required>
-    </div>
     <button class="km-btn block" type="submit" data-en="Create account" data-ja="アカウントを作成">Create account</button>
     <p class="km-msg" id="signup-msg" role="status"></p>
   </form>
+  <div class="km-card" id="signup-review" hidden>
+    <h2 class="km-center-title"><span data-en="Please confirm your details" data-ja="登録内容の確認">Please confirm your details</span></h2>
+    <div id="signup-review-body" style="color:#fff;font-size:15px;line-height:2"></div>
+    <button class="km-btn block" id="signup-confirm" type="button" data-en="Confirm and create account" data-ja="この内容で登録する">Confirm and create account</button>
+    <button class="km-btn block" id="signup-back" type="button" style="margin-top:12px;background:transparent;color:#fff;border:1.5px solid #fff" data-en="Back to edit" data-ja="戻って修正する">Back to edit</button>
+    <p class="km-msg" id="signup-review-msg" role="status"></p>
+  </div>
 
   <p style="text-align:center;margin-top:28px"><a class="km-backhome" href="#/home"><span data-en="BACK TO HOME" data-ja="ホームに戻る">BACK TO HOME</span></a></p>
 </div></section>
@@ -1994,6 +2005,32 @@ renderCalendar();route();revealScan();fsToggle();twInit();
     $("form-signup").addEventListener("submit",async function(e){
       e.preventDefault();
       var mem=getMembers();if(!mem)return;
+      if($("signup-password").value!==$("signup-password2").value){msg("signup-msg",L("The two passwords do not match.","パスワードが一致しません。"),false);return;}
+      if(!document.querySelector('#form-signup input[name="s-hear"]:checked')){msg("signup-msg",L("Please tell us how you heard about us.","どこで知ったか選んでください。"),false);return;}
+      if(!document.querySelector('#form-signup input[name="s-interest"]:checked')){msg("signup-msg",L("Please choose at least one interest.","興味のあることを1つ以上選んでください。"),false);return;}
+      /* Confirmation page: show entered details before creating. */
+      var rows=[
+        [L("Name","お名前"),$("signup-name").value.trim()],
+        [L("Email","メールアドレス"),$("signup-email").value.trim()],
+        [L("Phone","電話番号"),$("signup-phone").value.trim()||"—"],
+        ["Instagram ID",$("signup-instagram").value.trim()||"—"],
+        [L("Where are you from?","ご出身"),$("signup-from").value.trim()],
+        [L("How did you hear about us?","どこで知りましたか？"),Array.prototype.map.call(document.querySelectorAll('#form-signup input[name="s-hear"]:checked'),function(cb){return cb.value;}).join(", ")],
+        [L("Interests","興味のあること"),Array.prototype.map.call(document.querySelectorAll('#form-signup input[name="s-interest"]:checked'),function(cb){return cb.value;}).join(", ")],
+        [L("Preferred language","当日期待する言語"),(document.querySelector('#form-signup input[name="s-lang"]:checked')||{}).value||"both"],
+        [L("Photo permission","写真の掲載について"),(document.querySelector('#form-signup input[name="s-photo"]:checked')||{}).value||"yes"]
+      ];
+      $("signup-review-body").innerHTML=rows.map(function(r){return "<p><strong style='color:var(--km-lime,#E6FF93)'>"+esc(r[0])+"</strong><br>"+esc(r[1])+"</p>";}).join("");
+      $("form-signup").hidden=true;
+      $("signup-review").hidden=false;
+      window.scrollTo(0,0);
+    });
+    $("signup-back").addEventListener("click",function(){
+      $("signup-review").hidden=true;
+      $("form-signup").hidden=false;
+    });
+    $("signup-confirm").addEventListener("click",async function(){
+      var mem=getMembers();if(!mem)return;
       var sInterests=[];
       document.querySelectorAll('#form-signup input[name="s-interest"]:checked').forEach(function(cb){if(cb.value!=="other")sInterests.push(cb.value);});
       var prof={
@@ -2006,13 +2043,13 @@ renderCalendar();route();revealScan();fsToggle();twInit();
         photo_permission:(document.querySelector('#form-signup input[name="s-photo"]:checked')||{}).value||"yes"
       };
       var res=await mem.signUp($("signup-email").value.trim(),$("signup-password").value);
-      if(res.error){msg("signup-msg",L("Could not sign up: ","登録できませんでした：")+res.error.message,false);return;}
+      if(res.error){msg("signup-review-msg",L("Could not sign up: ","登録できませんでした：")+res.error.message,false);return;}
       if(!res.data.session){
         /* Email confirmation pending: stash the profile details and apply
            them on the first My Page visit after logging in, so nothing
            typed at sign-up has to be typed again. */
         try{localStorage.setItem("kirari-pending-profile",JSON.stringify(prof));}catch(err){}
-        msg("signup-msg",L("Account created! Please check your email and click the confirmation link, then log in.","確認メールを送りました。リンクを押してからログインしてください。"),true);
+        msg("signup-review-msg",L("Account created! Please check your email and click the confirmation link, then log in.","確認メールを送りました。リンクを押してからログインしてください。"),true);
         showAuthTab("login");
         return;
       }
