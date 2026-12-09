@@ -25,7 +25,10 @@
     { value: "english-practice", en: "Practice English",   ja: "英語練習" },
     { value: "japanese-practice",en: "Practice Japanese",  ja: "日本語練習" },
     { value: "make-friends",     en: "Make friends",       ja: "友達作り" },
-    { value: "relax",            en: "Relax & have fun",   ja: "気分転換" }
+    { value: "relax",            en: "Relax & have fun",   ja: "気分転換" },
+    { value: "handmade-experience", en: "Handmade experience", ja: "ものづくり体験" },
+    { value: "cultural-exchange",   en: "Cultural exchange",   ja: "異文化交流" },
+    { value: "language-practice",   en: "Language practice",   ja: "言語練習" }
   ];
 
   var ACTIVE_STATUSES = ["booked", "attended"];
