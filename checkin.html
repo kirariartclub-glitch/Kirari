@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kirari Art Club — 職員打卡</title>
+<style>
+  :root { --blue:#0484B6; --ink:#111820; --lime:#E6FF93; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+         background:var(--blue); color:#fff; }
+  main { max-width:520px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { opacity:.85; margin:0 0 24px; font-size:14px; line-height:1.6; }
+  .card { background:#fff; color:var(--ink); border-radius:18px; padding:20px; margin-bottom:16px; }
+  label { display:block; font-size:13px; font-weight:700; margin:14px 0 6px; }
+  label:first-child { margin-top:0; }
+  input, select { width:100%; padding:13px 14px; font-size:16px; border:1px solid #c9d4da;
+                  border-radius:12px; background:#fff; color:var(--ink); }
+  button { width:100%; padding:15px; font-size:17px; font-weight:800; border:0;
+           border-radius:999px; background:var(--blue); color:#fff; margin-top:16px; cursor:pointer; }
+  button.secondary { background:#eef4f7; color:var(--blue); }
+  button:disabled { opacity:.45; }
+  #reader { width:100%; border-radius:14px; overflow:hidden; background:#0b2b3a; min-height:60px; }
+  #reader video { width:100% !important; }
+  .result { display:none; border-radius:18px; padding:20px; margin-bottom:16px; text-align:center; }
+  .result.show { display:block; }
+  .result.ok { background:var(--lime); color:var(--ink); }
+  .result.warn { background:#ffe9a8; color:var(--ink); }
+  .result.bad { background:#ffd9d9; color:#7a1010; }
+  .result .big { font-size:24px; font-weight:900; margin:0 0 6px; }
+  .result .small { font-size:14px; margin:0; line-height:1.6; }
+  .result button { background:var(--ink); }
+  ul.log { list-style:none; margin:0; padding:0; font-size:14px; }
+  ul.log li { padding:9px 0; border-bottom:1px solid #e6edf0; }
+  ul.log li:last-child { border-bottom:0; }
+  .hidden { display:none !important; }
+  .hint { font-size:13px; opacity:.75; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>✦ 職員打卡</h1>
+  <p class="sub">掃參加者 My Page 嘅 Member QR Code，就會將佢嗰場活動標記做「已出席」。呢頁唔會出現喺網站選單，職員自己開嚟用就得。</p>
+
+  <div id="not-ready" class="card hidden">
+    <strong>Supabase 未接通</strong>
+    <p class="hint">config.js 仲係 placeholder，所以未登入到、未打到卡。接通 Supabase、跑完 schema.sql 同 checkin.sql 之後，呢頁就會自動用到。</p>
+  </div>
+
+  <section id="login-card" class="card hidden">
+    <label for="email">職員電郵（管理員帳號）</label>
+    <input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+    <label for="password">密碼</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button id="btn-login" type="button">登入</button>
+    <p class="hint" id="login-msg"></p>
+  </section>
+
+  <section id="scan-card" class="card hidden">
+    <label for="workshop">邊一場活動</label>
+    <select id="workshop"></select>
+    <label>掃描 QR Code</label>
+    <div id="reader"></div>
+    <button id="btn-camera" type="button">開相機掃描</button>
+    <button id="btn-stop" type="button" class="secondary hidden">停相機</button>
+    <label for="manual">掃唔到？手打會員 code</label>
+    <input id="manual" type="text" placeholder="KIRARI-XXXXXXXX" autocapitalize="characters">
+    <button id="btn-manual" type="button" class="secondary">用 code 打卡</button>
+    <button id="btn-logout" type="button" class="secondary">登出</button>
+  </section>
+
+  <div id="result" class="result" role="status"></div>
+
+  <section id="log-card" class="card hidden">
+    <strong>今次已打卡</strong>
+    <ul class="log" id="log"></ul>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = window.KIRARI_CONFIG || {};
+  var ready = window.supabase && cfg.SUPABASE_URL && cfg.SUPABASE_URL.indexOf("YOUR_") !== 0;
+  if (!ready) { $("not-ready").classList.remove("hidden"); return; }
+
+  var client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var scanner = null, scanning = false, busy = false;
+  var lastCode = "", lastAt = 0, pendingCode = "";
+
+  function showResult(kind, big, small, withCreate) {
+    var box = $("result");
+    box.className = "result show " + kind;
+    box.innerHTML = "";
+    var b = document.createElement("p"); b.className = "big"; b.textContent = big;
+    var s = document.createElement("p"); s.className = "small"; s.textContent = small || "";
+    box.appendChild(b); box.appendChild(s);
+    if (withCreate) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "即場登記並打卡";
+      btn.addEventListener("click", function () { checkIn(pendingCode, true); });
+      box.appendChild(btn);
+    }
+    if (navigator.vibrate) navigator.vibrate(kind === "ok" ? 80 : [60, 60, 60]);
+  }
+
+  function addLog(text) {
+    $("log-card").classList.remove("hidden");
+    var li = document.createElement("li");
+    var time = new Date().toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" });
+    li.textContent = time + "　" + text;
+    $("log").insertBefore(li, $("log").firstChild);
+  }
+
+  async function checkIn(code, createIfMissing) {
+    if (busy || !code) return;
+    var workshopId = $("workshop").value;
+    if (!workshopId) { showResult("warn", "未揀活動", "揀返邊一場先再掃。"); return; }
+    busy = true;
+    try {
+      var res = await client.rpc("kirari_check_in", {
+        p_member_code: code,
+        p_workshop_id: workshopId,
+        p_create_if_missing: !!createIfMissing
+      });
+      if (res.error) {
+        showResult("bad", "打卡失敗", res.error.message || "請再試一次。");
+        return;
+      }
+      var d = res.data || {};
+      var name = d.member_name || "（未填名）";
+      if (d.ok && d.reason === "checked_in") {
+        showResult("ok", "✓ " + name, "已打卡，標記做已出席。" + (d.party_size > 1 ? "（" + d.party_size + " 人）" : ""));
+        addLog(name + " ✓");
+      } else if (d.ok && d.reason === "created_and_checked_in") {
+        showResult("ok", "✓ " + name, "已即場登記並打卡。");
+        addLog(name + " ✓（即場登記）");
+      } else if (d.ok && d.reason === "already_attended") {
+        showResult("warn", name + " 已打過卡", "呢位參加者之前已經標記做已出席，唔使再掃。");
+      } else if (d.reason === "not_booked") {
+        pendingCode = code;
+        showResult("warn", name + " 未有報名記錄",
+          "可能係用 Google Forms 報名，或者報錯場。確認係呢場嘅參加者，先撳下面即場登記。",
+          true);
+      } else if (d.reason === "not_admin") {
+        showResult("bad", "呢個帳號唔係管理員",
+          "要喺 Supabase 將你個帳號 is_admin 設做 true，先掃到人哋嘅 QR（checkin.sql 最底有句）。");
+      } else if (d.reason === "member_not_found") {
+        showResult("bad", "搵唔到呢位會員", "個 code 可能唔完整，或者未註冊會員。");
+      } else if (d.reason === "ambiguous_code") {
+        showResult("bad", "短碼撞名", "請掃完整 QR code，唔好手打短碼。");
+      } else {
+        showResult("bad", "打卡失敗", "原因：" + (d.reason || "未知") + "，請再試一次。");
+      }
+    } finally {
+      busy = false;
+    }
+  }
+
+  function onScan(text) {
+    var now = Date.now();
+    if (text === lastCode && now - lastAt < 4000) return; // 同一個 QR 唔好連掃
+    lastCode = text; lastAt = now;
+    checkIn(text, false);
+  }
+
+  async function loadWorkshops() {
+    var res = await client.from("workshops")
+      .select("id,title_en,starts_at,venue")
+      .eq("status", "published")
+      .order("starts_at", { ascending: true });
+    var sel = $("workshop");
+    sel.innerHTML = "";
+    (res.data || []).forEach(function (w) {
+      var opt = document.createElement("option");
+      opt.value = w.id;
+      var d = new Date(w.starts_at);
+      opt.textContent = w.title_en + " — " +
+        d.toLocaleDateString("zh-Hant", { month: "numeric", day: "numeric", weekday: "short" }) +
+        " " + d.toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" });
+      sel.appendChild(opt);
+    });
+    // 預設揀最接近而家嗰場（今日／之後第一場，冇就最後一場）
+    var now = Date.now(), pick = Math.max(0, (res.data || []).length - 1);
+    for (var i = 0; i < (res.data || []).length; i++) {
+      if (new Date(res.data[i].starts_at).getTime() >= now - 3 * 3600 * 1000) { pick = i; break; }
+    }
+    if (sel.options.length) sel.selectedIndex = pick;
+  }
+
+  async function refreshAuth() {
+    var res = await client.auth.getSession();
+    var signedIn = !!(res.data && res.data.session);
+    $("login-card").classList.toggle("hidden", signedIn);
+    $("scan-card").classList.toggle("hidden", !signedIn);
+    if (signedIn) loadWorkshops();
+  }
+
+  $("btn-login").addEventListener("click", async function () {
+    $("login-msg").textContent = "登入緊…";
+    var res = await client.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+    $("login-msg").textContent = res.error ? ("登入失敗：" + res.error.message) : "";
+    if (!res.error) refreshAuth();
+  });
+
+  $("btn-logout").addEventListener("click", async function () {
+    if (scanning && scanner) { try { await scanner.stop(); } catch (e) {} scanning = false; }
+    await client.auth.signOut();
+    refreshAuth();
+  });
+
+  $("btn-camera").addEventListener("click", async function () {
+    if (!window.Html5Qrcode) {
+      showResult("warn", "掃描器載入唔到", "網絡可能未好，可以先手打會員 code 打卡。");
+      return;
+    }
+    try {
+      scanner = scanner || new window.Html5Qrcode("reader");
+      await scanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 240, height: 240 } },
+        onScan,
+        function () {}
+      );
+      scanning = true;
+      $("btn-camera").classList.add("hidden");
+      $("btn-stop").classList.remove("hidden");
+    } catch (e) {
+      showResult("warn", "開唔到相機", "請容許瀏覽器用相機，或者手打會員 code。");
+    }
+  });
+
+  $("btn-stop").addEventListener("click", async function () {
+    if (scanner && scanning) { try { await scanner.stop(); } catch (e) {} }
+    scanning = false;
+    $("btn-camera").classList.remove("hidden");
+    $("btn-stop").classList.add("hidden");
+  });
+
+  $("btn-manual").addEventListener("click", function () {
+    var code = $("manual").value.trim();
+    if (code) { lastCode = ""; checkIn(code, false); }
+  });
+
+  refreshAuth();
+})();
+</script>
+</body>
+</html>
