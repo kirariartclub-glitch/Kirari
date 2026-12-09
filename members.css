@@ -71,11 +71,12 @@
 .km-field input[type="password"],
 .km-field input[type="tel"],
 .km-field select{
-  width:100%;box-sizing:border-box;background:transparent;border:0;
-  border-bottom:1px solid var(--km-line);border-radius:0;
-  color:var(--km-cream);font:15px var(--km-sans);padding:9px 2px;outline:none;
+  width:100%;box-sizing:border-box;background:#fff;border:1px solid #fff;
+  border-radius:12px;
+  color:#111820;font:15px var(--km-sans);padding:12px 14px;outline:none;
 }
-.km-field input:focus,.km-field select:focus{border-bottom-color:var(--km-lime)}
+.km-field input:focus,.km-field select:focus{border-color:var(--km-lime);box-shadow:0 0 0 3px rgba(230,255,147,.45)}
+.km-field input:disabled{background:#e8e6dd;color:#555}
 .km-field select option{color:#111}
 .km-checks{display:flex;flex-wrap:wrap;gap:9px}
 .km-check{
@@ -143,7 +144,8 @@
 
 /* ---- 會員 QR Code（打卡用） ---- */
 .km-qr-card{text-align:center}
-.km-qr{display:inline-block;background:#fff;border-radius:18px;padding:16px;margin:20px 0 14px;line-height:0}
+.km-qr{display:inline-block;background:#fff;border-radius:18px;padding:16px;margin:20px 0 14px;line-height:0;color:#111820}
+.km-qr .km-empty{color:#111820;line-height:1.55;padding:28px 12px;margin:0}
 .km-qr img,.km-qr canvas{display:block;width:220px;height:220px;max-width:100%}
 .km-qr-code{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--km-lime);margin:0 0 6px}
 .km-qr-name{font-size:14px;color:var(--km-cream);margin:0}
