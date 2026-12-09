@@ -9,6 +9,6 @@
    可以公開；但千祈唔好貼 service_role key 落嚟 —— 嗰條係管理員鑰匙。
    ========================================================================== */
 window.KIRARI_CONFIG = {
-  SUPABASE_URL: "YOUR_SUPABASE_URL",          // 例：https://abcdefgh.supabase.co
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY" // 例：eyJhbGciOi...（好長嗰串）
+  SUPABASE_URL: "https://dvrnyahshiuvnoediqvu.supabase.co",          // 例：https://abcdefgh.supabase.co
+  SUPABASE_ANON_KEY: "sb_publishable_ukrG868rpORxFq2An8a1Aw_LS_P_NyD" // 例：eyJhbGciOi...（好長嗰串）
 };
