@@ -537,6 +537,12 @@ footer p{font-size:11px;color:#fff;letter-spacing:.07em;margin:26px 0 0}
 /* BACK TO TOP: wrapped in a white pill outline; the text stays white and the link still returns to the top of the home page */
 .footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:0}
 .footlinks a.foot-top:hover{border-color:var(--lime)}
+#pg-book .km-card{text-align:center}#pg-book .km-card .km-btn{margin-left:auto;margin-right:auto}
+/* My Page profile options: same white boxes as sign-up form */
+#pg-mypage .km-checks,#pg-mypage .km-radios{display:flex;flex-direction:column;gap:10px}
+#pg-mypage .km-check{display:flex;gap:13px;align-items:center;background:#fff;color:#111820;border:1px solid #fff;padding:14px 16px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:400;letter-spacing:normal;text-transform:none;margin:0}
+#pg-mypage .km-check:has(input:checked){border-color:#111820;color:#111820}
+#pg-mypage .km-check input{accent-color:#111820;width:18px;height:18px;flex:none}
 footer.km-loggedin .news-title,footer.km-loggedin .news-block,footer.km-loggedin .page-star{display:none}
 @media(min-width:721px){.ab-bullets li{white-space:nowrap}.ab-bullets li br{display:none}}
 @media(min-width:721px){.ab-purpose-screen .ab-purpose-photo{width:100vw;margin-left:calc(50% - 50vw)}.ab-purpose-screen .ab-purpose-photo img{width:100%;height:48svh;object-fit:cover}}
@@ -1244,7 +1250,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 <section class="km-page-sec"><div class="km-wrap">
   <span class="km-topstar" aria-hidden="true">✦</span>
   <h1 class="km-title" data-en="Register" data-ja="申込">Register</h1>
-  <p class="km-subtitle" data-en="Confirm your booking — your profile details are already filled in." data-ja="申込確認 — プロフィールの情報が自動で入っています。">Confirm your booking — your profile details are already filled in.</p>
+  
 
   <!-- 未登入 -->
   <section class="km-card" id="card-login" hidden>
@@ -1611,7 +1617,7 @@ if(contactForm){contactForm.addEventListener('submit',function(e){
   /* Kirari: fill in the club inbox here to switch sending on.
      FormSubmit then emails the message to that inbox and sends the
      visitor an automatic confirmation copy (_autoresponse). */
-  var CONTACT_EMAIL='';
+  var CONTACT_EMAIL='kirariartclub@gmail.com';
   var ja=document.documentElement.lang==='ja';
   if(!CONTACT_EMAIL){cNotice.classList.add('show');cNotice.scrollIntoView({behavior:'smooth',block:'center'});return;}
   var btn=document.getElementById('contactSubmitBtn');btn.disabled=true;
