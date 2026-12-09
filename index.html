@@ -841,8 +841,9 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 [data-page="register"] .opt input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:2px solid #111820;border-radius:5px;background:#fff;cursor:pointer;position:relative}
 [data-page="register"] .opt input:checked{background:#111820}
 [data-page="register"] .opt input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
-.reg-notice{text-align:center;margin:38px auto 0;max-width:640px}
-.reg-notice h3{font:400 clamp(24px,3.2vw,32px)/1.12 var(--serif);color:#E6FF93;margin:0 0 16px}
+.reg-notice{text-align:left;margin:38px 0 0}
+.reg-notice h3{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:700;margin:0 0 12px}
+html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 .reg-notice p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#eef4f7}
 /* workshop detail: unified titles, whole section left-aligned;
    Important Notice centred; Information/Organizer/Venue A1 big titles */
@@ -943,7 +944,7 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 </div>
 
 <div class="page" data-page="contact">
-<section class="join"><div class="wrap join-inner"><div class="join-left"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 data-en="Let's Connect" data-ja="お問い合わせ">Let's Connect</h2><p class="join-sub" data-en="For workshop questions, collaborations, or just to say hello." data-ja="ワークショップのご質問、コラボレーションのご相談、またはちょっとしたご挨拶でも、お気軽にどうぞ。">For workshop questions, collaborations, or just to say hello.</p></div><div class="contact-card"><form class="contactform" id="contactform" novalidate>
+<section class="join"><div class="wrap join-inner"><div class="join-left"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 data-en="Leave a Message" data-ja="メッセージを送る">Leave a Message</h2><p class="join-sub" data-en="For workshop questions, collaborations, or anything else, please contact us." data-ja="ワークショップのご質問、コラボレーションのご相談、その他お問い合わせは、こちらからどうぞ。">For workshop questions, collaborations, or anything else, please contact us.</p></div><div class="contact-card"><form class="contactform" id="contactform" novalidate>
 <div class="c-row"><div class="fld" id="fld-c-name"><label for="c-name"><span data-en="Name" data-ja="名">Name</span> <span class="req">*</span></label><input type="text" id="c-name" autocomplete="given-name"><p class="fld-err" data-en="Please enter your name." data-ja="名をご入力ください。">Please enter your name.</p></div>
 <div class="fld" id="fld-c-lastname"><label for="c-lastname"><span data-en="Last name" data-ja="姓">Last name</span> <span class="req">*</span></label><input type="text" id="c-lastname" autocomplete="family-name"><p class="fld-err" data-en="Please enter your last name." data-ja="姓をご入力ください。">Please enter your last name.</p></div></div>
 <div class="fld" id="fld-c-email"><label for="c-email"><span data-en="Email" data-ja="メールアドレス">Email</span> <span class="req">*</span></label><input type="email" id="c-email" autocomplete="email"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div>
@@ -972,7 +973,7 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 </div>
 
 <div class="page" data-page="register">
-<section class="regsec"><div class="reg-wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="reg-title" data-en="Join a workshop." data-ja="ワークショップに申し込む。">Join a workshop.</h2>
+<section class="regsec"><div class="reg-wrap"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 class="reg-title" data-en="Join a Workshop" data-ja="ワークショップに申し込む">Join a Workshop</h2>
 <form class="regform" id="regform" novalidate>
 <div class="fld" id="fld-ws"><span class="fld-label"><span data-en="Choose your workshop" data-ja="ワークショップを選ぶ">Choose your workshop</span> <span class="req">*</span></span><div class="ws-pick">
 <label class="wsopt" id="wsopt-wreath"><input type="radio" name="ws" value="wreath"><span class="ws-date">12/12 <small style="font:14px 'Manrope','Noto Sans JP',sans-serif">(SAT)</small></span><h3 data-en="Christmas Wreath Workshop" data-ja="クリスマスリースワークショップ">Christmas Wreath Workshop</h3><span class="ws-meta">14:00–17:00 · ¥3,000 · CAFE NAMS KOBE</span></label>
@@ -1020,7 +1021,6 @@ body[data-route="wreath"] .rf-wreath,body[data-route="calendar"] .rf-calendar{di
 <p class="err-summary" id="sendError" data-en="Sending failed — please check your connection and try again." data-ja="送信できませんでした。接続をご確認のうえ、もう一度お試しください。">Sending failed — please check your connection and try again.</p>
 <div class="reg-notice"><h3 data-en="Important Notice" data-ja="お申し込み時のご注意">Important Notice</h3><p data-en="*materials included, drink excluded" data-ja="*材料費込み・ドリンク代別">*materials included, drink excluded</p><p data-en="*All materials and tools provided. You may bring your own." data-ja="*道具・材料はこちらで用意します。持ち込みもOK!">*All materials and tools provided. You may bring your own.</p><p data-en="*At least one drink order is required." data-ja="*お一人様につき、1ドリンクご注文をお願いします。">*At least one drink order is required.</p></div>
 <button class="btn primary submit-btn" type="submit" id="submitBtn" data-en="Submit registration" data-ja="申し込む">Submit registration</button>
-<p class="form-note" data-en="Materials included. Drinks are separate. Pay in cash on the day." data-ja="材料費込み・ドリンク代別。当日現金払い。">Materials included. Drinks are separate. Pay in cash on the day.</p>
 </form>
 <div class="thanks" id="thanks"><div class="kicker" data-en="REGISTRATION" data-ja="申し込み">REGISTRATION</div><h2 data-en="Thank you." data-ja="ありがとうございます。">Thank you.</h2><p data-en="We've opened the Google Form for your workshop in a new tab — please complete and submit it there to finish your registration. If the form didn't open, please contact us on Instagram." data-ja="新しいタブでワークショップのGoogleフォームを開きました。そちらで入力・送信すると申し込み完了です。フォームが開かなかった場合は、InstagramのDMでお問い合わせください。">We've opened the Google Form for your workshop in a new tab — please complete and submit it there to finish your registration. If the form didn't open, please contact us on Instagram.</p><a class="btn" href="#/workshops" data-en="Back to workshops" data-ja="ワークショップに戻る">Back to workshops</a></div>
 </div></section>
@@ -1436,6 +1436,12 @@ function scrollToStop(target){
     lastY=y;
     if(stable>=3||tries>40){
       clearInterval(iv);
+      var rt=document.body.getAttribute('data-route');
+      if(rt==='home'||rt==='about'){
+        var stops=scrollStops(),best=target,bd=1e9;
+        for(var i=0;i<stops.length;i++){var d=Math.abs(stops[i]-target);if(d<bd){bd=d;best=stops[i];}}
+        if(bd<=240)target=best;
+      }
       var de=document.documentElement,prev=de.style.scrollBehavior;
       de.style.scrollBehavior='auto';
       window.scrollTo(0,target);
@@ -1479,17 +1485,22 @@ if(footTop){footTop.addEventListener('click',function(e){
    the top of the screen. Deliberate stops further from a stop are left
    alone; scrollToStop's own settle-correction keeps the landing exact. */
 var settleTimer=null;
-window.addEventListener('scroll',function(){
+function settleSnap(){
   var rt=document.body.getAttribute('data-route');
   if(rt!=='home'&&rt!=='about')return;
+  var y=window.scrollY,stops=scrollStops(),best=null,bd=1e9,i,d;
+  for(i=0;i<stops.length;i++){d=Math.abs(stops[i]-y);if(d<bd){bd=d;best=stops[i];}}
+  if(best!==null&&bd>1&&bd<=240)scrollToStop(best);
+}
+window.addEventListener('scroll',function(){
   clearTimeout(settleTimer);
-  settleTimer=setTimeout(function(){
-    var rt2=document.body.getAttribute('data-route');
-    if(rt2!=='home'&&rt2!=='about')return;
-    var y=window.scrollY,stops=scrollStops(),best=null,bd=1e9,i,d;
-    for(i=0;i<stops.length;i++){d=Math.abs(stops[i]-y);if(d<bd){bd=d;best=stops[i];}}
-    if(best!==null&&bd>1&&bd<=90)scrollToStop(best);
-  },160);
+  settleTimer=setTimeout(settleSnap,160);
+},{passive:true});
+window.addEventListener('scrollend',function(){clearTimeout(settleTimer);settleSnap();},{passive:true});
+var settleResizeTimer=null;
+window.addEventListener('resize',function(){
+  clearTimeout(settleResizeTimer);
+  settleResizeTimer=setTimeout(settleSnap,220);
 },{passive:true});
 /* ---------- workshops calendar ---------- */
 var calY=2026,calM=11; /* December 2026 by default */
