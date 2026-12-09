@@ -122,7 +122,7 @@ h2{font:400 clamp(48px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em;margin:1
 @media(max-width:720px){.home-star{margin-bottom:14px}.home-star svg{width:22px;height:22px}}
 @media(max-width:720px){.why-star{margin-bottom:16px}.why-star svg{width:22px;height:22px}}
 /* Stop-2 screen unit: landed on stop 2, the screen is composed of a thin 64px tail of the hero photo above the marquee, then the lime marquee, the blue Why Kirari block and the photo strip band flowing along the bottom — exactly one viewport height in total. The unit itself is therefore one viewport height minus the 64px hero tail (the scroll stop sits 64px above the marquee's top edge — see STOP2_TAIL in the script). The marquee and the photo strip keep their existing heights (the strip keeps auto-flowing as before); the only block that changes size is the blue Why Kirari block, which flexes to fill what remains and is therefore 64px shorter than in the original full-screen unit — its excess empty blue above and below the (unchanged, still centred) text is trimmed by that amount. */
-.why-unit{display:flex;flex-direction:column;min-height:100svh;min-height:100dvh}
+.why-unit{display:flex;flex-direction:column;min-height:calc(100svh - 132px);min-height:calc(100dvh - 132px)}
 .why-wrap{display:flex;flex:1 1 auto;min-height:0}
 .why-unit .why-screen{flex:1 1 auto}
 /* ---------- home : Our Purpose + Join Us fill one screen together (.purpose-screen is a full-viewport flex stage centring the two blocks). It is exactly one full viewport height, so landed on this stop the screen's bottom edge ends flush with the section's own bottom edge and the Workshops title below (which also has a 26px margin-top) stays completely out of frame. ---------- */
@@ -173,7 +173,7 @@ h2{font:400 clamp(48px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em;margin:1
 .pickup-title{font:400 clamp(40px,5vw,68px)/1.05 var(--serif);letter-spacing:-.01em;color:#E6FF93;margin:26px 0 0;text-align:center}
 .hp-text{font-size:14.5px;line-height:1.7;margin:10px 0 0;color:#fff;text-align:left;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 /* ---------- home : photo strip (workshop photos flowing right, between Why Kirari and Our Purpose; height ≈ one third of the screen) ---------- */
-.photo-strip{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);height:clamp(240px,33svh,320px)}
+.photo-strip{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);height:clamp(200px,27svh,280px)}
 .ps-track{display:flex;width:max-content;height:100%;animation:mqRight 45s linear infinite}
 .ps-group{display:flex;gap:0;padding-right:0;height:100%}
 .ps-group img{height:100%;aspect-ratio:4/5;object-fit:cover;display:block;flex:none}
@@ -335,7 +335,9 @@ html[lang="ja"] .aw-word{font-size:clamp(32px,5.4vw,62px)}
 .events{background:var(--cream);color:var(--ink);padding:180px 0 0}.events .kicker{color:var(--red)}.events .intro{color:#62676a}
 /* Workshops hero (Tradica Events hero composition): giant title on the left in the A1 format (fluorescent #E6FF93, upright display serif), the page's existing intro copy on the right aligned to the title's baseline, and a full-width workshop photo below whose top edge slides under the title block, so the title overlaps the photo. Scoped to the workshops page only. */
 [data-page="workshops"] .events .ws-hero-head{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:56px;align-items:end}
-[data-page="workshops"] .events h2{font:400 clamp(50px,6.6vw,92px)/1.0 var(--serif);letter-spacing:-.015em;margin:0;color:#E6FF93;text-align:left}
+[data-page="workshops"] .events h2{font:400 clamp(50px,6.6vw,92px)/1.18 var(--serif);letter-spacing:-.015em;margin:0;color:#E6FF93;text-align:center}
+[data-page="workshops"] .events{padding:150px 0 30px}
+[data-page="workshops"] .ws-cal-sec{padding-top:26px}
 [data-page="workshops"] .events .intro{margin:0 0 0 auto;padding-bottom:48px;text-align:left;color:#fff;font-size:15px;line-height:1.7;max-width:360px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .ws-hero-photo{margin:-36px 0 0;position:relative;z-index:1}
 .ws-hero-photo img{display:block;width:100%;height:min(56vh,500px);object-fit:cover;object-position:center 42%;border-radius:10px}
@@ -535,6 +537,7 @@ footer p{font-size:11px;color:#fff;letter-spacing:.07em;margin:26px 0 0}
 /* BACK TO TOP: wrapped in a white pill outline; the text stays white and the link still returns to the top of the home page */
 .footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:0}
 .footlinks a.foot-top:hover{border-color:var(--lime)}
+.km-backhome{display:inline-block;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;font-weight:700}
 .footlinks a:hover{color:var(--lime)}
 .rv.in{animation:rvIn .7s ease both}
 @keyframes rvIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -624,7 +627,8 @@ html[lang="ja"] .ev-title{font-size:34px}
 .pm{font-size:9.5px}.pm.tl{top:18px;left:18px}.pm.tr{top:18px;right:18px}.pm.bl{bottom:18px;left:18px}.pm.br{bottom:18px;right:18px}
 .posters{grid-template-columns:1fr}.posters-sec{padding:76px 0 84px}
 .join-inner{display:block}.join-btns{margin-top:26px}
-.contact-card{margin-top:44px;padding:0}.c-row{display:block}.c-row .fld{margin-top:26px}.c-row .fld:first-child{margin-top:0}
+.contact-card{margin-top:44px;padding:0 14px;max-width:840px;margin-left:auto;margin-right:auto}
+@media(max-width:720px){.join .wrap{padding-left:36px;padding-right:36px}.contact-card{padding:0}}.c-row{display:block}.c-row .fld{margin-top:26px}.c-row .fld:first-child{margin-top:0}
 .faqsec{padding:120px 0 100px}
 .faq-q{font-size:20px;padding:22px 2px}
 .faq-a{padding-bottom:24px}
@@ -907,14 +911,10 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 </div>
 
 <div class="page" data-page="workshops">
-<section class="events"><div class="wrap"><div class="ws-hero-head"><div><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2>Upcoming Workshops</h2></div><p class="intro" data-en="Meet new people, try something creative and take home something made by you." data-ja="新しい人と出会い、ものづくりを楽しみ、自分だけの作品を持ち帰りましょう。">Meet new people, try something creative and take home something made by you.</p></div><figure class="ws-hero-photo"><img src="workshop-table.jpg" alt="Participants making collages together around a workshop table"></figure>
+<section class="events"><div class="wrap"><div class="ws-hero-head"><div><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2>Upcoming Workshops</h2></div></div>
 </div></section>
-<div class="ws-projects"><div class="wrap ev-wrap">
-<a class="ev-card rv" id="ws-wreath" href="#/register?ws=wreath"><span class="ev-bg"><img src="wreaths.jpg" alt="Handmade pipe-cleaner Christmas wreaths"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Christmas Wreath" data-ja="クリスマスリース">Christmas Wreath</span></h3><p class="ev-desc" data-en="Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world." data-ja="友だちに贈るクリスマスリースを作りながら、コーヒー片手に新しい国際交流を。">Make a handmade Christmas wreath to gift to a friend, while enjoying coffee and meeting people from around the world.</p></span><span class="ev-date">12 / 12 <small>(Sat)</small></span></span></a>
-<a class="ev-card rv" id="ws-calendar" href="#/register?ws=calendar"><span class="ev-bg"><img src="calendar.jpg" alt="A handmade collage calendar"></span><span class="ev-notch" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#0484B6"/></svg></span><span class="ev-foot"><span class="ev-main"><h3 class="ev-title"><span data-en="Calendar Collage" data-ja="カレンダーコラージュ">Calendar Collage</span></h3><p class="ev-desc" data-en="Create your 2027 calendar while chatting with people from around the world over coffee." data-ja="2027年のカレンダーを作りながら、世界各地の人たちとコーヒー片手に交流。">Create your 2027 calendar while chatting with people from around the world over coffee.</p></span><span class="ev-date">12 / 13 <small>(Sun)</small></span></span></a>
-</div></div>
 <section class="ws-cal-sec"><div class="wrap"><div class="cal rv"><div class="cal-head"><div class="cal-year">2026</div><div class="cal-monthrow"><button type="button" class="cal-prev" aria-label="Previous month">‹</button><div class="cal-title">December</div><button type="button" class="cal-next" aria-label="Next month">›</button></div></div><div class="cal-grid"></div><div class="cal-keys"><span class="cal-key"><b>○</b><span data-en="Available" data-ja="空きあり">Available</span></span><span class="cal-key"><b>△</b><span data-en="Few spots left" data-ja="残りわずか">Few spots left</span></span><span class="cal-key"><b>×</b><span data-en="Full" data-ja="満席">Full</span></span></div></div></div></section>
-<section class="posters-sec"><div class="wrap"><p class="list-label rv">POSTERS</p><div class="posters"><img src="poster-wreath.jpg" alt="Christmas Wreath Workshop poster — December 12, Saturday, 14:00–17:00 at CAFE NAMS KOBE, ¥3,000 per person"><img src="poster-calendar.jpg" alt="Calendar Collage Workshop poster — December 13, Sunday, 14:00–17:00 at CAFE NAMS KOBE, ¥2,500 per person"></div><p class="mat-note" data-en="Materials included. Drinks are separate. Pay in cash on the day." data-ja="材料費込み・ドリンク代別。当日現金払い。">Materials included. Drinks are separate. Pay in cash on the day.</p></div></section>
+<section class="posters-sec"><div class="wrap"><p class="list-label rv">POSTERS</p><div class="posters"><a href="#/wreath" aria-label="Christmas Wreath Workshop details"><img src="poster-wreath.jpg" alt="Christmas Wreath Workshop poster — December 12, Saturday, 14:00–17:00 at CAFE NAMS KOBE, ¥3,000 per person"></a><a href="#/calendar" aria-label="Calendar Collage Workshop details"><img src="poster-calendar.jpg" alt="Calendar Collage Workshop poster — December 13, Sunday, 14:00–17:00 at CAFE NAMS KOBE, ¥2,500 per person"></a></div></div></section>
 </div>
 
 <div class="page" data-page="wreath">
@@ -944,7 +944,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 </div>
 
 <div class="page" data-page="contact">
-<section class="join"><div class="wrap join-inner"><div class="join-left"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 data-en="Leave a Message" data-ja="メッセージを送る">Leave a Message</h2><p class="join-sub" data-en="For workshop questions, collaborations, or anything else, please contact us." data-ja="ワークショップのご質問、コラボレーションのご相談、その他お問い合わせは、こちらからどうぞ。">For workshop questions, collaborations, or anything else, please contact us.</p></div><div class="contact-card"><form class="contactform" id="contactform" novalidate>
+<section class="join"><div class="wrap join-inner"><div class="join-left"><div class="page-star ctr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C56 34 66 44 98 50C66 56 56 66 50 98C44 66 34 56 2 50C34 44 44 34 50 2Z" fill="#E6FF93"/></svg></div><h2 data-en="Contact Us" data-ja="お問い合わせ">Contact Us</h2><p class="join-sub" data-en="For workshop questions, collaborations,<br>or anything else, please contact us." data-ja="ワークショップのご質問、コラボレーションのご相談、<br>その他お問い合わせは、こちらからどうぞ。">For workshop questions, collaborations,<br>or anything else, please contact us.</p></div><div class="contact-card"><form class="contactform" id="contactform" novalidate>
 <div class="c-row"><div class="fld" id="fld-c-name"><label for="c-name"><span data-en="Name" data-ja="名">Name</span> <span class="req">*</span></label><input type="text" id="c-name" autocomplete="given-name"><p class="fld-err" data-en="Please enter your name." data-ja="名をご入力ください。">Please enter your name.</p></div>
 <div class="fld" id="fld-c-lastname"><label for="c-lastname"><span data-en="Last name" data-ja="姓">Last name</span> <span class="req">*</span></label><input type="text" id="c-lastname" autocomplete="family-name"><p class="fld-err" data-en="Please enter your last name." data-ja="姓をご入力ください。">Please enter your last name.</p></div></div>
 <div class="fld" id="fld-c-email"><label for="c-email"><span data-en="Email" data-ja="メールアドレス">Email</span> <span class="req">*</span></label><input type="email" id="c-email" autocomplete="email"><p class="fld-err" data-en="Please enter a valid email address." data-ja="有効なメールアドレスをご入力ください。">Please enter a valid email address.</p></div>
@@ -1116,7 +1116,6 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 <section class="km-page-sec"><div class="km-wrap">
   <span class="km-topstar" aria-hidden="true">✦</span>
   <h1 class="km-title" data-en="Join Us" data-ja="参加しよう">Join Us</h1>
-  <p class="km-subtitle" data-en="Log in to book workshops faster and see your records." data-ja="ログインすると、申込が簡単になり、参加記録が見られます。">Log in to book workshops faster and see your records.</p>
 
   <div class="km-tabs" role="tablist">
     <button class="km-tab" id="tab-login" role="tab" aria-selected="true" type="button" data-en="Log in" data-ja="ログイン">Log in</button>
@@ -1204,7 +1203,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
     <p class="km-msg" id="signup-msg" role="status"></p>
   </form>
 
-  <p style="text-align:center"><a href="#/home" style="color:var(--km-muted);font-size:14px" data-en="Back to home" data-ja="ホームに戻る">Back to home</a></p>
+  <p style="text-align:center;margin-top:28px"><a class="foot-top km-backhome" href="#/home"><span data-en="BACK TO HOME" data-ja="ホームに戻る">BACK TO HOME</span></a></p>
 </div></section>
 </div>
 
@@ -1375,7 +1374,7 @@ window.addEventListener('resize',fsToggle);
    exactly. The Workshops stop is the other exception to a
    plain element top: it is anchored on the first workshop card's Register
    button (see below). */
-var STOP2_TAIL=0;
+var STOP2_TAIL=132;
 function docTop(el){if(!el)return null;var y=0,n=el;while(n){y+=n.offsetTop||0;n=n.offsetParent;}return Math.round(y);}
 function scrollStops(){
   var stops=[0],t,i;
@@ -1484,24 +1483,8 @@ if(footTop){footTop.addEventListener('click',function(e){
    flush on the stop — no sliver of the previous section left showing at
    the top of the screen. Deliberate stops further from a stop are left
    alone; scrollToStop's own settle-correction keeps the landing exact. */
-var settleTimer=null;
-function settleSnap(){
-  var rt=document.body.getAttribute('data-route');
-  if(rt!=='home'&&rt!=='about')return;
-  var y=window.scrollY,stops=scrollStops(),best=null,bd=1e9,i,d;
-  for(i=0;i<stops.length;i++){d=Math.abs(stops[i]-y);if(d<bd){bd=d;best=stops[i];}}
-  if(best!==null&&bd>1&&bd<=240)scrollToStop(best);
-}
-window.addEventListener('scroll',function(){
-  clearTimeout(settleTimer);
-  settleTimer=setTimeout(settleSnap,160);
-},{passive:true});
-window.addEventListener('scrollend',function(){clearTimeout(settleTimer);settleSnap();},{passive:true});
-var settleResizeTimer=null;
-window.addEventListener('resize',function(){
-  clearTimeout(settleResizeTimer);
-  settleResizeTimer=setTimeout(settleSnap,220);
-},{passive:true});
+/* Manual scrolling is free — no settle-snap hijack. Only the Scroll
+   Down button moves between defined stops, landing flush. */
 /* ---------- workshops calendar ---------- */
 var calY=2026,calM=11; /* December 2026 by default */
 /* status: 'open' = ○ available, 'few' = △ few spots left, 'full' = × full */
@@ -1591,7 +1574,29 @@ if(contactForm){contactForm.addEventListener('submit',function(e){
   document.getElementById('contactErrSummary').classList.toggle('show',!ok);
   var cNotice=document.getElementById('contactNotice');cNotice.classList.remove('show');
   if(!ok){if(firstBad)firstBad.scrollIntoView({behavior:'smooth',block:'center'});return;}
-  cNotice.classList.add('show');cNotice.scrollIntoView({behavior:'smooth',block:'center'});
+  /* Kirari: fill in the club inbox here to switch sending on.
+     FormSubmit then emails the message to that inbox and sends the
+     visitor an automatic confirmation copy (_autoresponse). */
+  var CONTACT_EMAIL='';
+  var ja=document.documentElement.lang==='ja';
+  if(!CONTACT_EMAIL){cNotice.classList.add('show');cNotice.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  var btn=document.getElementById('contactSubmitBtn');btn.disabled=true;
+  var fullName=cName.value.trim()+' '+cLast.value.trim();
+  var auto=ja
+    ? 'こんにちは、'+cName.value.trim()+'さん。\n\nKirari Art Club へお問い合わせいただき、ありがとうございます。以下の内容で受け付けました。担当者より折り返しご連絡いたしますので、少々お待ちください。\n\n件名：'+cSubject.value.trim()+'\n\n'+cMessage.value.trim()+'\n\n— Kirari Art Club\nInstagram: @kirariartclub'
+    : 'Hi '+cName.value.trim()+',\n\nThank you for contacting Kirari Art Club. We have received your message below and will get back to you soon.\n\nSubject: '+cSubject.value.trim()+'\n\n'+cMessage.value.trim()+'\n\n— Kirari Art Club\nInstagram: @kirariartclub';
+  fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CONTACT_EMAIL),{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:fullName,email:cEmail.value.trim(),subject:cSubject.value.trim(),message:cMessage.value.trim(),
+      _subject:'[Kirari Art Club] '+cSubject.value.trim(),_replyto:cEmail.value.trim(),_autoresponse:auto,_template:'table'})
+  }).then(function(r){return r.json();}).then(function(){
+    btn.disabled=false;contactForm.reset();
+    cNotice.innerHTML=ja?'送信しました。確認メールをお送りしましたので、ご確認ください。':'Your message has been sent. A confirmation email is on its way to you.';
+    cNotice.classList.add('show');cNotice.scrollIntoView({behavior:'smooth',block:'center'});
+  }).catch(function(){
+    btn.disabled=false;
+    cNotice.classList.add('show');cNotice.scrollIntoView({behavior:'smooth',block:'center'});
+  });
 });}
 /* ---------- about : interactive word rows (Connect / Create / Culture) ----------
    All rows start collapsed. Only one row is open at a time: opening a row
