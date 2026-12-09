@@ -122,7 +122,7 @@ h2{font:400 clamp(48px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em;margin:1
 @media(max-width:720px){.home-star{margin-bottom:14px}.home-star svg{width:22px;height:22px}}
 @media(max-width:720px){.why-star{margin-bottom:16px}.why-star svg{width:22px;height:22px}}
 /* Stop-2 screen unit: landed on stop 2, the screen is composed of a thin 64px tail of the hero photo above the marquee, then the lime marquee, the blue Why Kirari block and the photo strip band flowing along the bottom — exactly one viewport height in total. The unit itself is therefore one viewport height minus the 64px hero tail (the scroll stop sits 64px above the marquee's top edge — see STOP2_TAIL in the script). The marquee and the photo strip keep their existing heights (the strip keeps auto-flowing as before); the only block that changes size is the blue Why Kirari block, which flexes to fill what remains and is therefore 64px shorter than in the original full-screen unit — its excess empty blue above and below the (unchanged, still centred) text is trimmed by that amount. */
-.why-unit{display:flex;flex-direction:column;min-height:calc(100svh - 132px);min-height:calc(100dvh - 132px)}
+.why-unit{display:flex;flex-direction:column;min-height:calc(100svh - 84px);min-height:calc(100dvh - 84px)}
 .why-wrap{display:flex;flex:1 1 auto;min-height:0}
 .why-unit .why-screen{flex:1 1 auto}
 /* ---------- home : Our Purpose + Join Us fill one screen together (.purpose-screen is a full-viewport flex stage centring the two blocks). It is exactly one full viewport height, so landed on this stop the screen's bottom edge ends flush with the section's own bottom edge and the Workshops title below (which also has a 26px margin-top) stays completely out of frame. ---------- */
@@ -537,6 +537,19 @@ footer p{font-size:11px;color:#fff;letter-spacing:.07em;margin:26px 0 0}
 /* BACK TO TOP: wrapped in a white pill outline; the text stays white and the link still returns to the top of the home page */
 .footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:0}
 .footlinks a.foot-top:hover{border-color:var(--lime)}
+/* About first screen: arch photo + logo + intro fit one screen */
+@media(max-width:720px){
+.ab-fullpic-arch{margin-top:8px}
+.ab-fullpic-arch img{height:42svh}
+}
+/* Home groups: each Scroll Down stop shows one group only */
+.purpose-screen{height:100svh;height:100dvh;min-height:0;overflow:hidden}
+@media(max-width:720px){
+.purpose-screen{padding-top:76px}
+.home-join{margin-top:20px}
+.pk-card{flex-basis:min(70%,400px)}
+.pickup-title{margin-top:14px}
+}
 .km-backhome{display:inline-block;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;font-weight:700;border:1.5px solid #fff;border-radius:999px;padding:11px 24px}
 .km-title{margin-bottom:34px}
 .footlinks a:hover{color:var(--lime)}
@@ -1375,7 +1388,7 @@ window.addEventListener('resize',fsToggle);
    exactly. The Workshops stop is the other exception to a
    plain element top: it is anchored on the first workshop card's Register
    button (see below). */
-var STOP2_TAIL=132;
+var STOP2_TAIL=84;
 function docTop(el){if(!el)return null;var y=0,n=el;while(n){y+=n.offsetTop||0;n=n.offsetParent;}return Math.round(y);}
 function scrollStops(){
   var stops=[0],t,i;
@@ -1401,19 +1414,9 @@ function scrollStops(){
      the LANGUAGE pill; never stop so high that the Join Us block above
      the title enters the frame; and the header clearance is a hard cap,
      applied last, so the title is never hidden behind the pill. */
-  t=docTop(document.querySelector('.pickup-title'));
-  if(t!==null){
-    var bk=document.querySelector('.pk-card .pk-book');
-    var hdr=document.querySelector('header');
-    var clear=hdr?Math.round(hdr.getBoundingClientRect().bottom)+12:0;
-    if(bk){
-      var anchored=Math.round(bk.getBoundingClientRect().bottom+window.scrollY)-window.innerHeight+54;
-      var capped=Math.min(t-clear,anchored);
-      var join=document.querySelector('.home-join');
-      if(join)capped=Math.max(capped,docTop(join)+join.offsetHeight+1);
-      stops.push(Math.max(0,capped));
-    }else{stops.push(Math.max(0,t-clear));}
-  }
+  /* Group 4: star + Workshops title + posters only. */
+  t=docTop(document.querySelector('.home-star'));
+  if(t!==null)stops.push(Math.max(0,t-104));
   t=docTop(document.querySelector('footer'));if(t!==null)stops.push(t);
   stops.sort(function(a,b){return a-b;});
   var out=[];
