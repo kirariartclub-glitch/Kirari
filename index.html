@@ -537,7 +537,8 @@ footer p{font-size:11px;color:#fff;letter-spacing:.07em;margin:26px 0 0}
 /* BACK TO TOP: wrapped in a white pill outline; the text stays white and the link still returns to the top of the home page */
 .footlinks a.foot-top{border:1.5px solid #fff;border-radius:999px;padding:11px 24px;margin-top:0}
 .footlinks a.foot-top:hover{border-color:var(--lime)}
-.km-backhome{display:inline-block;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;font-weight:700}
+.km-backhome{display:inline-block;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;font-weight:700;border:1.5px solid #fff;border-radius:999px;padding:11px 24px}
+.km-title{margin-bottom:34px}
 .footlinks a:hover{color:var(--lime)}
 .rv.in{animation:rvIn .7s ease both}
 @keyframes rvIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -1124,7 +1125,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 
   <!-- 登入 -->
   <form class="km-card" id="form-login">
-    <h2 class="km-center-title"><span data-en="Log in" data-ja="ログイン">Log in</span></h2>
+    
     <div class="km-field">
       <label for="login-email" data-en="Email" data-ja="メールアドレス">Email</label>
       <input type="email" id="login-email" autocomplete="email" required>
@@ -1139,7 +1140,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
 
   <!-- 註冊 -->
   <form class="km-card" id="form-signup" hidden>
-    <h2 class="km-center-title"><span data-en="Sign up" data-ja="新規登録">Sign up</span></h2>
+    
     <div class="km-field">
       <label for="signup-name" data-en="Name" data-ja="お名前（任意）">Name</label>
       <input type="text" id="signup-name" autocomplete="name">
@@ -1203,7 +1204,7 @@ html[lang="en"] .reg-notice h3{letter-spacing:.09em}
     <p class="km-msg" id="signup-msg" role="status"></p>
   </form>
 
-  <p style="text-align:center;margin-top:28px"><a class="foot-top km-backhome" href="#/home"><span data-en="BACK TO HOME" data-ja="ホームに戻る">BACK TO HOME</span></a></p>
+  <p style="text-align:center;margin-top:28px"><a class="km-backhome" href="#/home"><span data-en="BACK TO HOME" data-ja="ホームに戻る">BACK TO HOME</span></a></p>
 </div></section>
 </div>
 
